@@ -225,9 +225,8 @@ function initCursorGlow(): void {
   });
 }
 
-function initScrollRevealsAndTicker(): void {
+function initScrollReveals(): void {
   const reveals = document.querySelectorAll<HTMLElement>('.reveal');
-  const ticker = document.querySelector<HTMLElement>('[data-ticker]');
 
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     reveals.forEach((el) => el.classList.add('is-visible'));
@@ -247,18 +246,6 @@ function initScrollRevealsAndTicker(): void {
   );
 
   reveals.forEach((el) => revealObserver.observe(el));
-
-  if (ticker) {
-    const tickerObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          ticker.setAttribute('data-paused', entry.isIntersecting ? 'false' : 'true');
-        });
-      },
-      { threshold: 0.01 }
-    );
-    tickerObserver.observe(ticker);
-  }
 }
 
 function initMagneticButtons(): void {
@@ -420,7 +407,7 @@ initHeaderAndProgress();
 initMobileDrawer();
 initHeroMotion();
 initCursorGlow();
-initScrollRevealsAndTicker();
+initScrollReveals();
 initMagneticButtons();
 initForms();
 initJournalFilter();

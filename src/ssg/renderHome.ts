@@ -70,17 +70,6 @@ const GLASS_COMMITMENTS = [
   },
 ];
 
-const TICKER_ITEMS = [
-  'Desire discrepancy',
-  'Conflict repair',
-  'Pleasure literacy',
-  'Performance calm',
-  'Long-term intimacy',
-  'Word-for-word scripts',
-  'Private digital guides',
-  'Adults 18+ educational desk',
-];
-
 function renderGlassCardsHtml(): string {
   return GLASS_COMMITMENTS.map(
     (card) => `
@@ -209,10 +198,6 @@ export function renderHomeHtml(data: HomePageData): string {
     )
     .join('');
 
-  const tickerGroup = TICKER_ITEMS.map(
-    (item) => `<span class="ticker-item"><span>${item}</span><span class="ticker-dot" aria-hidden="true"></span></span>`
-  ).join('');
-
   return `<!doctype html>
 <html lang="en-GB">
 ${head}
@@ -332,14 +317,6 @@ ${head}
         </div>
       </div>
     </section>
-
-    <!-- Topic Ticker -->
-    <div class="ticker-band" data-ticker aria-label="Covered topics ticker">
-      <div class="ticker-track">
-        <div class="ticker-group">${tickerGroup}</div>
-        <div class="ticker-group" aria-hidden="true">${tickerGroup}</div>
-      </div>
-    </div>
 
     <!-- 2. TEASER: START WHERE IT HURTS -->
     <section id="start-where-it-hurts" class="section reveal" aria-labelledby="hurts-heading">

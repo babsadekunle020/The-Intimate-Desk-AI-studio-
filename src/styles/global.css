@@ -1044,6 +1044,7 @@ h1, h2, h3, h4 {
 .trust-bar {
   background: #0B0B0B;
   border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
   padding-block: 0.9rem;
 }
 
@@ -1113,58 +1114,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   3. TOPIC TICKER
-   ========================================================================== */
-
-.ticker-band {
-  border-top: 1px solid var(--border-dark);
-  border-bottom: 1px solid var(--border-dark);
-  background: #0B0B0B;
-  overflow: hidden;
-  padding-block: 1.05rem;
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: tickerScroll 38s linear infinite;
-}
-
-.ticker-band[data-paused="true"] .ticker-track,
-.ticker-band:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-.ticker-group {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding-right: 2rem;
-}
-
-.ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 2rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
-  color: var(--text-muted-dark);
-  white-space: nowrap;
-}
-
-.ticker-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--yellow);
-  flex-shrink: 0;
-}
-
-/* ==========================================================================
-   4. START WHERE IT HURTS (RAIL ON MOBILE, GRID ON DESKTOP)
+   3. START WHERE IT HURTS (RAIL ON MOBILE, GRID ON DESKTOP)
    ========================================================================== */
 
 .hurts-rail {
@@ -1996,11 +1946,6 @@ h1, h2, h3, h4 {
   50% { transform: rotateY(-9deg) rotateX(5deg) translateY(-10px); }
 }
 
-@keyframes tickerScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 @keyframes lightSweep {
   0% { transform: translateX(-65%); }
   55%, 100% { transform: translateX(65%); }
@@ -2588,7 +2533,6 @@ h1, h2, h3, h4 {
   .hero__micro,
   .glass-card,
   .book-3d,
-  .ticker-track,
   .newsletter-band::before {
     animation: none !important;
     opacity: 1 !important;
