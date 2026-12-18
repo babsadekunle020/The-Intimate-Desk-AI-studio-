@@ -140,7 +140,7 @@ export function emitStaticBundleToDist(rootDir: string, distDir: string): void {
       assetLinks
     );
     finalHtml = finalHtml.replace(
-      '<script type="module" src="/src/scripts/main.ts"></script>',
+      '<script type="module" src="/src/main.tsx"></script>',
       moduleScripts
     );
 

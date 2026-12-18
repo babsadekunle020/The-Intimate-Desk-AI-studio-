@@ -473,7 +473,8 @@ ${head}
 
   ${renderFooter(site)}
 
-  <script type="module" src="/src/scripts/main.ts"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
 `;
