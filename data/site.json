@@ -1,0 +1,80 @@
+{
+  "name": "The Intimate Desk",
+  "shortName": "TID",
+  "tagline": "Intimacy Without Ignorance.",
+  "domain": "https://theintimatedesk.com",
+  "locale": "en-GB",
+  "contactEmail": "desk@theintimatedesk.example",
+  "discreetBillingDescriptor": "THE INTIMATE DESK DIGITAL [PLACEHOLDER]",
+  "ageNotice": "For adults 18+.",
+  "nonMedicalNotice": "Educational and editorial publishing only. Not medical, clinical, or therapeutic advice, diagnosis, or treatment.",
+  "hostCaption": "Our host is an AI-generated image, not a real person.",
+  "hostImage": "/assets/host-wide.webp",
+  "hostImageWidth": 1920,
+  "hostImageHeight": 1080,
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Guides", "href": "/guides/" },
+    { "label": "Topics", "href": "/topics/" },
+    { "label": "Journal", "href": "/journal/" },
+    { "label": "Scripts", "href": "/scripts/" },
+    { "label": "Newsletter", "href": "/newsletter/" },
+    { "label": "About", "href": "/about/" }
+  ],
+  "primaryCta": {
+    "label": "Free guide",
+    "href": "/free-guide/"
+  },
+  "footerLinks": [
+    { "label": "About", "href": "/about/" },
+    { "label": "Guides", "href": "/guides/" },
+    { "label": "Topics", "href": "/topics/" },
+    { "label": "Journal", "href": "/journal/" },
+    { "label": "Scripts", "href": "/scripts/" },
+    { "label": "Newsletter", "href": "/newsletter/" },
+    { "label": "Privacy", "href": "/privacy/" },
+    { "label": "Terms", "href": "/terms/" },
+    { "label": "Disclaimer", "href": "/disclaimer/" },
+    { "label": "Refunds", "href": "/refunds/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "footerSitemap": [
+    {
+      "title": "Explore",
+      "links": [
+        { "label": "Home", "href": "/" },
+        { "label": "Guides", "href": "/guides/" },
+        { "label": "Free guide", "href": "/free-guide/" },
+        { "label": "Topics", "href": "/topics/" },
+        { "label": "Journal", "href": "/journal/" },
+        { "label": "Scripts", "href": "/scripts/" }
+      ]
+    },
+    {
+      "title": "The Desk",
+      "links": [
+        { "label": "Newsletter", "href": "/newsletter/" },
+        { "label": "About", "href": "/about/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "On Homepage",
+      "links": [
+        { "label": "Start where it hurts", "href": "/#start-where-it-hurts" },
+        { "label": "Featured free guide", "href": "/#free-guide" },
+        { "label": "Journal preview", "href": "/#journal-preview" },
+        { "label": "The Desk Brief", "href": "/#newsletter" }
+      ]
+    },
+    {
+      "title": "Legal & Standards",
+      "links": [
+        { "label": "Privacy policy", "href": "/privacy/" },
+        { "label": "Terms of use", "href": "/terms/" },
+        { "label": "Non-medical disclaimer", "href": "/disclaimer/" },
+        { "label": "Refunds & billing", "href": "/refunds/" }
+      ]
+    }
+  ]
+}

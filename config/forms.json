@@ -1,0 +1,42 @@
+{
+  "_comment": "PLACEHOLDER REGISTER: Replace endpoints, publicationId, formIds, and subscribeUrls before going live.",
+  "mode": "link",
+  "allowedModes": ["native", "embed", "link"],
+  "native": {
+    "endpoint": "/api/subscribe",
+    "apiKeyEnvName": "BEEHIIV_API_KEY",
+    "publicationIdEnvName": "BEEHIIV_PUBLICATION_ID",
+    "publicationIdPlaceholder": "pub_placeholder_00000000"
+  },
+  "embed": {
+    "containerSelector": "[data-beehiiv-embed]",
+    "embedScriptUrlPlaceholder": "https://embeds.beehiiv.com/placeholder-embed-id"
+  },
+  "link": {
+    "thankYouPath": "/free-guide/thank-you/",
+    "defaultSubscribeUrl": "https://theintimatedesk.beehiiv.com/subscribe"
+  },
+  "forms": {
+    "freeGuideChecklist": {
+      "formId": "form_free_guide_desire_checklist_placeholder",
+      "source": "homepage-featured-free-guide",
+      "gapNumber": 11,
+      "subscribeUrl": "https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=desire-checklist",
+      "beehiivTag": "lead-free-guide-gap-11"
+    },
+    "deskBriefNewsletter": {
+      "formId": "form_desk_brief_newsletter_placeholder",
+      "source": "homepage-desk-brief-band",
+      "gapNumber": 0,
+      "subscribeUrl": "https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=desk-brief",
+      "beehiivTag": "newsletter-desk-brief"
+    },
+    "repairProtocolWaitlist": {
+      "formId": "form_waitlist_repair_protocol_placeholder",
+      "source": "guide-waitlist-repair-protocol",
+      "gapNumber": 18,
+      "subscribeUrl": "https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=waitlist-repair-protocol",
+      "beehiivTag": "waitlist-gap-18"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Reserved and non-indexed paths
+Disallow: /18/
+Disallow: /members/
+Disallow: /practitioners/
+
+# Noindex enforcement for /18/ is also applied via X-Robots-Tag in _headers
+Sitemap: https://theintimatedesk.com/sitemap.xml

@@ -1,0 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/18/*
+  X-Robots-Tag: noindex, nofollow
+
+/members/*
+  X-Robots-Tag: noindex, nofollow
+
+/practitioners/*
+  X-Robots-Tag: noindex, nofollow

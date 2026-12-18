@@ -1,0 +1,91 @@
+/* ==========================================================================
+   THE INTIMATE DESK (TID) — DESIGN TOKENS
+   Brand Identity: Black & Luminous Yellow ("Light on Dark Glass")
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --black: #080808;
+  --ink: #121212;
+  --charcoal: #292929;
+  --yellow: #FFE500;
+  --yellow-glow: #FFF27A;
+  --gold: #F2B705;
+  --amber: #C98A00;
+  --ivory: #F5F1E8;
+  --white: #FFFFFF;
+
+  /* Semantic Surfaces */
+  --surface-dark: var(--black);
+  --surface-elevated: #141414;
+  --surface-card-dark: #111111;
+  --surface-ivory: var(--ivory);
+  --surface-ivory-soft: #ECE6D9;
+
+  /* Frosted Glass */
+  --glass-bg: rgba(18, 18, 18, 0.56);
+  --glass-bg-hover: rgba(24, 24, 24, 0.72);
+  --glass-nav-bg: rgba(14, 14, 14, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-highlight: rgba(255, 242, 122, 0.28);
+  --glass-blur: 18px;
+
+  /* Text Hierarchy */
+  --text-on-dark: #F7F5F0;
+  --text-muted-dark: rgba(247, 245, 240, 0.72);
+  --text-subtle-dark: rgba(247, 245, 240, 0.52);
+
+  --text-on-ivory: #121212;
+  --text-muted-ivory: #45423B;
+  --text-subtle-ivory: #6A655B;
+
+  --text-on-yellow: #080808;
+
+  /* Hairlines & Dividers */
+  --border-dark: rgba(255, 255, 255, 0.11);
+  --border-dark-strong: rgba(255, 255, 255, 0.2);
+  --border-ivory: rgba(18, 18, 18, 0.12);
+
+  /* Typography */
+  --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Type Scale */
+  --text-hero: clamp(2.85rem, 7.1vw, 6.75rem);
+  --text-h2: clamp(2.1rem, 4.4vw, 3.85rem);
+  --text-h3: clamp(1.35rem, 2.1vw, 1.85rem);
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Radii */
+  --radius-card: 28px;
+  --radius-card-lg: 32px;
+  --radius-inner: 20px;
+  --radius-pill: 9999px;
+
+  /* Layout & Spacing */
+  --container-max: 1260px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 9vw, 8.5rem);
+
+  /* Elevation & Luminous Glows */
+  --glow-yellow-sm: 0 0 28px rgba(255, 229, 0, 0.24);
+  --glow-yellow-md: 0 12px 44px rgba(255, 229, 0, 0.22);
+  --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-reveal: 760ms;
+  --dur-bloom: 1400ms;
+
+  /* Z-index Scale */
+  --z-grain: 50;
+  --z-header: 40;
+  --z-progress: 45;
+  --z-drawer: 60;
+}
