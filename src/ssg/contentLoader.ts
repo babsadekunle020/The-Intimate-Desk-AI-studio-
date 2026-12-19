@@ -35,7 +35,6 @@ export interface SiteConfig {
   discreetBillingDescriptor: string;
   ageNotice: string;
   nonMedicalNotice: string;
-  hostCaption: string;
   hostImage: string;
   hostImageWidth: number;
   hostImageHeight: number;

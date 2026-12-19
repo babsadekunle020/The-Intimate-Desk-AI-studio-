@@ -59,10 +59,6 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
         heading: 'Not medical, clinical, or therapeutic advice [Placeholder]',
         body: 'The Intimate Desk publishes educational frameworks on communication and sexual literacy. Nothing on this website or in our digital editions constitutes medical diagnosis, clinical treatment, or psychotherapy.',
       },
-      {
-        heading: 'AI-generated host notice',
-        body: 'Our host is an AI-generated image, not a real person and not a clinician. Any external specialist reviewers engaged in the future will be credited explicitly by name and verifiable credentials.',
-      },
     ],
   },
   {

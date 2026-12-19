@@ -2,7 +2,7 @@ import type { ArticleItem, FormsConfig, GuideItem, Pillar, SiteConfig } from './
 import { renderFooter } from './partials/footer';
 import { renderBeehiivForm } from './partials/forms';
 import { renderHeader } from './partials/header';
-import { arrowUpRightSvg, BRAND_LOGO_PATH, checkSvg, shieldSvg } from './partials/icons';
+import { arrowUpRightSvg, BRAND_LOGO_PATH, checkSvg } from './partials/icons';
 import { renderHead } from './seo';
 
 export interface HomePageData {
@@ -219,7 +219,7 @@ ${head}
             <img
               class="hero__portrait"
               src="/assets/host-mobile.webp"
-              alt="AI-generated editorial host for The Intimate Desk"
+              alt="Editorial host for The Intimate Desk"
               width="1280"
               height="1512"
               decoding="async"
@@ -277,43 +277,12 @@ ${head}
       </div>
     </section>
 
-    <!-- AI-generated host disclosure directly under hero image on both sizes -->
-    <div class="ai-host-strip">
-      <div class="container ai-host-strip__inner">
-        <span>${site.hostCaption}</span>
-        <span>${site.ageNotice}</span>
-      </div>
-    </div>
 
     <!-- Mobile / Tablet horizontal scroll glass cards below hero fold -->
     <section class="mobile-cards-band" aria-label="Editorial commitments">
       <div class="container">
         <div class="mobile-cards-rail">
           ${renderGlassCardsHtml()}
-        </div>
-      </div>
-    </section>
-
-    <!-- Discreet-billing & privacy trust bar -->
-    <section class="trust-bar" aria-label="Discreet billing and privacy commitments">
-      <div class="container">
-        <div class="trust-bar__grid">
-          <div class="trust-bar__item">
-            <span class="trust-bar__icon" aria-hidden="true">${shieldSvg}</span>
-            <span>Discreet billing descriptor</span>
-          </div>
-          <div class="trust-bar__item">
-            <span class="trust-bar__icon" aria-hidden="true">${checkSvg}</span>
-            <span>Instant private PDF delivery</span>
-          </div>
-          <div class="trust-bar__item">
-            <span class="trust-bar__icon" aria-hidden="true">${shieldSvg}</span>
-            <span>Zero third-party ad trackers</span>
-          </div>
-          <div class="trust-bar__item">
-            <span class="trust-bar__icon" aria-hidden="true">${checkSvg}</span>
-            <span>Educational only &middot; Adults 18+</span>
-          </div>
         </div>
       </div>
     </section>

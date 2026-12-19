@@ -107,7 +107,7 @@ export function renderAboutPage(data: SiteDataBundle): string {
   const head = renderHead(site, {
     title: buildSeoTitle('About The Intimate Desk – Standards & Mission', site.name),
     description: buildSeoDescription(
-      'Learn about The Intimate Desk educational philosophy, evidence-led review standards, privacy-first publishing, and AI host notice for adults 18+.'
+      'Learn about The Intimate Desk educational philosophy, evidence-led review standards, and privacy-first publishing for adults 18+.'
     ),
     path: pagePath,
     ogImagePath: '/og/about.svg',
@@ -177,7 +177,7 @@ ${head}
             <img
               class="hero__portrait hero__portrait--card"
               src="/assets/host-mobile.webp"
-              alt="AI-generated editorial host for The Intimate Desk"
+              alt="Editorial host for The Intimate Desk"
               width="1280"
               height="1512"
               loading="lazy"
@@ -185,7 +185,6 @@ ${head}
               onerror="this.style.display='none';this.closest('[data-host-wrap]').classList.add('is-missing');"
             />
           </picture>
-          <p style="position:absolute; left:1rem; right:1rem; bottom:0.85rem; margin:0; font-size:0.74rem; color:rgba(247,245,240,0.72); z-index:4;">${site.hostCaption}</p>
           <div class="hero__silhouette-placeholder" aria-hidden="true">
             <div class="hero__silhouette-rim"></div>
             <svg class="hero__silhouette-svg" viewBox="0 0 320 420" fill="none" aria-hidden="true" style="max-height: 320px;">
