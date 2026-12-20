@@ -4,7 +4,7 @@
   "tagline": "Intimacy Without Ignorance.",
   "domain": "https://theintimatedesk.com",
   "locale": "en-GB",
-  "contactEmail": "desk@theintimatedesk.example",
+  "contactEmail": "hello@theintimatedesk.com",
   "discreetBillingDescriptor": "THE INTIMATE DESK DIGITAL [PLACEHOLDER]",
   "ageNotice": "For adults 18+.",
   "nonMedicalNotice": "Educational and editorial publishing only. Not medical, clinical, or therapeutic advice, diagnosis, or treatment.",
@@ -15,7 +15,6 @@
     { "label": "Home", "href": "/" },
     { "label": "Guides", "href": "/guides/" },
     { "label": "Topics", "href": "/topics/" },
-    { "label": "Journal", "href": "/journal/" },
     { "label": "Scripts", "href": "/scripts/" },
     { "label": "Newsletter", "href": "/newsletter/" },
     { "label": "About", "href": "/about/" }
@@ -28,8 +27,8 @@
     { "label": "About", "href": "/about/" },
     { "label": "Guides", "href": "/guides/" },
     { "label": "Topics", "href": "/topics/" },
-    { "label": "Journal", "href": "/journal/" },
     { "label": "Scripts", "href": "/scripts/" },
+    { "label": "Waiting list", "href": "/waiting-list/" },
     { "label": "Newsletter", "href": "/newsletter/" },
     { "label": "Privacy", "href": "/privacy/" },
     { "label": "Terms", "href": "/terms/" },
@@ -45,8 +44,8 @@
         { "label": "Guides", "href": "/guides/" },
         { "label": "Free guide", "href": "/free-guide/" },
         { "label": "Topics", "href": "/topics/" },
-        { "label": "Journal", "href": "/journal/" },
-        { "label": "Scripts", "href": "/scripts/" }
+        { "label": "Scripts", "href": "/scripts/" },
+        { "label": "Waiting list", "href": "/waiting-list/" }
       ]
     },
     {
@@ -62,7 +61,6 @@
       "links": [
         { "label": "Start where it hurts", "href": "/#start-where-it-hurts" },
         { "label": "Featured free guide", "href": "/#free-guide" },
-        { "label": "Journal preview", "href": "/#journal-preview" },
         { "label": "The Desk Brief", "href": "/#newsletter" }
       ]
     },

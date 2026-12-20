@@ -65,8 +65,8 @@ const GLASS_COMMITMENTS = [
   },
   {
     cls: 'glass-card--3',
-    title: 'Reviewed by professionals',
-    desc: 'Reviewers to be added [Placeholder]',
+    title: 'Educational only',
+    desc: 'Non-explicit, non-medical frameworks for adults 18+.',
   },
 ];
 
@@ -84,8 +84,7 @@ function renderGlassCardsHtml(): string {
 }
 
 export function renderHomeHtml(data: HomePageData): string {
-  const { site, forms, articles } = data;
-  const latestArticles = articles.slice(0, 3);
+  const { site, forms } = data;
 
   const baseUrl = site.domain.replace(/\/+$/, '');
   const logoUrl = `${baseUrl}${BRAND_LOGO_PATH}`;
@@ -177,27 +176,6 @@ export function renderHomeHtml(data: HomePageData): string {
       </a>`
   ).join('');
 
-  const journalHtml = latestArticles
-    .map(
-      (article) => `
-      <article class="article-card">
-        <div>
-          <div class="article-card__meta">
-            <span>${article.pillarName}</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>${article.readingTime}</span>
-          </div>
-          <h3 class="article-card__title">${article.title}</h3>
-          <p class="article-card__excerpt">${article.description}</p>
-        </div>
-        <a class="article-card__read" href="/journal/${article.slug}/">
-          <span>Read</span>
-          <span class="topic-tile__arrow">${arrowUpRightSvg}</span>
-        </a>
-      </article>`
-    )
-    .join('');
-
   return `<!doctype html>
 <html lang="en-GB">
 ${head}
@@ -233,7 +211,7 @@ ${head}
       <div class="container hero__content">
         <div class="hero__inner">
           <div class="hero__primary" data-hero-text>
-            <span class="eyebrow-pill">The Intimate Desk &middot; Digital Publishing</span>
+            <span class="eyebrow-pill eyebrow-pill--solid">The Intimate Desk &middot; Digital Publishing</span>
 
             <h1 id="hero-heading" class="hero__title">
               <span class="hero__line-mask"><span class="hero__line hero__line--1">Intimacy</span></span>
@@ -260,8 +238,6 @@ ${head}
               <a href="#start-where-it-hurts">Topics</a>
               <span aria-hidden="true">&middot;</span>
               <a href="#free-guide">Free guide</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="#journal-preview">Journal</a>
               <span aria-hidden="true">&middot;</span>
               <a href="#newsletter">The Desk Brief</a>
             </nav>
@@ -314,8 +290,8 @@ ${head}
           <div class="book-stage" aria-hidden="true">
             <div class="book-3d">
               <div class="book-3d__brand">The Intimate Desk &middot; Free Edition</div>
-              <div class="book-3d__title">The Desire Discrepancy Conversation Checklist</div>
-              <div class="book-3d__foot">Workflow 01 &middot; Topic 11 &middot; Instant PDF</div>
+              <div class="book-3d__title">The Desire Discrepancy Guide</div>
+              <div class="book-3d__foot">Free &middot; Instant PDF &middot; 12 pages</div>
             </div>
           </div>
 
@@ -332,15 +308,15 @@ ${head}
             <ul class="check-list">
               <li>
                 <span class="check-list__dot">${checkSvg}</span>
-                <span>Three calm framing questions to ask before bringing desire up.</span>
+                <span>Scripts you can use tonight.</span>
               </li>
               <li>
                 <span class="check-list__dot">${checkSvg}</span>
-                <span>Word-for-word openers for both partners.</span>
+                <span>A partner worksheet for two.</span>
               </li>
               <li>
                 <span class="check-list__dot">${checkSvg}</span>
-                <span>A five-minute weekly check-in structure with zero pressure.</span>
+                <span>A 14-day mini plan, five minutes a day.</span>
               </li>
             </ul>
 
@@ -350,47 +326,21 @@ ${head}
               buttonLabel: 'Send me the guide',
               placeholder: 'Enter your email address',
               variant: 'dark',
-              consentText: 'By requesting this guide you confirm you are 18+ and agree to receive it by email.',
             })}
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. TEASER: JOURNAL PREVIEW -->
-    <section id="journal-preview" class="section reveal" style="padding-top: 0;" aria-labelledby="journal-heading">
-      <div class="container">
-        <div class="section-head-row">
-          <div>
-            <span class="eyebrow-pill">The Journal</span>
-            <h2 id="journal-heading" class="section-heading">Latest notes from the Desk.</h2>
-          </div>
-          <a class="ghost-cta" href="/journal/">
-            <span>See all articles</span>
-            <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
-          </a>
-        </div>
-
-        <div class="journal-grid">
-          ${journalHtml}
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. TEASER: NEWSLETTER -->
+    <!-- 4. TEASER: NEWSLETTER -->
     <section id="newsletter" class="section reveal" style="padding-top: 0;" aria-labelledby="newsletter-heading">
       <div class="container">
         <div class="newsletter-band">
           <div>
             <span class="eyebrow-pill eyebrow-pill--ivory">Weekly Dispatch</span>
-            <h2 id="newsletter-heading" style="margin-top: 1rem;">The Desk Brief. One idea, one script, every week.</h2>
+            <h2 id="newsletter-heading" style="margin-top: 1rem;">The Desk Brief</h2>
             <p class="newsletter-band__sub">
-              Short, calm reading for Thursday mornings. Private by default.
-            </p>
-            <p style="margin: 1rem 0 0;">
-              <a href="/newsletter/" style="font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: var(--black);">
-                See all issues &rarr;
-              </a>
+              One idea, one script and one sourced myth correction every Sunday.
             </p>
           </div>
 
@@ -401,7 +351,6 @@ ${head}
               buttonLabel: 'Subscribe',
               placeholder: 'Your email address',
               variant: 'light',
-              consentText: 'For adults 18+. Unsubscribe whenever you wish.',
             })}
           </div>
         </div>

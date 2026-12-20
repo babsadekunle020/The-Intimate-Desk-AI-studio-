@@ -24,7 +24,7 @@ samplePages:
     excerpt: "Placeholder preview excerpt: How to open a ten-minute repair check-in without re-litigating every sentence from the night before."
   - title: "Sample Page 18 · Script Matrix [Placeholder]"
     excerpt: "Placeholder preview excerpt: Calm phrasing options when one partner needs quiet time and the other needs reassurance."
-reviewer: "Reviewers to be added [Placeholder]"
+reviewer: "The Intimate Desk"
 faq:
   - question: "How will this be delivered?"
     answer: "Once live on 25 January, your digital PDF arrives immediately by private download link."

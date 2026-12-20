@@ -14,7 +14,7 @@ whoItIsFor:
   - "Individuals and couples wanting a complete starting shelf"
 whatIsInside:
   - "Combined guides across communication, repair, and desire mapping"
-reviewer: "Reviewers to be added [Placeholder]"
+reviewer: "The Intimate Desk"
 guaranteeText: "Discreet billing descriptor. Instant digital delivery."
 checkoutLink: ""
 waitlistFormId: "freeGuideChecklist"

@@ -1,0 +1,81 @@
+import type { SiteDataBundle } from '../contentLoader';
+import { renderFooter } from '../partials/footer';
+import { renderBeehiivForm } from '../partials/forms';
+import { renderHeader } from '../partials/header';
+import { arrowUpRightSvg } from '../partials/icons';
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildSeoDescription, buildSeoTitle, renderHead } from '../seo';
+
+export function renderWaitingListPage(data: SiteDataBundle): string {
+  const { site, forms } = data;
+  const pagePath = '/waiting-list/';
+
+  const head = renderHead(site, {
+    title: buildSeoTitle('Join the Waiting List', site.name),
+    description: buildSeoDescription(
+      'Join the waiting list for upcoming guides and topics from The Intimate Desk. One calm email when new editions open for adults 18+.'
+    ),
+    path: pagePath,
+    ogImagePath: '/og/guides.svg',
+    keywords: ['waiting list', 'upcoming intimacy guides', 'The Intimate Desk'],
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          name: `Waiting List – ${site.name}`,
+          url: buildCanonicalUrl(site.domain, pagePath),
+        },
+        buildBreadcrumbJsonLd(site.domain, [
+          { name: 'Home', path: '/' },
+          { name: 'Waiting list', path: pagePath },
+        ]),
+      ],
+    },
+  });
+
+  return `<!doctype html>
+<html lang="en-GB">
+${head}
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  ${renderHeader(site, '/waiting-list/')}
+
+  <main id="main-content">
+    <section class="inner-hero">
+      <div class="container" style="max-width: 820px;">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><span>Waiting list</span>
+        </nav>
+        <span class="eyebrow-pill" style="margin-top: 1rem;">Early Access</span>
+        <h1 class="inner-hero__title">Join the waiting list.</h1>
+        <p class="inner-hero__lead">
+          We will send one calm email when new guides and topic editions open. While you wait, you can read <em>The Desire Discrepancy Guide</em> for free.
+        </p>
+
+        <div class="waitlist-panel">
+          <p class="waitlist-panel__label" data-waitlist-label>Notify me when new editions launch.</p>
+          ${renderBeehiivForm({
+            formKey: 'topicsWaitlist',
+            formsConfig: forms,
+            buttonLabel: 'Join the waiting list',
+            placeholder: 'Your email address',
+            variant: 'dark',
+          })}
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <a class="ghost-cta" href="/free-guide/">
+            <span>Get the free guide now</span>
+            <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  ${renderFooter(site)}
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>`;
+}

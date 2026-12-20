@@ -63,17 +63,13 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
   },
   {
     slug: 'refunds',
-    title: 'Refund Policy & Discreet Billing',
-    eyebrow: 'Purchases & Billing',
-    lead: '[Placeholder — replace after legal review] Plain-English guarantee and billing statement transparency.',
+    title: 'Refunds & Billing',
+    eyebrow: 'Billing & Access',
+    lead: 'Our guides are free today. Paid products are not on sale yet. When they launch, this page will explain billing, delivery, and refunds.',
     sections: [
       {
-        heading: 'Discreet statement descriptor [Placeholder]',
-        body: 'External hosted checkout displays a plain statement descriptor (placeholder: THE INTIMATE DESK DIGITAL) prior to payment confirmation so your bank statement remains discreet.',
-      },
-      {
-        heading: 'Digital guide refunds [Placeholder]',
-        body: 'Final refund window terms (for example, 30 days on digital guides) will be confirmed here prior to opening paid checkout.',
+        heading: 'Current availability',
+        body: 'Our guides are free today. Paid products are not on sale yet. When they launch, this page will explain billing, delivery, and refunds.',
       },
     ],
   },
@@ -81,17 +77,8 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
     slug: 'contact',
     title: 'Contact the Desk',
     eyebrow: 'Reader & Editorial Support',
-    lead: '[Placeholder — replace after legal review] Reach our editorial and reader support team privately.',
-    sections: [
-      {
-        heading: 'Editorial & support email [Placeholder]',
-        body: 'For guide access questions, billing help, or factual corrections, email desk@theintimatedesk.example [Placeholder].',
-      },
-      {
-        heading: 'Clinical emergencies [Placeholder]',
-        body: 'We cannot provide individual medical or crisis advice by email. If you need urgent medical or mental health support, please contact your local healthcare provider or emergency services.',
-      },
-    ],
+    lead: 'We reply within two working days. Please do not send medical or health details by email.',
+    sections: [],
   },
 ];
 
@@ -152,7 +139,38 @@ ${head}
 
     <section class="section">
       <div class="container legal-body">
-        ${sectionsHtml}
+        ${
+          spec.slug === 'contact'
+            ? `
+        <div class="contact-email-grid">
+          <div class="contact-email-card">
+            <span class="eyebrow-pill">General questions</span>
+            <h2 style="margin-top: 1rem;">
+              <a class="contact-email-card__link" href="mailto:hello@theintimatedesk.com">hello@theintimatedesk.com</a>
+            </h2>
+            <p style="margin: 0.5rem 0 1.25rem; color: var(--text-muted-dark);">For general questions, editorial feedback, or press enquiries.</p>
+            <button type="button" class="ghost-cta ghost-cta--compact" data-copy-text="hello@theintimatedesk.com">
+              <span>Copy email</span>
+            </button>
+          </div>
+
+          <div class="contact-email-card">
+            <span class="eyebrow-pill">Help &amp; support</span>
+            <h2 style="margin-top: 1rem;">
+              <a class="contact-email-card__link" href="mailto:support@theintimatedesk.com">support@theintimatedesk.com</a>
+            </h2>
+            <p style="margin: 0.5rem 0 1.25rem; color: var(--text-muted-dark);">For help downloading a guide or managing your email preferences.</p>
+            <button type="button" class="ghost-cta ghost-cta--compact" data-copy-text="support@theintimatedesk.com">
+              <span>Copy email</span>
+            </button>
+          </div>
+        </div>
+
+        <p style="margin-top: 2rem; color: var(--text-muted-dark); font-size: 1rem;">
+          We reply within two working days. Please do not send medical or health details by email.
+        </p>`
+            : sectionsHtml
+        }
       </div>
     </section>
   </main>
@@ -189,7 +207,7 @@ ${head}
       <span class="eyebrow-pill">404</span>
       <h1 class="inner-hero__title">This page is not on the desk.</h1>
       <p class="inner-hero__lead">
-        The address may have moved, or it does not exist yet. Start from the homepage, explore our guides, or read the latest notes in the Journal.
+        The address may have moved, or it does not exist yet. Start from the homepage or explore our guides.
       </p>
       <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
         <a class="pill-cta" href="/">

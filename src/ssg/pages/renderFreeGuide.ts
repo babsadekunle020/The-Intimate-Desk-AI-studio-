@@ -28,12 +28,12 @@ export function renderFreeGuidePage(data: SiteDataBundle, freeGuide: FreeGuideSc
     title: buildSeoTitle(freeGuide.title, site.name),
     description: buildSeoDescription(
       freeGuide.outcome,
-      'Download this free private PDF checklist from The Intimate Desk—built for couples and adults 18+.'
+      'Download this free private PDF guide from The Intimate Desk—built for couples and adults 18+.'
     ),
     path: pagePath,
     canonicalPath: '/free-guide/',
     ogImagePath: `/og/free-guide-${freeGuide.slug}.svg`,
-    keywords: [freeGuide.title, 'free intimacy guide', 'desire discrepancy checklist'],
+    keywords: [freeGuide.title, 'free intimacy guide', 'The Desire Discrepancy Guide'],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -116,7 +116,7 @@ export function renderFreeGuideThankYouPage(data: SiteDataBundle): string {
   const nextOffer = guides.find((g) => g.slug === 'after-the-fight-repair-protocol');
   const shareUrl = buildCanonicalUrl(site.domain, '/free-guide/');
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-    `Thought this calm guide might be useful for us to read together: The Desire Discrepancy Conversation Checklist — ${shareUrl}`
+    `Thought this calm guide might be useful for us to read together: The Desire Discrepancy Guide — ${shareUrl}`
   )}`;
   const head = renderHead(site, {
     title: `Your free guide is on its way – ${site.name}`,
@@ -143,7 +143,7 @@ ${head}
       <span class="eyebrow-pill" style="margin-top: 1rem;">Delivered</span>
       <h1 class="inner-hero__title">Check your inbox in the next two minutes.</h1>
       <p class="inner-hero__lead">
-        Your copy of The Desire Discrepancy Conversation Checklist is on its way. If you prefer not to wait, use the direct download button below.
+        Your copy of The Desire Discrepancy Guide is on its way. If you prefer not to wait, use the direct download button below.
       </p>
 
       <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
@@ -158,7 +158,7 @@ ${head}
       </div>
 
       <p style="margin-top: 1.5rem; color: var(--text-muted-dark); font-size: 0.96rem;">
-        You will also receive <em>The Desk Brief</em> every Thursday—one calm idea and one word-for-word script, never spam.
+        You will also receive <em>The Desk Brief</em> every Sunday—one idea, one script and one sourced myth correction.
       </p>
 
       ${

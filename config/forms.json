@@ -37,6 +37,20 @@
       "gapNumber": 18,
       "subscribeUrl": "https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=waitlist-repair-protocol",
       "beehiivTag": "waitlist-gap-18"
+    },
+    "guidesWaitlist": {
+      "formId": "form_waitlist_guides_placeholder",
+      "source": "guides-page-waitlist",
+      "gapNumber": 0,
+      "subscribeUrl": "https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=guides-waitlist",
+      "beehiivTag": "waitlist-guides"
+    },
+    "topicsWaitlist": {
+      "formId": "form_waitlist_topics_placeholder",
+      "source": "topics-page-waitlist",
+      "gapNumber": 0,
+      "subscribeUrl": "https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=topics-waitlist",
+      "beehiivTag": "waitlist-topics"
     }
   }
 }

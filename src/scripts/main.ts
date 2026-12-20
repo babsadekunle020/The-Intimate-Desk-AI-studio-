@@ -12,7 +12,47 @@ function initHeaderAndProgress(): void {
   const progress = document.querySelector<HTMLElement>('[data-scroll-progress]');
   const stickyMobile = document.querySelector<HTMLElement>('[data-mobile-sticky]');
   const hero = document.querySelector<HTMLElement>('[data-hero-section]');
+  const footer = document.querySelector<HTMLElement>('footer.site-footer');
+  const forms = Array.from(document.querySelectorAll<HTMLElement>('form[data-tid-form]'));
+  const path = window.location.pathname || '/';
+  const isExcludedStickyPage =
+    path.startsWith('/free-guide');
+
+  let pastHero = false;
+  let footerVisible = false;
+  const visibleForms = new Set<Element>();
   let ticking = false;
+
+  const updateStickyVisibility = () => {
+    if (!stickyMobile) return;
+    if (isExcludedStickyPage || !hero) {
+      stickyMobile.setAttribute('data-visible', 'false');
+      return;
+    }
+    pastHero = hero.getBoundingClientRect().bottom <= 0;
+    const shouldShow = pastHero && !footerVisible && visibleForms.size === 0;
+    stickyMobile.setAttribute('data-visible', shouldShow ? 'true' : 'false');
+  };
+
+  if (stickyMobile && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === footer) {
+            footerVisible = entry.isIntersecting;
+          } else if (entry.isIntersecting) {
+            visibleForms.add(entry.target);
+          } else {
+            visibleForms.delete(entry.target);
+          }
+        });
+        updateStickyVisibility();
+      },
+      { threshold: 0.01 }
+    );
+    if (footer) observer.observe(footer);
+    forms.forEach((f) => observer.observe(f));
+  }
 
   const update = () => {
     const scrollY = window.scrollY || window.pageYOffset;
@@ -24,10 +64,7 @@ function initHeaderAndProgress(): void {
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
       progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
-    if (stickyMobile && hero) {
-      const triggerY = Math.max(280, hero.offsetHeight * 0.72);
-      stickyMobile.setAttribute('data-visible', scrollY > triggerY ? 'true' : 'false');
-    }
+    updateStickyVisibility();
     ticking = false;
   };
 
@@ -41,6 +78,7 @@ function initHeaderAndProgress(): void {
     },
     { passive: true }
   );
+  window.addEventListener('resize', updateStickyVisibility, { passive: true });
   update();
 }
 
@@ -279,6 +317,20 @@ function initForms(): void {
   forms.forEach((form) => {
     populateUtms(form);
 
+    const consentCheckbox = form.querySelector<HTMLInputElement>('[data-consent-checkbox]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+
+    const syncSubmitState = () => {
+      if (submitBtn && consentCheckbox) {
+        submitBtn.disabled = !consentCheckbox.checked;
+      }
+    };
+
+    if (consentCheckbox) {
+      syncSubmitState();
+      consentCheckbox.addEventListener('change', syncSubmitState);
+    }
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
@@ -287,6 +339,15 @@ function initForms(): void {
       const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
 
       if (honeypot && honeypot.value.trim() !== '') {
+        return;
+      }
+
+      if (consentCheckbox && !consentCheckbox.checked) {
+        if (statusEl) {
+          statusEl.dataset.state = 'error';
+          statusEl.textContent = 'Please tick the consent box before submitting.';
+        }
+        consentCheckbox.focus();
         return;
       }
 
@@ -321,6 +382,7 @@ function initForms(): void {
               formId: form.dataset.formId,
               source,
               gap,
+              consent: true,
             }),
           });
           if (!response.ok) throw new Error('Subscribe endpoint returned non-200');
@@ -329,6 +391,7 @@ function initForms(): void {
             statusEl.textContent = 'Subscribed. Check your inbox in two minutes.';
           }
           form.reset();
+          syncSubmitState();
         } catch {
           if (statusEl) {
             statusEl.dataset.state = 'error';
@@ -348,6 +411,33 @@ function initForms(): void {
       if (statusEl) {
         statusEl.dataset.state = 'success';
         statusEl.textContent = `Ready to deliver to ${email}. Connect live Beehiiv URL in /config/forms.json (${form.dataset.formId}).`;
+      }
+    });
+  });
+}
+
+function initWaitlistTargets(): void {
+  const buttons = document.querySelectorAll<HTMLAnchorElement>('[data-waitlist-target]');
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const targetEl = document.getElementById('guides-waitlist');
+      if (!targetEl) return;
+      e.preventDefault();
+      const labelText = btn.dataset.waitlistTarget || '';
+      const labelEl = targetEl.querySelector<HTMLElement>('[data-waitlist-label]');
+      const interestInput = targetEl.querySelector<HTMLInputElement>('[data-waitlist-interest]');
+      if (labelEl && labelText) {
+        labelEl.textContent = `Joining the waiting list for: ${labelText}`;
+      }
+      if (interestInput && labelText) {
+        interestInput.value = labelText;
+      }
+      targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      const emailInput = targetEl.querySelector<HTMLInputElement>('input[type="email"]');
+      if (emailInput) {
+        setTimeout(() => emailInput.focus({ preventScroll: true }), 420);
       }
     });
   });
@@ -410,6 +500,7 @@ initCursorGlow();
 initScrollReveals();
 initMagneticButtons();
 initForms();
+initWaitlistTargets();
 initJournalFilter();
 initCopyButtons();
 initHostImageFallback();

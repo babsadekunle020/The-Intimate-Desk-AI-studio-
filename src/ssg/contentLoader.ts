@@ -161,7 +161,7 @@ export function loadSiteData(rootDir: string, isProdBuild: boolean) {
                 excerpt: 'Preview pages will be added here ahead of launch.',
               },
             ],
-        reviewer: String(data.reviewer || 'Reviewers to be added [Placeholder]'),
+        reviewer: String(data.reviewer || 'The Intimate Desk'),
         faq: Array.isArray(data.faq)
           ? data.faq.map((f: { question?: string; answer?: string }) => ({
               question: String(f.question || ''),

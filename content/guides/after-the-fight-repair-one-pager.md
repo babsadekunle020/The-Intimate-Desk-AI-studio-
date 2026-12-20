@@ -14,7 +14,7 @@ whoItIsFor:
   - "Couples stuck in cold silence after an argument"
 whatIsInside:
   - "A structured 10-minute de-escalation sequence"
-reviewer: "Reviewers to be added [Placeholder]"
+reviewer: "The Intimate Desk"
 guaranteeText: "Free digital download. Delivered privately."
 checkoutLink: ""
 waitlistFormId: "repairProtocolWaitlist"

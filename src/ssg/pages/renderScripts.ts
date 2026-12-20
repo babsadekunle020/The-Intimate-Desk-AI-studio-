@@ -5,24 +5,51 @@ import { renderHeader } from '../partials/header';
 import { arrowUpRightSvg, BRAND_LOGO_PATH } from '../partials/icons';
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildSeoDescription, buildSeoTitle, renderHead } from '../seo';
 
+const FEATURED_SCRIPTS = [
+  {
+    number: '01',
+    label: 'Starting the conversation',
+    text: 'I’d like to talk about us, about closeness. Nothing is wrong; I want us to be better at this. Is now okay, or shall we pick a time?',
+  },
+  {
+    number: '02',
+    label: 'A warm no',
+    text: 'I’m not saying no to you. I’m saying not tonight. Can we pick when? Or could we cuddle instead?',
+  },
+  {
+    number: '03',
+    label: 'Hearing a no',
+    text: 'Thank you for telling me. I’m a bit disappointed, and I’m okay. Can we do something else instead, or choose another time?',
+  },
+  {
+    number: '04',
+    label: 'Pausing when it heats up',
+    text: 'I want to keep talking and I’m getting overwhelmed. Can we pause for 20 minutes and come back to this?',
+  },
+  {
+    number: '05',
+    label: 'Appreciation',
+    text: 'Something I really appreciate about us is [specific thing].',
+  },
+];
+
 export function renderScriptsIndexPage(data: SiteDataBundle): string {
-  const { site, pillars, scripts } = data;
-  const pillarMap = new Map(pillars.map((p) => [p.slug, p.name]));
+  const { site } = data;
 
   const head = renderHead(site, {
-    title: buildSeoTitle('Script Library – Couples Conversation Scripts', site.name),
+    title: buildSeoTitle('Scripts – Five Saveable Conversation Scripts', site.name),
     description: buildSeoDescription(
-      'Word-for-word conversation scripts for couples and adults 18+. Designed to help you start calm, honest intimacy talks without blame.'
+      'Five calm, word-for-word conversation scripts for couples. Copy or save them privately before your next talk.'
     ),
     path: '/scripts/',
     ogImagePath: '/og/scripts.svg',
-    keywords: ['relationship conversation scripts', 'desire discrepancy opener', 'couples communication starters'],
+    keywords: ['relationship conversation scripts', 'starting the conversation', 'a warm no', 'couples scripts'],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'CollectionPage',
-          name: `Script Library – ${site.name}`,
+          name: `Scripts – ${site.name}`,
           url: buildCanonicalUrl(site.domain, '/scripts/'),
         },
         buildBreadcrumbJsonLd(site.domain, [
@@ -33,22 +60,22 @@ export function renderScriptsIndexPage(data: SiteDataBundle): string {
     },
   });
 
-  const cardsHtml = scripts
-    .map(
-      (sc) => `
-      <a class="topic-tile" href="/scripts/${sc.slug}/">
-        <div>
-          <span class="topic-tile__index">${pillarMap.get(sc.pillar) || sc.pillar} &middot; Gap ${String(sc.gapNumber).padStart(2, '0')}</span>
-          <h2 class="topic-tile__title">${sc.title}</h2>
-          <p class="topic-tile__promise">${sc.situation}</p>
+  const cardsHtml = FEATURED_SCRIPTS.map((sc) => {
+    const safeCopy = sc.text.replace(/"/g, '&quot;');
+    return `
+      <article class="script-save-card">
+        <div class="script-save-card__head">
+          <span class="topic-tile__index">${sc.number}</span>
+          <h2 class="script-save-card__label">${sc.label}</h2>
         </div>
-        <span class="topic-tile__foot">
-          <span>Open script card</span>
-          <span class="topic-tile__arrow">${arrowUpRightSvg}</span>
-        </span>
-      </a>`
-    )
-    .join('');
+        <blockquote class="script-save-card__quote">${sc.text}</blockquote>
+        <div class="script-save-card__actions">
+          <button type="button" class="ghost-cta ghost-cta--compact" data-copy-text="${safeCopy}">
+            <span>Save / copy script</span>
+          </button>
+        </div>
+      </article>`;
+  }).join('');
 
   return `<!doctype html>
 <html lang="en-GB">
@@ -64,13 +91,23 @@ ${head}
           <a href="/">Home</a><span aria-hidden="true">/</span><span>Scripts</span>
         </nav>
         <h1 class="inner-hero__title">Word-for-word scripts for hard conversations.</h1>
-        <p class="inner-hero__lead">One script per page—concise enough to read once, save, or screenshot before you talk.</p>
+        <p class="inner-hero__lead">Concise enough to copy, save, or screenshot privately before you talk.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="guide-grid" style="margin-top:0;">${cardsHtml}</div>
+      <div class="container" style="max-width: 920px;">
+        <div class="script-save-grid">
+          ${cardsHtml}
+        </div>
+
+        <div class="scripts-footer-cta">
+          <p class="scripts-footer-cta__text">These are five of the ten scripts in the free guide</p>
+          <a class="pill-cta" href="/free-guide/">
+            <span>Get the free guide</span>
+            <span class="pill-cta__circle">${arrowUpRightSvg}</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>

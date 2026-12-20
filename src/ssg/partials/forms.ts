@@ -7,16 +7,19 @@ interface RenderFormOptions {
   buttonLabel: string;
   placeholder?: string;
   variant?: 'dark' | 'light';
-  consentText: string;
+  consentText?: string;
+  idSuffix?: string;
 }
 
 export function renderBeehiivForm(opts: RenderFormOptions): string {
-  const entry = opts.formsConfig.forms[opts.formKey];
+  const entry = opts.formsConfig.forms[opts.formKey] || opts.formsConfig.forms.guidesWaitlist;
   const isLight = opts.variant === 'light';
   const inputClass = isLight ? 'tid-input tid-input--light' : 'tid-input';
   const buttonClass = isLight ? 'pill-cta pill-cta--dark' : 'pill-cta';
-  const consentClass = isLight ? 'tid-form__consent tid-form__consent--dark' : 'tid-form__consent';
-  const inputId = `email-${opts.formKey}`;
+  const consentClass = isLight ? 'tid-consent-check tid-consent-check--dark' : 'tid-consent-check';
+  const uid = opts.idSuffix ? `${opts.formKey}-${opts.idSuffix}` : opts.formKey;
+  const inputId = `email-${uid}`;
+  const consentId = `consent-${uid}`;
 
   if (opts.formsConfig.mode === 'embed') {
     return `
@@ -27,7 +30,7 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
       data-form-id="${entry.formId}"
       data-embed-url="${opts.formsConfig.embed.embedScriptUrlPlaceholder}"
     >
-      <p class="${consentClass}">Newsletter embed placeholder (${entry.formId}).</p>
+      <p class="tid-form__consent${isLight ? ' tid-form__consent--dark' : ''}">Newsletter embed placeholder (${entry.formId}).</p>
     </div>`;
   }
 
@@ -56,26 +59,37 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
         class="${inputClass}"
         placeholder="${opts.placeholder || 'Your email address'}"
       />
-      <button type="submit" class="${buttonClass}">
+      <button type="submit" class="${buttonClass}" disabled data-submit-btn>
         <span>${opts.buttonLabel}</span>
         <span class="pill-cta__circle">${arrowUpRightSvg}</span>
       </button>
     </div>
 
     <div class="tid-honeypot" aria-hidden="true">
-      <label for="hp-${opts.formKey}">Leave blank</label>
-      <input id="hp-${opts.formKey}" type="text" name="website" tabindex="-1" autocomplete="off" />
+      <label for="hp-${uid}">Leave blank</label>
+      <input id="hp-${uid}" type="text" name="website" tabindex="-1" autocomplete="off" />
     </div>
 
     <input type="hidden" name="form_id" value="${entry.formId}" />
     <input type="hidden" name="source" value="${entry.source}" />
     <input type="hidden" name="gap_number" value="${entry.gapNumber}" />
     <input type="hidden" name="beehiiv_tag" value="${entry.beehiivTag}" />
+    <input type="hidden" name="interest" value="" data-waitlist-interest />
     <input type="hidden" name="utm_source" value="" data-utm="utm_source" />
     <input type="hidden" name="utm_medium" value="" data-utm="utm_medium" />
     <input type="hidden" name="utm_campaign" value="" data-utm="utm_campaign" />
 
-    <p class="${consentClass}">${opts.consentText}</p>
+    <label class="${consentClass}" for="${consentId}">
+      <input
+        id="${consentId}"
+        type="checkbox"
+        name="consent"
+        value="yes"
+        required
+        data-consent-checkbox
+      />
+      <span>I am 18 or over. Send me the guide and a short series of follow-up emails. I can unsubscribe at any time. <a href="/privacy/">Privacy Policy</a></span>
+    </label>
     <p class="tid-form__status" role="status" aria-live="polite" data-form-status></p>
   </form>`;
 }

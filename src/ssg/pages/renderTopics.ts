@@ -4,16 +4,61 @@ import { renderHeader } from '../partials/header';
 import { arrowUpRightSvg } from '../partials/icons';
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildSeoDescription, buildSeoTitle, renderHead } from '../seo';
 
+const TOPIC_CARDS = [
+  {
+    number: '01',
+    title: 'Different levels of desire',
+    promise: 'Talk about frequency without turning one partner into the problem.',
+    available: true,
+    href: '/free-guide/',
+  },
+  {
+    number: '02',
+    title: 'After a fight',
+    promise: 'Move from guarded silence back to emotional and physical safety.',
+    available: false,
+    href: '/waiting-list/',
+  },
+  {
+    number: '03',
+    title: 'Feeling like roommates',
+    promise: 'Rebuild small moments of warmth when daily logistics take over.',
+    available: false,
+    href: '/waiting-list/',
+  },
+  {
+    number: '04',
+    title: 'Performance worry',
+    promise: 'Step out of self-monitoring and understand responsive arousal.',
+    available: false,
+    href: '/waiting-list/',
+  },
+  {
+    number: '05',
+    title: 'A new relationship',
+    promise: 'Set expectations, boundaries, and health conversations early on.',
+    available: false,
+    href: '/waiting-list/',
+  },
+  {
+    number: '06',
+    title: 'Before the wedding',
+    promise: 'Have the honest intimacy conversations most couples skip.',
+    available: false,
+    href: '/waiting-list/',
+  },
+];
+
 export function renderTopicsIndexPage(data: SiteDataBundle): string {
-  const { site, pillars, gaps } = data;
+  const { site } = data;
   const head = renderHead(site, {
-    title: buildSeoTitle('Five Workflows & Topics', site.name),
+    title: buildSeoTitle('Topics', site.name),
     description: buildSeoDescription(
-      'Explore our five educational workflows covering emotional communication, pleasure literacy, sexual health, life stages, and couples exercises.'
+      'Explore six core relationship and intimacy topics for adults 18+. Start free with Different levels of desire or join the waiting list for upcoming guides.'
     ),
     path: '/topics/',
     ogImagePath: '/og/topics.svg',
-    keywords: ['relationship workflows', 'communication and desire', 'pleasure literacy', 'couples exercises'],
+    keywords: ['relationship topics', 'different levels of desire', 'couples communication', 'adults 18+'],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -30,23 +75,33 @@ export function renderTopicsIndexPage(data: SiteDataBundle): string {
     },
   });
 
-  const tilesHtml = pillars
-    .map((pillar) => {
-      const gapCount = gaps.filter((g) => g.pillar === pillar.number).length;
-      return `
-      <a class="topic-tile" href="/topics/${pillar.slug}/">
+  const tilesHtml = TOPIC_CARDS.map((card) =>
+    card.available
+      ? `
+      <a class="topic-tile" href="/free-guide/">
         <div>
-          <span class="topic-tile__index">Workflow 0${pillar.number} &middot; ${gapCount} topics</span>
-          <h2 class="topic-tile__title">${pillar.name}</h2>
-          <p class="topic-tile__promise">${pillar.summary}</p>
+          <span class="status-chip status-chip--live">Free guide available</span>
+          <h2 class="topic-tile__title" style="margin-top: 0.9rem;">${card.title}</h2>
+          <p class="topic-tile__promise">${card.promise}</p>
         </div>
         <span class="topic-tile__foot">
-          <span>Open workflow hub</span>
+          <span>Get the free guide</span>
           <span class="topic-tile__arrow">${arrowUpRightSvg}</span>
         </span>
-      </a>`;
-    })
-    .join('');
+      </a>`
+      : `
+      <div class="topic-tile">
+        <div>
+          <span class="status-chip">Coming soon</span>
+          <h2 class="topic-tile__title" style="margin-top: 0.9rem;">${card.title}</h2>
+          <p class="topic-tile__promise">${card.promise}</p>
+        </div>
+        <a class="ghost-cta" style="align-self: flex-start; margin-top: 1.5rem;" href="/waiting-list/">
+          <span>Join the waiting list</span>
+          <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
+        </a>
+      </div>`
+  ).join('');
 
   return `<!doctype html>
 <html lang="en-GB">
@@ -61,14 +116,14 @@ ${head}
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true">/</span><span>Topics</span>
         </nav>
-        <h1 class="inner-hero__title">Five workflows. Thirty practical topics.</h1>
-        <p class="inner-hero__lead">Every article, script, and guide sits inside one of five core workflows so you can find clear help quickly.</p>
+        <h1 class="inner-hero__title">Start where you are.</h1>
+        <p class="inner-hero__lead">Start free with Different levels of desire, or join the waiting list for any upcoming topic below.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="hurts-rail" style="grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); overflow: visible;">
+        <div class="hurts-rail" style="grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); overflow: visible;">
           ${tilesHtml}
         </div>
       </div>

@@ -1,5 +1,5 @@
 ---
-title: "The Desire Discrepancy Conversation Checklist"
+title: "The Desire Discrepancy Guide"
 slug: "desire-discrepancy-conversation-checklist"
 subtitle: "Start with one honest conversation."
 productType: "free-guide"
@@ -9,18 +9,18 @@ priceAmount: 0
 priceDisplay: "Free"
 status: "on-sale"
 launchDate: "Available now"
-pages: "14 pages · Instant PDF"
+pages: "12 pages · Instant PDF"
 whoItIsFor:
   - "Couples who care for each other yet want intimacy on different schedules"
   - "Partners tired of the same quiet tension or defensiveness"
 whatIsInside:
-  - "Three framing questions before you bring the topic up"
-  - "Word-for-word conversation openers for both partners"
-  - "A five-minute check-in cadence you can actually keep"
-reviewer: "Reviewers to be added [Placeholder]"
+  - "Scripts you can use tonight."
+  - "A partner worksheet for two."
+  - "A 14-day mini plan, five minutes a day."
+reviewer: "The Intimate Desk"
 guaranteeText: "Free digital download. Delivered privately to your inbox."
 checkoutLink: "/free-guide/"
 waitlistFormId: "freeGuideChecklist"
 draft: false
 ---
-A practical, judgement-free checklist for couples navigating different levels of desire.
+A practical, judgement-free guide for couples navigating different levels of desire.

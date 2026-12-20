@@ -12,15 +12,15 @@ function formatStatusLabel(guide: GuideItem): string {
 }
 
 export function renderGuidesIndexPage(data: SiteDataBundle): string {
-  const { site, pillars, guides } = data;
+  const { site, forms } = data;
   const head = renderHead(site, {
     title: buildSeoTitle('Guides & Editions', site.name),
     description: buildSeoDescription(
-      'Digital guides, checklists, and bundles for couples and individuals 18+. Educational, private, and delivered instantly with discreet billing.'
+      'Read The Desire Discrepancy Guide for free today, and join the waiting list for upcoming guides from The Intimate Desk.'
     ),
     path: '/guides/',
     ogImagePath: '/og/guides.svg',
-    keywords: ['relationship guides', 'intimacy workbooks', 'couples checklists', 'desire discrepancy guide'],
+    keywords: ['The Desire Discrepancy Guide', 'relationship guides', 'couples guides', 'waiting list'],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -37,42 +37,6 @@ export function renderGuidesIndexPage(data: SiteDataBundle): string {
     },
   });
 
-  const sectionsHtml = pillars
-    .map((pillar) => {
-      const pillarGuides = guides.filter((g) => g.pillar === pillar.slug);
-      if (pillarGuides.length === 0) return '';
-
-      const cardsHtml = pillarGuides
-        .map(
-          (guide) => `
-        <article class="guide-card">
-          <div>
-            <span class="status-chip ${guide.status === 'on-sale' ? 'status-chip--live' : ''}">${formatStatusLabel(guide)}</span>
-            <h3 style="margin-top: 1rem; font-size: 1.45rem;">${guide.title}</h3>
-            <p style="margin: 0.55rem 0 0; color: var(--text-muted-dark);">${guide.subtitle}</p>
-            <p style="margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--text-subtle-dark);">
-              ${guide.priceDisplay}${guide.foundingPriceDisplay ? ` (${guide.foundingPriceDisplay})` : ''} &middot; ${guide.pages}
-            </p>
-          </div>
-          <a class="pill-cta pill-cta--compact" style="align-self: flex-start;" href="/guides/${guide.slug}/">
-            <span>View edition</span>
-            <span class="pill-cta__circle">${arrowUpRightSvg}</span>
-          </a>
-        </article>`
-        )
-        .join('');
-
-      return `
-      <section class="section" style="padding-block: 3.25rem; border-bottom: 1px solid var(--border-dark);">
-        <div class="container">
-          <span class="eyebrow-pill">Workflow 0${pillar.number}</span>
-          <h2 class="section-heading" style="font-size: clamp(1.7rem, 3vw, 2.5rem);">${pillar.name}</h2>
-          <div class="guide-grid">${cardsHtml}</div>
-        </div>
-      </section>`;
-    })
-    .join('');
-
   return `<!doctype html>
 <html lang="en-GB">
 ${head}
@@ -88,12 +52,105 @@ ${head}
         </nav>
         <h1 class="inner-hero__title">Calm, structured guides for adults.</h1>
         <p class="inner-hero__lead">
-          Each edition combines emotional communication frameworks with practical literacy. Discreet billing and instant digital delivery.
+          Start free today with The Desire Discrepancy Guide, and join the waiting list for upcoming editions.
         </p>
       </div>
     </section>
 
-    ${sectionsHtml}
+    <section class="section" style="padding-bottom: 2.5rem;">
+      <div class="container">
+        <article class="guide-featured-card">
+          <div class="book-stage" aria-hidden="true">
+            <div class="book-3d">
+              <div class="book-3d__brand">The Intimate Desk &middot; Free Edition</div>
+              <div class="book-3d__title">The Desire Discrepancy Guide</div>
+              <div class="book-3d__foot">Free &middot; Instant PDF &middot; 12 pages</div>
+            </div>
+          </div>
+          <div>
+            <span class="status-chip status-chip--live">Free &middot; Available now</span>
+            <h2 class="section-heading" style="margin-top: 1rem;">The Desire Discrepancy Guide</h2>
+            <p style="margin: 0.75rem 0 0; color: var(--text-muted-dark); max-width: 52ch;">
+              Start with one honest conversation about desire—without blame, defensiveness, or guesswork.
+            </p>
+            <ul class="check-list">
+              <li>
+                <span class="check-list__dot">${checkSvg}</span>
+                <span>Scripts you can use tonight.</span>
+              </li>
+              <li>
+                <span class="check-list__dot">${checkSvg}</span>
+                <span>A partner worksheet for two.</span>
+              </li>
+              <li>
+                <span class="check-list__dot">${checkSvg}</span>
+                <span>A 14-day mini plan, five minutes a day.</span>
+              </li>
+            </ul>
+            <div style="margin-top: 1.75rem;">
+              <a class="pill-cta" href="/free-guide/">
+                <span>Get the free guide</span>
+                <span class="pill-cta__circle">${arrowUpRightSvg}</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <span class="eyebrow-pill">Upcoming editions</span>
+        <h2 class="section-heading" style="font-size: clamp(1.7rem, 3vw, 2.5rem);">Coming soon</h2>
+
+        <div class="guide-grid" style="margin-top: 1.75rem;">
+          <article class="guide-card">
+            <div>
+              <span class="status-chip">Coming soon</span>
+              <h3 style="margin-top: 1rem; font-size: 1.45rem;">The After-the-Fight Repair Protocol</h3>
+              <p style="margin: 0.55rem 0 0; color: var(--text-muted-dark);">
+                The After-the-Fight Repair Protocol, planned for late January.
+              </p>
+            </div>
+            <a class="ghost-cta" style="align-self: flex-start;" href="#guides-waitlist" data-waitlist-target="The After-the-Fight Repair Protocol (planned for late January)">
+              <span>Join the waiting list</span>
+              <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
+            </a>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <span class="status-chip">Coming soon</span>
+              <h3 style="margin-top: 1rem; font-size: 1.45rem;">The Desire Discrepancy Truce System</h3>
+              <p style="margin: 0.55rem 0 0; color: var(--text-muted-dark);">
+                The Desire Discrepancy Truce System, planned for early 2027.
+              </p>
+            </div>
+            <a class="ghost-cta" style="align-self: flex-start;" href="#guides-waitlist" data-waitlist-target="The Desire Discrepancy Truce System (planned for early 2027)">
+              <span>Join the waiting list</span>
+              <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides-waitlist" class="section" style="padding-top: 0;">
+      <div class="container" style="max-width: 820px;">
+        <div class="waitlist-panel">
+          <span class="eyebrow-pill">Waiting list</span>
+          <h2 style="margin-top: 1rem; font-size: clamp(1.6rem, 3vw, 2.2rem);">Be the first to hear when upcoming guides open.</h2>
+          <p class="waitlist-panel__label" data-waitlist-label>Join the waiting list for The After-the-Fight Repair Protocol or The Desire Discrepancy Truce System.</p>
+          ${renderBeehiivForm({
+            formKey: 'guidesWaitlist',
+            formsConfig: forms,
+            buttonLabel: 'Join the waiting list',
+            placeholder: 'Your email address',
+            variant: 'dark',
+          })}
+        </div>
+      </div>
+    </section>
   </main>
 
   ${renderFooter(site)}
@@ -266,7 +323,7 @@ ${head}
             <h1 class="inner-hero__title" style="margin-top: 1rem;">${guide.outcomeHeadline}</h1>
             <p class="inner-hero__lead">${guide.subtitle}</p>
             <p style="margin-top: 0.9rem; font-size: 0.92rem; color: var(--text-subtle-dark);">
-              ${guide.priceDisplay}${guide.foundingPriceDisplay ? ` (${guide.foundingPriceDisplay})` : ''} &middot; ${guide.pages} &middot; Reviewed by: ${guide.reviewer}
+              ${guide.priceDisplay}${guide.foundingPriceDisplay ? ` (${guide.foundingPriceDisplay})` : ''} &middot; ${guide.pages}
             </p>
 
             ${actionBlock}

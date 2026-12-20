@@ -40,7 +40,7 @@ export function renderHeader(site: SiteConfig, currentPath = '/'): string {
       </nav>
 
       <div class="header-actions">
-        <a class="pill-cta pill-cta--compact${freeActive ? ' is-active-cta' : ''}" href="${site.primaryCta.href}"${freeActive ? ' aria-current="page"' : ''}>
+        <a class="pill-cta pill-cta--compact header-free-guide-cta${freeActive ? ' is-active-cta' : ''}" href="${site.primaryCta.href}"${freeActive ? ' aria-current="page"' : ''}>
           <span>${site.primaryCta.label}</span>
           <span class="pill-cta__circle">${arrowUpRightSvg}</span>
         </a>

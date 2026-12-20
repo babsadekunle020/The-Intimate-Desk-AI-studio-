@@ -155,6 +155,15 @@ h1, h2, h3, h4 {
   white-space: nowrap;
 }
 
+.eyebrow-pill--solid {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: #080808;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+}
+
 .eyebrow-pill--ivory {
   border-color: rgba(18, 18, 18, 0.16);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 100%);
@@ -247,6 +256,37 @@ h1, h2, h3, h4 {
 .pill-cta--dark:hover {
   background-color: var(--ink);
   box-shadow: 0 12px 32px rgba(8, 8, 8, 0.25);
+}
+
+.pill-cta:disabled,
+.pill-cta[disabled] {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.pill-cta:disabled:hover,
+.pill-cta[disabled]:hover {
+  background-color: var(--yellow);
+  box-shadow: none;
+}
+
+.pill-cta--dark:disabled:hover,
+.pill-cta--dark[disabled]:hover {
+  background-color: var(--black);
+  box-shadow: none;
+}
+
+.pill-cta:disabled .pill-cta__circle,
+.pill-cta[disabled] .pill-cta__circle {
+  transform: none;
+}
+
+.ghost-cta--compact {
+  min-height: 40px;
+  padding: 0.42rem 1.05rem;
+  font-size: 0.85rem;
 }
 
 /* Ghost Pill CTA */
@@ -462,6 +502,16 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+}
+
+.header-free-guide-cta {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .header-free-guide-cta {
+    display: inline-flex;
+  }
 }
 
 .menu-toggle {
@@ -1355,6 +1405,200 @@ h1, h2, h3, h4 {
 
 .tid-form__consent--dark {
   color: rgba(8, 8, 8, 0.72);
+}
+
+.tid-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--text-muted-dark);
+  cursor: pointer;
+}
+
+.tid-consent-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.12rem;
+  flex-shrink: 0;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+
+.tid-consent-check a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.tid-consent-check--dark {
+  color: rgba(8, 8, 8, 0.86);
+}
+
+.tid-consent-check--dark input[type="checkbox"] {
+  accent-color: var(--black);
+}
+
+.tid-consent-check--dark a {
+  color: var(--black);
+}
+
+/* Guides Featured Card, Waitlist Panel, Scripts Cards, About Grid & Contact Cards */
+.guide-featured-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  border-radius: var(--radius-card-lg);
+  border: 1px solid rgba(255, 229, 0, 0.28);
+  background: linear-gradient(150deg, #161612 0%, #0A0A0A 68%);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+@media (min-width: 900px) {
+  .guide-featured-card {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3rem;
+  }
+}
+
+.waitlist-panel {
+  margin-top: 2rem;
+  border-radius: var(--radius-card-lg);
+  border: 1px solid var(--border-dark-strong);
+  background: linear-gradient(180deg, #141414 0%, #0B0B0B 100%);
+  padding: clamp(1.6rem, 3.5vw, 2.6rem);
+}
+
+.waitlist-panel__label {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted-dark);
+  font-size: 0.96rem;
+}
+
+.script-save-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.script-save-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-dark);
+  background: linear-gradient(180deg, #141414 0%, #0C0C0C 100%);
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+}
+
+.script-save-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.script-save-card__label {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--yellow);
+}
+
+.script-save-card__quote {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+  border-left: 3px solid var(--yellow);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+  line-height: 1.4;
+  color: var(--white);
+}
+
+.script-save-card__actions {
+  margin-top: 1.25rem;
+}
+
+.scripts-footer-cta {
+  margin-top: 2.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 229, 0, 0.3);
+  background: #0F0F0B;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.scripts-footer-cta__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--white);
+}
+
+.about-sections-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 780px) {
+  .about-sections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about-section-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-dark);
+  background: linear-gradient(180deg, #141414 0%, #0C0C0C 100%);
+  padding: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.about-section-card h2 {
+  margin-top: 0.75rem;
+  font-size: 1.4rem;
+}
+
+.about-section-card p {
+  margin: 0.65rem 0 0;
+  color: var(--text-muted-dark);
+  line-height: 1.62;
+}
+
+.contact-email-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .contact-email-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-email-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-dark);
+  background: linear-gradient(180deg, #141414 0%, #0C0C0C 100%);
+  padding: 1.75rem;
+}
+
+.contact-email-card__link {
+  color: var(--white);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  word-break: break-word;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 229, 0, 0.55);
+}
+
+.contact-email-card__link:hover {
+  color: var(--yellow);
 }
 
 .tid-form__status {

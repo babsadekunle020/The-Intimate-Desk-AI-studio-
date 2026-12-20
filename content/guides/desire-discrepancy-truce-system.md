@@ -25,7 +25,7 @@ samplePages:
     excerpt: "Placeholder preview excerpt: Separating stress, energy, and emotional safety from attraction."
   - title: "Sample Page 34 · The Soft Decline Script [Placeholder]"
     excerpt: "Placeholder preview excerpt: How to say not tonight without leaving your partner feeling shut out."
-reviewer: "Reviewers to be added [Placeholder]"
+reviewer: "The Intimate Desk"
 faq:
   - question: "When does pre-sale open?"
     answer: "Planned launch is 1 March, with a $29 founding pre-sale price ahead of full $39 release."

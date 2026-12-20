@@ -11,6 +11,7 @@ import { LEGAL_PAGES, render404Page, renderLegalPage } from './pages/renderLegal
 import { renderAboutPage, renderNewsletterPage } from './pages/renderNewsletterAndAbout';
 import { renderScriptDetailPage, renderScriptsIndexPage } from './pages/renderScripts';
 import { renderTopicPillarPage, renderTopicsIndexPage } from './pages/renderTopics';
+import { renderWaitingListPage } from './pages/renderWaitingList';
 
 export interface BuiltStaticSite {
   pages: Map<string, string>;
@@ -29,7 +30,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
     { filename: 'topics.svg', eyebrow: 'Five Workflows', title: 'Five workflows. Thirty practical topics.' },
     { filename: 'journal.svg', eyebrow: 'The Journal', title: 'Evidence-led notes from the Desk.' },
     { filename: 'scripts.svg', eyebrow: 'Script Library', title: 'Word-for-word scripts for hard talks.' },
-    { filename: 'newsletter.svg', eyebrow: 'The Desk Brief', title: 'One idea, one script, every week.' },
+    { filename: 'newsletter.svg', eyebrow: 'The Desk Brief', title: 'One idea, one script and one sourced myth correction every Sunday.' },
     { filename: 'about.svg', eyebrow: 'About The Desk', title: 'We teach understanding, not shame.' },
   ];
 
@@ -105,9 +106,10 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
     });
   });
 
-  // 7. Newsletter & About
+  // 7. Newsletter, About & Waiting List
   pages.set('/newsletter/', renderNewsletterPage(data));
   pages.set('/about/', renderAboutPage(data));
+  pages.set('/waiting-list/', renderWaitingListPage(data));
 
   // 8. Legal Pages
   LEGAL_PAGES.forEach((spec) => {
