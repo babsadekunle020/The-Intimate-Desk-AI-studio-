@@ -689,26 +689,207 @@ h1, h2, h3, h4 {
   padding-bottom: clamp(1.35rem, 3.5vh, 2.25rem);
 }
 
-/* Page Load Black Screen + Thin Yellow Draw Line */
+/* Page Load Close-Up Nocturnal Desk Lamp, Open Diary & Steaming Mugs Loader (< 2s) */
 .hero-veil {
   position: fixed;
   inset: 0;
-  background: var(--black);
+  background: radial-gradient(ellipse 110% 95% at 32% 38%, #2E1F12 0%, #19110A 52%, #0D0906 100%);
   z-index: 55;
   pointer-events: none;
   display: flex;
   align-items: center;
-  animation: veilFade 560ms var(--ease-out-expo) 420ms forwards;
+  justify-content: center;
+  overflow: hidden;
+  animation: veilFade 480ms cubic-bezier(0.22, 1, 0.36, 1) 1400ms forwards;
 }
 
-.hero-veil__line {
-  display: block;
+.desk-loader {
+  position: relative;
   width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, var(--amber) 20%, var(--yellow) 52%, var(--yellow-glow) 82%, transparent 100%);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: deskSceneFade 1860ms ease-in-out 0ms forwards;
+}
+
+.desk-loader__surface {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -4%;
+  height: 62%;
+  background:
+    radial-gradient(ellipse 75% 65% at 44% 28%, rgba(255, 206, 122, 0.22) 0%, rgba(168, 108, 46, 0.08) 42%, transparent 74%),
+    repeating-linear-gradient(
+      91deg,
+      rgba(255, 210, 140, 0.04) 0px,
+      rgba(0, 0, 0, 0.1) 4px,
+      transparent 14px,
+      rgba(74, 42, 20, 0.12) 24px
+    ),
+    linear-gradient(180deg, #3B2516 0%, #27180E 42%, #130B06 100%);
+  border-top: 1px solid rgba(255, 222, 152, 0.18);
+  box-shadow: inset 0 26px 56px rgba(0, 0, 0, 0.34);
+}
+
+.desk-loader__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 84% 78% at 46% 52%, transparent 45%, rgba(8, 5, 3, 0.56) 100%);
+}
+
+.desk-loader__stage {
+  position: relative;
+  width: min(100vw, 1080px);
+  height: clamp(260px, 56vh, 520px);
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-inline: clamp(0.5rem, 2vw, 2rem);
+  padding-bottom: clamp(2rem, 8vh, 4.5rem);
+  perspective: 1000px;
+}
+
+.desk-loader__lamp-beam {
+  position: absolute;
+  top: -20%;
+  left: -4%;
+  width: min(88%, 820px);
+  height: 140%;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse 56% 52% at 32% 44%,
+      rgba(255, 232, 148, 0.46) 0%,
+      rgba(242, 186, 78, 0.24) 36%,
+      rgba(196, 128, 42, 0.08) 64%,
+      transparent 82%
+    );
+  filter: blur(22px);
+  transform-origin: 18% 22%;
+  animation: lampGlowPulse 1700ms ease-in-out 0ms forwards;
+}
+
+.desk-loader__lamp {
+  position: relative;
+  width: clamp(128px, 24vw, 240px);
+  height: auto;
+  flex-shrink: 0;
+  margin-bottom: 0.4rem;
+  margin-right: clamp(-3.2rem, -5.5vw, -1.6rem);
+  z-index: 4;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.45));
+}
+
+.desk-loader__diary {
+  position: relative;
+  width: clamp(260px, 56vw, 540px);
+  flex-shrink: 0;
+  z-index: 3;
+  perspective: 920px;
+}
+
+.desk-loader__shadow {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 1%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10, 6, 3, 0.72) 0%, rgba(10, 6, 3, 0.3) 56%, transparent 82%);
+  filter: blur(10px);
+}
+
+.desk-loader__book {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 16px 32px rgba(0, 0, 0, 0.56))
+    drop-shadow(0 0 28px rgba(255, 214, 122, 0.16));
+}
+
+.desk-loader__turning-page {
+  position: absolute;
+  top: 22.5%;
+  left: 50%;
+  width: 42%;
+  height: 55.5%;
+  border-radius: 2px 8px 5px 2px;
   transform-origin: left center;
-  transform: scaleX(0);
-  animation: lineDraw 420ms var(--ease-out-expo) 30ms forwards;
+  transform-style: preserve-3d;
+  background: linear-gradient(90deg, #D9C8AA 0%, #FFF7E8 28%, #F2E4CB 100%);
+  box-shadow: 0 3px 14px rgba(24, 14, 6, 0.32);
+  opacity: 0.96;
+  will-change: transform, opacity;
+  animation: pageTurn 1350ms cubic-bezier(0.42, 0.08, 0.25, 1) 240ms forwards;
+}
+
+.desk-loader__mugs {
+  position: relative;
+  width: clamp(104px, 21vw, 200px);
+  flex-shrink: 0;
+  margin-bottom: 1.6rem;
+  margin-left: clamp(-2.6rem, -4vw, -1rem);
+  z-index: 2;
+  filter: blur(1.3px);
+  opacity: 0.95;
+}
+
+.desk-loader__mugs-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
+}
+
+.desk-loader__steam {
+  position: absolute;
+  bottom: 64%;
+  width: clamp(22px, 4.5vw, 38px);
+  height: auto;
+  opacity: 0;
+  filter: blur(1.2px);
+  will-change: transform, opacity;
+}
+
+.desk-loader__steam--1 {
+  left: 18%;
+  animation: steamRise 1650ms ease-out 80ms forwards;
+}
+
+.desk-loader__steam--2 {
+  left: 58%;
+  animation: steamRise 1600ms ease-out 220ms forwards;
+}
+
+@media (max-width: 639px) {
+  .desk-loader__stage {
+    padding-bottom: clamp(2.5rem, 12vh, 5rem);
+  }
+  .desk-loader__lamp {
+    position: absolute;
+    left: -6%;
+    bottom: clamp(3.4rem, 15vh, 6rem);
+    width: 148px;
+    margin-right: 0;
+  }
+  .desk-loader__diary {
+    width: 86vw;
+    max-width: 390px;
+  }
+  .desk-loader__mugs {
+    position: absolute;
+    right: -4%;
+    bottom: clamp(5.8rem, 22vh, 9rem);
+    width: 126px;
+    margin-left: 0;
+    filter: blur(1.5px);
+  }
 }
 
 /* Soft Unbounded Luminous Yellow Glow Layer */
@@ -2114,8 +2295,30 @@ h1, h2, h3, h4 {
   to { opacity: 0; visibility: hidden; }
 }
 
-@keyframes lineDraw {
-  to { transform: scaleX(1); }
+@keyframes deskSceneFade {
+  0% { opacity: 0; }
+  14% { opacity: 1; }
+  74% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes lampGlowPulse {
+  0% { opacity: 0.45; transform: scale(0.95); }
+  45% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 0.65; transform: scale(1); }
+}
+
+@keyframes pageTurn {
+  0% { transform: rotateY(0deg) skewY(0deg); filter: brightness(1); }
+  45% { transform: rotateY(-82deg) skewY(-3deg); filter: brightness(1.08); }
+  100% { transform: rotateY(-162deg) skewY(0deg); filter: brightness(0.92); opacity: 0.85; }
+}
+
+@keyframes steamRise {
+  0% { transform: translate3d(0, 8px, 0) scaleX(0.95); opacity: 0; }
+  28% { opacity: 0.72; }
+  72% { opacity: 0.48; }
+  100% { transform: translate3d(4px, -22px, 0) scaleX(1.1); opacity: 0; }
 }
 
 @keyframes heroPhotoZoomIn {
@@ -2723,6 +2926,12 @@ h1, h2, h3, h4 {
   }
   .hero-veil {
     display: none;
+  }
+  .desk-loader,
+  .desk-loader__lamp-beam,
+  .desk-loader__turning-page,
+  .desk-loader__steam {
+    animation: none !important;
   }
   .cursor-glow {
     display: none !important;
