@@ -3,9 +3,9 @@ const ALLOWED_PRODUCTION_ORIGIN = 'https://theintimatedesk.com';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const FORM_TAGS = Object.freeze({
-  guide: ['guide-desire', 'newsletter'],
-  newsletter: ['newsletter'],
-  waitlist: ['waitlist-truce'],
+  guide: ['guide-desire'],
+  newsletter: [],
+  waitlist: [],
 });
 
 function jsonResponse(body, status, allowedOrigin, extraHeaders = {}) {
@@ -319,23 +319,6 @@ export async function onRequest(context) {
   const tagNames = FORM_TAGS[form];
 
   try {
-    // Look up all required tags first so a missing tag returns a clean error early
-    const resolvedTags = [];
-    for (const tagName of tagNames) {
-      const tagId = await findTagIdByName(tagName, apiKey);
-      if (tagId === null || Number.isNaN(tagId)) {
-        return jsonResponse(
-          {
-            ok: false,
-            message: 'We could not finish your signup right now. Please try again later or contact support.',
-          },
-          500,
-          allowedOrigin
-        );
-      }
-      resolvedTags.push({ name: tagName, id: tagId });
-    }
-
     const contact = await createOrFindContact(normalizedEmail, apiKey);
     if (!contact) {
       return jsonResponse(
@@ -345,8 +328,13 @@ export async function onRequest(context) {
       );
     }
 
-    for (const tag of resolvedTags) {
-      const assigned = await addTagToContact(contact.id, tag.id, tag.name, apiKey);
+    for (const tagName of tagNames) {
+      const tagId = await findTagIdByName(tagName, apiKey);
+      if (tagId === null || Number.isNaN(tagId)) {
+        continue;
+      }
+
+      const assigned = await addTagToContact(contact.id, tagId, tagName, apiKey);
       if (!assigned) {
         return jsonResponse(
           {
