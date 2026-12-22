@@ -33,6 +33,12 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
     { filename: 'scripts.svg', eyebrow: 'Script Library', title: 'Word-for-word scripts for hard talks.' },
     { filename: 'newsletter.svg', eyebrow: 'The Desk Brief', title: 'One idea, one script and one sourced myth correction every Sunday.' },
     { filename: 'about.svg', eyebrow: 'About The Desk', title: 'We teach understanding, not shame.' },
+    { filename: 'contact.svg', eyebrow: 'Contact The Desk', title: 'Editorial & reader support.' },
+    { filename: 'waiting-list.svg', eyebrow: 'Early Access', title: 'The Desire Discrepancy Truce System.' },
+    { filename: 'privacy.svg', eyebrow: 'Privacy-First', title: 'Privacy Policy.' },
+    { filename: 'terms.svg', eyebrow: 'Adults 18+', title: 'Terms of Use.' },
+    { filename: 'disclaimer.svg', eyebrow: 'Editorial Scope', title: 'Educational & Non-Medical Disclaimer.' },
+    { filename: 'refunds.svg', eyebrow: 'Billing & Access', title: 'Refunds & Billing.' },
   ];
 
   // 1. Home

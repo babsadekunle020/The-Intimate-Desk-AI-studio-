@@ -24,28 +24,60 @@ export function renderFreeGuidePage(data: SiteDataBundle, freeGuide: FreeGuideSc
     )
     .join('');
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const freeGuideDesc = buildSeoDescription(
+    freeGuide.outcome,
+    'Get this free 12-page PDF guide with scripts, partner worksheet, and a 14-day plan from The Intimate Desk.'
+  );
   const head = renderHead(site, {
-    title: buildSeoTitle(freeGuide.title, site.name),
-    description: buildSeoDescription(
-      freeGuide.outcome,
-      'Download this free private PDF guide from The Intimate Desk—built for couples and adults 18+.'
-    ),
+    title: buildSeoTitle(`${freeGuide.title} (Free PDF)`, site.name),
+    description: freeGuideDesc,
     path: pagePath,
     canonicalPath: '/free-guide/',
     ogImagePath: `/og/free-guide-${freeGuide.slug}.svg`,
-    keywords: [freeGuide.title, 'free intimacy guide', 'The Desire Discrepancy Guide'],
+    keywords: [
+      freeGuide.title,
+      'free intimacy guide',
+      'desire discrepancy PDF',
+      'couples conversation scripts',
+      'different levels of desire',
+    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'WebPage',
           name: freeGuide.title,
-          description: freeGuide.outcome,
+          description: freeGuideDesc,
           url: pageUrl,
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/og/free-guide-${freeGuide.slug}.svg`,
+            width: 1200,
+            height: 630,
+          },
+          mainEntity: {
+            '@type': 'Book',
+            name: freeGuide.title,
+            bookFormat: 'https://schema.org/EBook',
+            inLanguage: 'en-GB',
+            numberOfPages: 12,
+            description: freeGuide.outcome,
+            publisher: { '@id': `${baseUrl}/#organization` },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'GBP',
+              availability: 'https://schema.org/InStock',
+              url: buildCanonicalUrl(site.domain, '/free-guide/'),
+            },
+          },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },
-          { name: 'Free Guide', path: pagePath },
+          { name: 'Free Guide', path: '/free-guide/' },
         ]),
       ],
     },

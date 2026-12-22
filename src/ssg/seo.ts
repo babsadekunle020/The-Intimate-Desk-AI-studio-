@@ -53,13 +53,26 @@ export function cleanSeoText(raw: string): string {
     .trim();
 }
 
+export function getActiveSocialUrls(social?: SiteConfig['social']): string[] {
+  if (!social) return [];
+  return [social.x, social.whatsapp, social.tiktok]
+    .map((u) => (u ?? '').trim())
+    .filter((u) => /^https?:\/\//i.test(u));
+}
+
+function extractXHandle(xUrl?: string): string {
+  const trimmed = (xUrl ?? '').trim();
+  const match = trimmed.match(/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/?$/i);
+  return match ? `@${match[1]}` : '';
+}
+
 export function buildSeoTitle(pageTitle: string, siteName: string): string {
   const clean = cleanSeoText(pageTitle);
   const full = clean.includes(siteName) ? clean : `${clean} – ${siteName}`;
-  if (full.length <= 65) return full;
+  if (full.length <= 60) return full;
 
   const suffix = ` – ${siteName}`;
-  const maxBase = Math.max(24, 65 - suffix.length);
+  const maxBase = Math.max(20, 60 - suffix.length);
   const base = clean.replace(new RegExp(`\\s*[–-]\\s*${siteName}$`), '').trim();
   const sliced = base.slice(0, maxBase).replace(/\s+\S*$/, '').trim();
   return `${sliced}${suffix}`;
@@ -92,6 +105,12 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
   const baseDomain = site.domain.replace(/\/+$/, '');
   const canonicalUrl = buildCanonicalUrl(baseDomain, seo.canonicalPath || seo.path);
   const ogImageUrl = `${baseDomain}${seo.ogImagePath}`;
+  const ogImageType = seo.ogImagePath.endsWith('.svg')
+    ? 'image/svg+xml'
+    : seo.ogImagePath.endsWith('.webp')
+      ? 'image/webp'
+      : 'image/png';
+  const xHandle = extractXHandle(site.social?.x);
 
   const safeTitle = escapeAttr(cleanSeoText(seo.title));
   const safeDescription = escapeAttr(
@@ -121,6 +140,10 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
           .filter(Boolean)
           .join('\n')
       : '';
+
+  const twitterHandleTags = xHandle
+    ? `\n  <meta name="twitter:site" content="${escapeAttr(xHandle)}" />\n  <meta name="twitter:creator" content="${escapeAttr(xHandle)}" />`
+    : '';
 
   const preloadTags: string[] = [];
   if (seo.preloadImage) {
@@ -152,6 +175,7 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
   <meta name="robots" content="${robotsContent}" />
   <meta name="theme-color" content="#080808" />
   <meta name="color-scheme" content="dark" />
+  <meta name="format-detection" content="telephone=no" />
   <link rel="canonical" href="${canonicalUrl}" />
   <link rel="icon" type="image/png" href="/assets/aistudio/file_0000000059f8821082c2faae0f0e45df_ae472c56.png" />
   <link rel="apple-touch-icon" href="/assets/aistudio/file_0000000059f8821082c2faae0f0e45df_ae472c56.png" />
@@ -165,6 +189,8 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
   <meta property="og:description" content="${safeDescription}" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:image" content="${ogImageUrl}" />
+  <meta property="og:image:secure_url" content="${ogImageUrl}" />
+  <meta property="og:image:type" content="${ogImageType}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="${safeTitle}" />${articleTags ? `\n${articleTags}` : ''}
@@ -173,7 +199,7 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${safeDescription}" />
   <meta name="twitter:image" content="${ogImageUrl}" />
-  <meta name="twitter:image:alt" content="${safeTitle}" />${preloadBlock}
+  <meta name="twitter:image:alt" content="${safeTitle}" />${twitterHandleTags}${preloadBlock}
   <link rel="stylesheet" href="/src/styles/global.css" />${jsonLdScript}
   <!-- Cloudflare Web Analytics Placeholder: uncomment and add your token before launch
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_WEB_ANALYTICS_TOKEN_PLACEHOLDER"}'></script>

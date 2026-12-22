@@ -23,14 +23,16 @@ export function renderJournalIndexPage(data: SiteDataBundle, pageNum = 1): strin
   const pageArticles = articles.slice(start, start + JOURNAL_PAGE_SIZE);
   const pagePath = safePage === 1 ? '/journal/' : `/journal/page/${safePage}/`;
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const journalDesc = buildSeoDescription(
+    'Evidence-led articles on desire discrepancy, emotional repair, sexual literacy, and couples communication for adults 18+ at The Intimate Desk.'
+  );
   const head = renderHead(site, {
     title:
       safePage === 1
         ? buildSeoTitle('The Journal – Intimacy Essays & Guides', site.name)
         : buildSeoTitle(`The Journal (Page ${safePage})`, site.name),
-    description: buildSeoDescription(
-      'Evidence-led articles on desire discrepancy, emotional repair, sexual literacy, and couples communication for adults 18+ at The Intimate Desk.'
-    ),
+    description: journalDesc,
     path: pagePath,
     canonicalPath: safePage === 1 ? '/journal/' : pagePath,
     noindex: safePage === 1 && pagePath !== '/journal/' ? true : false,
@@ -42,7 +44,10 @@ export function renderJournalIndexPage(data: SiteDataBundle, pageNum = 1): strin
         {
           '@type': 'CollectionPage',
           name: `The Journal – ${site.name}`,
+          description: journalDesc,
           url: buildCanonicalUrl(site.domain, pagePath),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },
@@ -153,17 +158,26 @@ export function renderArticleDetailPage(data: SiteDataBundle, article: ArticleIt
     })
     .slice(0, 3);
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
   const articleLd: Record<string, unknown> = {
     '@type': 'Article',
     headline: article.title,
     description: article.description,
+    image: `${baseUrl}/og/journal-${article.slug}.svg`,
+    inLanguage: 'en-GB',
     datePublished: article.publishedDate,
     dateModified: article.updatedDate || article.publishedDate,
     mainEntityOfPage: canonicalUrl,
+    isPartOf: { '@id': `${baseUrl}/#website` },
     publisher: {
       '@type': 'Organization',
       name: site.name,
-      logo: `${site.domain.replace(/\/+$/, '')}${BRAND_LOGO_PATH}`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${baseUrl}${BRAND_LOGO_PATH}`,
+        width: 1254,
+        height: 1254,
+      },
     },
   };
   if (article.reviewerName) {

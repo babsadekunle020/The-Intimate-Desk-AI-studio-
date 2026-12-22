@@ -9,21 +9,41 @@ export function renderWaitingListPage(data: SiteDataBundle): string {
   const { site, forms } = data;
   const pagePath = '/waiting-list/';
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const waitlistDesc = buildSeoDescription(
+    'Join the waiting list for The Desire Discrepancy Truce System and upcoming guides from The Intimate Desk. One calm email when new editions open.'
+  );
   const head = renderHead(site, {
     title: buildSeoTitle('Join the Waiting List', site.name),
-    description: buildSeoDescription(
-      'Join the waiting list for upcoming guides and topics from The Intimate Desk. One calm email when new editions open for adults 18+.'
-    ),
+    description: waitlistDesc,
     path: pagePath,
-    ogImagePath: '/og/guides.svg',
-    keywords: ['waiting list', 'upcoming intimacy guides', 'The Intimate Desk'],
+    ogImagePath: '/og/waiting-list.svg',
+    keywords: [
+      'The Desire Discrepancy Truce System',
+      'waiting list',
+      'upcoming intimacy guides',
+      'The Intimate Desk',
+    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'WebPage',
           name: `Waiting List – ${site.name}`,
+          description: waitlistDesc,
           url: buildCanonicalUrl(site.domain, pagePath),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          about: {
+            '@type': 'Product',
+            name: 'The Desire Discrepancy Truce System',
+            brand: { '@type': 'Brand', name: site.name },
+            offers: {
+              '@type': 'Offer',
+              availability: 'https://schema.org/PreSale',
+              url: buildCanonicalUrl(site.domain, pagePath),
+            },
+          },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },

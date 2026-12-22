@@ -1,10 +1,10 @@
 User-agent: *
 Allow: /
 
-# Reserved and non-indexed paths
+# Reserved paths (noindex pages remain crawlable so search engines read meta/X-Robots-Tag noindex)
 Disallow: /18/
 Disallow: /members/
 Disallow: /practitioners/
 
-# Noindex enforcement for /18/ is also applied via X-Robots-Tag in _headers
+# Noindex enforcement is also applied via X-Robots-Tag in _headers
 Sitemap: https://theintimatedesk.com/sitemap.xml

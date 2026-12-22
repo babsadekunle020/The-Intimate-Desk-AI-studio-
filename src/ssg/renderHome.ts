@@ -3,7 +3,7 @@ import { renderFooter } from './partials/footer';
 import { renderBeehiivForm } from './partials/forms';
 import { renderHeader } from './partials/header';
 import { arrowUpRightSvg, BRAND_LOGO_PATH, checkSvg } from './partials/icons';
-import { renderHead } from './seo';
+import { getActiveSocialUrls, renderHead } from './seo';
 
 export interface HomePageData {
   site: SiteConfig;
@@ -126,12 +126,25 @@ export function renderHomeHtml(data: HomePageData): string {
           description: pageDesc,
           email: site.contactEmail,
           areaServed: ['GB', 'US', 'CA', 'AU', 'NG'],
-          contactPoint: {
-            '@type': 'ContactPoint',
-            contactType: 'reader support',
-            email: site.contactEmail,
-            url: `${baseUrl}/contact/`,
-          },
+          ...(getActiveSocialUrls(site.social).length > 0
+            ? { sameAs: getActiveSocialUrls(site.social) }
+            : {}),
+          contactPoint: [
+            {
+              '@type': 'ContactPoint',
+              contactType: 'editorial and general inquiries',
+              email: site.contactEmail,
+              availableLanguage: 'English',
+              url: `${baseUrl}/contact/`,
+            },
+            {
+              '@type': 'ContactPoint',
+              contactType: 'customer support',
+              email: 'support@theintimatedesk.com',
+              availableLanguage: 'English',
+              url: `${baseUrl}/contact/`,
+            },
+          ],
         },
         {
           '@type': 'WebSite',
@@ -148,6 +161,7 @@ export function renderHomeHtml(data: HomePageData): string {
           url: `${baseUrl}/`,
           name: pageTitle,
           description: pageDesc,
+          inLanguage: 'en-GB',
           isPartOf: { '@id': `${baseUrl}/#website` },
           about: { '@id': `${baseUrl}/#organization` },
           primaryImageOfPage: {

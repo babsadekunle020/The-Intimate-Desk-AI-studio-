@@ -12,21 +12,49 @@ function formatStatusLabel(guide: GuideItem): string {
 
 export function renderGuidesIndexPage(data: SiteDataBundle): string {
   const { site, forms } = data;
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const guidesDesc = buildSeoDescription(
+    'Read The Desire Discrepancy Guide for free today, and join the waiting list for upcoming relationship guides from The Intimate Desk.'
+  );
   const head = renderHead(site, {
     title: buildSeoTitle('Guides & Editions', site.name),
-    description: buildSeoDescription(
-      'Read The Desire Discrepancy Guide for free today, and join the waiting list for upcoming guides from The Intimate Desk.'
-    ),
+    description: guidesDesc,
     path: '/guides/',
     ogImagePath: '/og/guides.svg',
-    keywords: ['The Desire Discrepancy Guide', 'relationship guides', 'couples guides', 'waiting list'],
+    keywords: [
+      'The Desire Discrepancy Guide',
+      'The Desire Discrepancy Truce System',
+      'relationship guides',
+      'couples guides',
+      'waiting list',
+    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'CollectionPage',
           name: `Guides & Editions – ${site.name}`,
+          description: guidesDesc,
           url: buildCanonicalUrl(site.domain, '/guides/'),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'The Desire Discrepancy Guide',
+                url: buildCanonicalUrl(site.domain, '/free-guide/'),
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'The Desire Discrepancy Truce System',
+                url: buildCanonicalUrl(site.domain, '/waiting-list/'),
+              },
+            ],
+          },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },
@@ -140,6 +168,7 @@ export function renderGuideDetailPage(data: SiteDataBundle, guide: GuideItem): s
         ? 'https://schema.org/PreOrder'
         : 'https://schema.org/PreSale';
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -148,11 +177,14 @@ export function renderGuideDetailPage(data: SiteDataBundle, guide: GuideItem): s
         name: guide.title,
         description: guide.outcomeHeadline,
         url: canonicalUrl,
+        image: `${baseUrl}/og/guide-${guide.slug}.svg`,
+        brand: { '@type': 'Brand', name: site.name },
         offers: {
           '@type': 'Offer',
           price: String(guide.priceAmount),
           priceCurrency: 'USD',
           availability: availabilityUrl,
+          url: canonicalUrl,
         },
       },
       buildBreadcrumbJsonLd(site.domain, [

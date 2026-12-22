@@ -11,3 +11,15 @@
 
 /practitioners/*
   X-Robots-Tag: noindex, nofollow
+
+/guide/*
+  X-Robots-Tag: noindex, nofollow
+
+/free-guide/thank-you/*
+  X-Robots-Tag: noindex, nofollow
+
+/newsletter-thanks/*
+  X-Robots-Tag: noindex, nofollow
+
+/waitlist-thanks/*
+  X-Robots-Tag: noindex, nofollow

@@ -51,21 +51,43 @@ const TOPIC_CARDS = [
 
 export function renderTopicsIndexPage(data: SiteDataBundle): string {
   const { site, forms } = data;
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const topicsDesc = buildSeoDescription(
+    'Explore six core relationship and intimacy topics for adults 18+. Start free with Different levels of desire or join the waiting list for upcoming guides.'
+  );
   const head = renderHead(site, {
-    title: buildSeoTitle('Topics', site.name),
-    description: buildSeoDescription(
-      'Explore six core relationship and intimacy topics for adults 18+. Start free with Different levels of desire or join the waiting list for upcoming guides.'
-    ),
+    title: buildSeoTitle('Relationship & Intimacy Topics', site.name),
+    description: topicsDesc,
     path: '/topics/',
     ogImagePath: '/og/topics.svg',
-    keywords: ['relationship topics', 'different levels of desire', 'couples communication', 'adults 18+'],
+    keywords: [
+      'relationship topics',
+      'different levels of desire',
+      'after a fight',
+      'feeling like roommates',
+      'performance worry',
+      'couples communication',
+    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'CollectionPage',
           name: `Topics – ${site.name}`,
+          description: topicsDesc,
           url: buildCanonicalUrl(site.domain, '/topics/'),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: TOPIC_CARDS.map((card, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: card.title,
+              description: card.promise,
+              url: buildCanonicalUrl(site.domain, card.href),
+            })),
+          },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },
@@ -146,6 +168,7 @@ export function renderTopicPillarPage(data: SiteDataBundle, pillar: Pillar): str
   const pillarArticles = articles.filter((a) => a.pillar === pillar.slug);
   const pillarScripts = scripts.filter((s) => s.pillar === pillar.slug);
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
   const head = renderHead(site, {
     title: buildSeoTitle(pillar.name, site.name),
     description: buildSeoDescription(
@@ -163,6 +186,8 @@ export function renderTopicPillarPage(data: SiteDataBundle, pillar: Pillar): str
           name: pillar.name,
           description: pillar.summary,
           url: buildCanonicalUrl(site.domain, pagePath),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },

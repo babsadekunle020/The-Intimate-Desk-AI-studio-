@@ -98,10 +98,9 @@ function readJson<T>(rootDir: string, relativePath: string): T {
 
 export function loadSiteData(rootDir: string, isProdBuild: boolean) {
   const site = readJson<SiteConfig>(rootDir, 'data/site.json');
-  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '';
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || '';
   const envOrigin = (
     process.env.SITE_URL ||
-    process.env.APP_URL ||
     (vercelHost ? `https://${vercelHost}` : '')
   ).trim();
   if (/^https?:\/\/.+/i.test(envOrigin) && !envOrigin.includes('MY_APP_URL')) {

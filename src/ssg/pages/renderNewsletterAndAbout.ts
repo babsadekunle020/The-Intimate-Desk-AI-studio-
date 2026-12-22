@@ -2,27 +2,46 @@ import type { SiteDataBundle } from '../contentLoader';
 import { renderFooter } from '../partials/footer';
 import { renderBeehiivForm } from '../partials/forms';
 import { renderHeader } from '../partials/header';
-import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildSeoDescription, buildSeoTitle, renderHead } from '../seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  buildSeoDescription,
+  buildSeoTitle,
+  getActiveSocialUrls,
+  renderHead,
+} from '../seo';
 
 export function renderNewsletterPage(data: SiteDataBundle): string {
   const { site, forms } = data;
   const pagePath = '/newsletter/';
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const newsletterDesc = buildSeoDescription(
+    'One idea, one script and one sourced myth correction every Sunday for adults 18+. Subscribe to The Desk Brief from The Intimate Desk.'
+  );
   const head = renderHead(site, {
     title: buildSeoTitle('The Desk Brief Newsletter', site.name),
-    description: buildSeoDescription(
-      'One idea, one script and one sourced myth correction every Sunday for adults 18+. Calm, private reading from The Intimate Desk.'
-    ),
+    description: newsletterDesc,
     path: pagePath,
     ogImagePath: '/og/newsletter.svg',
-    keywords: ['The Desk Brief', 'intimacy newsletter', 'Sunday relationship scripts'],
+    keywords: ['The Desk Brief', 'intimacy newsletter', 'Sunday relationship scripts', 'couples email newsletter'],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'WebPage',
           name: `The Desk Brief – ${site.name}`,
+          description: newsletterDesc,
           url: buildCanonicalUrl(site.domain, pagePath),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          mainEntity: {
+            '@type': 'CreativeWorkSeries',
+            name: 'The Desk Brief',
+            description: 'Weekly Sunday email featuring one idea, one script, and one sourced myth correction.',
+            publisher: { '@id': `${baseUrl}/#organization` },
+            inLanguage: 'en-GB',
+          },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },
@@ -82,21 +101,35 @@ export function renderAboutPage(data: SiteDataBundle): string {
   const { site } = data;
   const pagePath = '/about/';
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const activeSocials = getActiveSocialUrls(site.social);
+  const aboutDesc = buildSeoDescription(
+    'An independent publisher for adults 18+ creating calm, educational, non-explicit, non-medical intimacy guides and scripts with sources shown.'
+  );
   const head = renderHead(site, {
-    title: buildSeoTitle('About The Intimate Desk', site.name),
-    description: buildSeoDescription(
-      'An independent publisher for adults 18+. Educational, non-explicit, non-medical intimacy guides with sources shown.'
-    ),
+    title: buildSeoTitle('About The Intimate Desk – Independent Publisher', site.name),
+    description: aboutDesc,
     path: pagePath,
     ogImagePath: '/og/about.svg',
-    keywords: ['About The Intimate Desk', 'independent publisher', 'intimacy education'],
+    keywords: ['About The Intimate Desk', 'independent publisher', 'intimacy education', 'editorial standards'],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'AboutPage',
           name: `About ${site.name}`,
+          description: aboutDesc,
           url: buildCanonicalUrl(site.domain, pagePath),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          mainEntity: {
+            '@type': 'Organization',
+            '@id': `${baseUrl}/#organization`,
+            name: site.name,
+            url: `${baseUrl}/`,
+            email: site.contactEmail,
+            ...(activeSocials.length > 0 ? { sameAs: activeSocials } : {}),
+          },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },

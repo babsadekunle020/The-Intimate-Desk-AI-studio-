@@ -1,21 +1,60 @@
 import type { SiteDataBundle } from '../contentLoader';
 import { renderFooter } from '../partials/footer';
 import { renderHeader } from '../partials/header';
-import { arrowUpRightSvg, renderSocialLinks } from '../partials/icons';
-import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildSeoDescription, buildSeoTitle, renderHead } from '../seo';
+import { arrowUpRightSvg, BRAND_LOGO_PATH, plusSvg, renderSocialLinks } from '../partials/icons';
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  buildSeoDescription,
+  buildSeoTitle,
+  getActiveSocialUrls,
+  renderHead,
+} from '../seo';
 
 export interface LegalPageSpec {
   slug: 'privacy' | 'terms' | 'disclaimer' | 'refunds' | 'contact';
   title: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
+  ogImagePath: string;
   eyebrow: string;
   lead: string;
   sections: Array<{ heading: string; body: string }>;
 }
 
+const CONTACT_FAQS = [
+  {
+    question: 'What can I email The Intimate Desk about?',
+    answer:
+      'Use hello@theintimatedesk.com for general questions, editorial feedback, or press enquiries, and support@theintimatedesk.com for help downloading a guide or managing your email preferences.',
+  },
+  {
+    question: 'How quickly do you reply to messages?',
+    answer:
+      'We read every message privately and reply within two working days. We never share your email address with third parties.',
+  },
+  {
+    question: 'Can you give medical, clinical, or therapy advice by email?',
+    answer:
+      'No. The Intimate Desk is an educational publisher for adults 18+, not a clinical or therapeutic service. Please do not send personal health or medical details by email.',
+  },
+  {
+    question: 'Where can I get the free guide or unsubscribe from emails?',
+    answer:
+      'You can request The Desire Discrepancy Guide at theintimatedesk.com/free-guide/ and unsubscribe from The Desk Brief in one click using the link at the bottom of any issue.',
+  },
+];
+
 export const LEGAL_PAGES: LegalPageSpec[] = [
   {
     slug: 'privacy',
     title: 'Privacy Policy',
+    seoTitle: 'Privacy Policy – Minimal Data & No Trackers',
+    seoDescription:
+      'Read how The Intimate Desk protects reader privacy with minimal email collection, cookieless analytics, zero ad trackers, and one-click unsubscribe.',
+    keywords: ['The Intimate Desk privacy policy', 'privacy-first publishing', 'no ad trackers', 'reader privacy'],
+    ogImagePath: '/og/privacy.svg',
     eyebrow: 'Privacy-First Publishing',
     lead: '[Placeholder — replace after legal review] How The Intimate Desk handles minimal email and analytics data.',
     sections: [
@@ -36,6 +75,11 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
   {
     slug: 'terms',
     title: 'Terms of Use',
+    seoTitle: 'Terms of Use – Adults 18+ Digital Publishing',
+    seoDescription:
+      'Review the Terms of Use for The Intimate Desk, covering 18+ readership requirements, personal licensing of guides and scripts, and publishing terms.',
+    keywords: ['The Intimate Desk terms of use', 'adults 18+ terms', 'digital guide licensing'],
+    ogImagePath: '/og/terms.svg',
     eyebrow: 'Adults 18+ & Publishing Terms',
     lead: '[Placeholder — replace after legal review] Terms governing access to The Intimate Desk website and digital editions.',
     sections: [
@@ -52,6 +96,11 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
   {
     slug: 'disclaimer',
     title: 'Educational & Non-Medical Disclaimer',
+    seoTitle: 'Non-Medical Disclaimer – Educational Scope',
+    seoDescription:
+      'Understand the educational scope of The Intimate Desk. Our guides and scripts are non-explicit, non-medical resources for adults 18+, not therapy.',
+    keywords: ['non-medical disclaimer', 'educational intimacy guides', 'editorial scope'],
+    ogImagePath: '/og/disclaimer.svg',
     eyebrow: 'Editorial Scope',
     lead: '[Placeholder — replace after legal review] Clear boundaries around what our educational guides cover—and what they do not.',
     sections: [
@@ -64,6 +113,11 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
   {
     slug: 'refunds',
     title: 'Refunds & Billing',
+    seoTitle: 'Refunds & Billing – Guide Availability',
+    seoDescription:
+      'Check current availability, discreet billing, and refund policies at The Intimate Desk. All published guides are free today while paid editions prepare for launch.',
+    keywords: ['refunds and billing', 'discreet billing', 'The Intimate Desk guides'],
+    ogImagePath: '/og/refunds.svg',
     eyebrow: 'Billing & Access',
     lead: 'Our guides are free today. Paid products are not on sale yet. When they launch, this page will explain billing, delivery, and refunds.',
     sections: [
@@ -76,6 +130,17 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
   {
     slug: 'contact',
     title: 'Contact the Desk',
+    seoTitle: 'Contact The Intimate Desk – Support & Press',
+    seoDescription:
+      'Email The Intimate Desk for editorial feedback, press enquiries, or help downloading a guide. Private replies within two working days. Adults 18+.',
+    keywords: [
+      'contact The Intimate Desk',
+      'The Intimate Desk support',
+      'editorial enquiries',
+      'guide download help',
+      'press contact',
+    ],
+    ogImagePath: '/og/contact.svg',
     eyebrow: 'Reader & Editorial Support',
     lead: 'We reply within two working days. Please do not send medical or health details by email.',
     sections: [],
@@ -85,28 +150,106 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
 export function renderLegalPage(data: SiteDataBundle, spec: LegalPageSpec): string {
   const { site, forms } = data;
   const pagePath = `/${spec.slug}/`;
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const canonicalUrl = buildCanonicalUrl(site.domain, pagePath);
+  const activeSocials = getActiveSocialUrls(site.social);
+
+  const jsonLdGraph: Array<Record<string, unknown>> =
+    spec.slug === 'contact'
+      ? [
+          {
+            '@type': 'ContactPage',
+            '@id': `${canonicalUrl}#contactpage`,
+            name: spec.title,
+            description: spec.seoDescription,
+            url: canonicalUrl,
+            inLanguage: 'en-GB',
+            isPartOf: { '@id': `${baseUrl}/#website` },
+            mainEntity: { '@id': `${baseUrl}/#organization` },
+            primaryImageOfPage: {
+              '@type': 'ImageObject',
+              url: `${baseUrl}${spec.ogImagePath}`,
+              width: 1200,
+              height: 630,
+            },
+          },
+          {
+            '@type': 'Organization',
+            '@id': `${baseUrl}/#organization`,
+            name: site.name,
+            url: `${baseUrl}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${baseUrl}${BRAND_LOGO_PATH}`,
+              width: 1254,
+              height: 1254,
+            },
+            email: site.contactEmail,
+            ...(activeSocials.length > 0 ? { sameAs: activeSocials } : {}),
+            contactPoint: [
+              {
+                '@type': 'ContactPoint',
+                contactType: 'editorial and general inquiries',
+                email: 'hello@theintimatedesk.com',
+                availableLanguage: 'English',
+                url: canonicalUrl,
+              },
+              {
+                '@type': 'ContactPoint',
+                contactType: 'customer support',
+                email: 'support@theintimatedesk.com',
+                availableLanguage: 'English',
+                url: canonicalUrl,
+              },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: CONTACT_FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          },
+          buildBreadcrumbJsonLd(site.domain, [
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: pagePath },
+          ]),
+        ]
+      : [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            name: spec.title,
+            description: spec.seoDescription,
+            url: canonicalUrl,
+            inLanguage: 'en-GB',
+            isPartOf: { '@id': `${baseUrl}/#website` },
+            primaryImageOfPage: {
+              '@type': 'ImageObject',
+              url: `${baseUrl}${spec.ogImagePath}`,
+              width: 1200,
+              height: 630,
+            },
+          },
+          buildBreadcrumbJsonLd(site.domain, [
+            { name: 'Home', path: '/' },
+            { name: spec.title, path: pagePath },
+          ]),
+        ];
 
   const head = renderHead(site, {
-    title: buildSeoTitle(spec.title, site.name),
-    description: buildSeoDescription(
-      spec.lead,
-      'Read The Intimate Desk editorial policies and privacy-first publishing commitments for adults 18+.'
-    ),
+    title: buildSeoTitle(spec.seoTitle, site.name),
+    description: buildSeoDescription(spec.seoDescription),
     path: pagePath,
-    ogImagePath: '/og/home.svg',
+    ogImagePath: spec.ogImagePath,
+    keywords: spec.keywords,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebPage',
-          name: spec.title,
-          url: buildCanonicalUrl(site.domain, pagePath),
-        },
-        buildBreadcrumbJsonLd(site.domain, [
-          { name: 'Home', path: '/' },
-          { name: spec.title, path: pagePath },
-        ]),
-      ],
+      '@graph': jsonLdGraph,
     },
   });
 
@@ -117,6 +260,17 @@ export function renderLegalPage(data: SiteDataBundle, spec: LegalPageSpec): stri
       <p>${sec.body}</p>`
     )
     .join('');
+
+  const contactFaqHtml = CONTACT_FAQS.map(
+    (faq) => `
+          <details class="faq-item">
+            <summary>
+              <span>${faq.question}</span>
+              <span class="faq-item__icon" aria-hidden="true">${plusSvg}</span>
+            </summary>
+            <div class="faq-item__body"><p style="margin:0;">${faq.answer}</p></div>
+          </details>`
+  ).join('');
 
   return `<!doctype html>
 <html lang="en-GB">
@@ -168,6 +322,8 @@ ${head}
 
         <p style="margin-top: 2rem; color: var(--text-muted-dark); font-size: 1rem;">
           We reply within two working days. Please do not send medical or health details by email.
+          Review our <a href="/disclaimer/" style="color: var(--yellow); text-decoration: underline; text-underline-offset: 3px;">non-medical disclaimer</a>
+          or <a href="/privacy/" style="color: var(--yellow); text-decoration: underline; text-underline-offset: 3px;">privacy policy</a> for details.
         </p>
 
         <div class="social-contact-section">
@@ -176,6 +332,13 @@ ${head}
             Reach out by email or follow our official channels below.
           </p>
           ${renderSocialLinks(site.contactEmail, site.social, 'labeled')}
+        </div>
+
+        <div class="social-contact-section">
+          <h2 class="social-contact-section__title">Before you write</h2>
+          <div class="faq-list" style="margin-top: 1.25rem;">
+            ${contactFaqHtml}
+          </div>
         </div>`
             : sectionsHtml
         }

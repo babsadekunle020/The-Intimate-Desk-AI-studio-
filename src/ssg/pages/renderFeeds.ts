@@ -9,7 +9,7 @@ function getSitemapPriority(routePath: string): { changefreq: string; priority: 
   if (routePath.startsWith('/journal/') || routePath.startsWith('/guides/') || routePath.startsWith('/topics/') || routePath.startsWith('/scripts/')) {
     return { changefreq: 'monthly', priority: '0.8' };
   }
-  if (['/about/', '/newsletter/', '/contact/'].includes(routePath)) {
+  if (['/about/', '/newsletter/', '/contact/', '/waiting-list/'].includes(routePath)) {
     return { changefreq: 'monthly', priority: '0.7' };
   }
   return { changefreq: 'yearly', priority: '0.4' };
@@ -24,6 +24,8 @@ export function renderSitemapXml(data: SiteDataBundle, paths: string[]): string 
       !p.startsWith('/practitioners') &&
       p !== '/404.html' &&
       p !== '/free-guide/thank-you/' &&
+      p !== '/newsletter-thanks/' &&
+      p !== '/waitlist-thanks/' &&
       p !== '/guide/' &&
       p !== '/journal/page/1/'
   );
@@ -53,11 +55,10 @@ export function renderRobotsTxt(domain: string): string {
   return `User-agent: *
 Allow: /
 
-# Reserved and non-indexed paths
+# Reserved paths (noindex pages remain crawlable so search engines read meta/X-Robots-Tag noindex)
 Disallow: /18/
 Disallow: /members/
 Disallow: /practitioners/
-Disallow: /free-guide/thank-you/
 
 # Noindex enforcement is also applied via X-Robots-Tag in _headers
 Sitemap: ${cleanDomain}/sitemap.xml
@@ -66,13 +67,14 @@ Sitemap: ${cleanDomain}/sitemap.xml
 
 export function renderRssXml(data: SiteDataBundle): string {
   const { site, articles } = data;
+  const baseDomain = site.domain.replace(/\/+$/, '');
   const itemsXml = articles
     .map((a) => {
       const link = buildCanonicalUrl(site.domain, `/journal/${a.slug}/`);
       return `    <item>
       <title><![CDATA[${a.title}]]></title>
       <link>${link}</link>
-      <guid>${link}</guid>
+      <guid isPermaLink="true">${link}</guid>
       <pubDate>${new Date(a.publishedDate).toUTCString()}</pubDate>
       <description><![CDATA[${a.description}]]></description>
     </item>`;
@@ -80,10 +82,11 @@ export function renderRssXml(data: SiteDataBundle): string {
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${site.name} Journal</title>
     <link>${buildCanonicalUrl(site.domain, '/journal/')}</link>
+    <atom:link href="${baseDomain}/rss.xml" rel="self" type="application/rss+xml" />
     <description>${site.tagline}</description>
     <language>en-gb</language>
 ${itemsXml}

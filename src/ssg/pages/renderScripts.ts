@@ -36,21 +36,41 @@ const FEATURED_SCRIPTS = [
 export function renderScriptsIndexPage(data: SiteDataBundle): string {
   const { site, forms } = data;
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
+  const scriptsDesc = buildSeoDescription(
+    'Five calm, word-for-word conversation scripts for couples. Copy or save them privately before your next talk about desire, boundaries, or repair.'
+  );
   const head = renderHead(site, {
-    title: buildSeoTitle('Scripts – Five Saveable Conversation Scripts', site.name),
-    description: buildSeoDescription(
-      'Five calm, word-for-word conversation scripts for couples. Copy or save them privately before your next talk.'
-    ),
+    title: buildSeoTitle('Five Conversation Scripts', site.name),
+    description: scriptsDesc,
     path: '/scripts/',
     ogImagePath: '/og/scripts.svg',
-    keywords: ['relationship conversation scripts', 'starting the conversation', 'a warm no', 'couples scripts'],
+    keywords: [
+      'relationship conversation scripts',
+      'starting the conversation',
+      'a warm no',
+      'couples scripts',
+      'desire discrepancy scripts',
+    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'CollectionPage',
           name: `Scripts – ${site.name}`,
+          description: scriptsDesc,
           url: buildCanonicalUrl(site.domain, '/scripts/'),
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: FEATURED_SCRIPTS.map((sc, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: sc.label,
+              description: sc.text,
+            })),
+          },
         },
         buildBreadcrumbJsonLd(site.domain, [
           { name: 'Home', path: '/' },
@@ -126,6 +146,7 @@ export function renderScriptDetailPage(data: SiteDataBundle, script: ScriptSchem
   const pagePath = `/scripts/${script.slug}/`;
   const canonicalUrl = buildCanonicalUrl(site.domain, pagePath);
 
+  const baseUrl = site.domain.replace(/\/+$/, '');
   const head = renderHead(site, {
     title: buildSeoTitle(`${script.title} (Script)`, site.name),
     description: buildSeoDescription(
@@ -147,11 +168,21 @@ export function renderScriptDetailPage(data: SiteDataBundle, script: ScriptSchem
           '@type': 'Article',
           headline: script.title,
           description: script.situation,
+          image: `${baseUrl}/og/script-${script.slug}.svg`,
+          inLanguage: 'en-GB',
+          articleSection: pillarName,
           mainEntityOfPage: canonicalUrl,
+          isPartOf: { '@id': `${baseUrl}/#website` },
+          author: { '@type': 'Organization', name: site.name },
           publisher: {
             '@type': 'Organization',
             name: site.name,
-            logo: `${site.domain.replace(/\/+$/, '')}${BRAND_LOGO_PATH}`,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${baseUrl}${BRAND_LOGO_PATH}`,
+              width: 1254,
+              height: 1254,
+            },
           },
         },
         buildBreadcrumbJsonLd(site.domain, [
