@@ -1,6 +1,5 @@
 import type { GuideItem, SiteDataBundle } from '../contentLoader';
 import { renderFooter } from '../partials/footer';
-import { renderBeehiivForm } from '../partials/forms';
 import { renderHeader } from '../partials/header';
 import { arrowUpRightSvg, checkSvg, plusSvg } from '../partials/icons';
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildSeoDescription, buildSeoTitle, renderHead } from '../seo';
@@ -100,24 +99,10 @@ ${head}
 
     <section class="section" style="padding-top: 1rem;">
       <div class="container">
-        <span class="eyebrow-pill">Upcoming editions</span>
+        <span class="eyebrow-pill">Upcoming edition</span>
         <h2 class="section-heading" style="font-size: clamp(1.7rem, 3vw, 2.5rem);">Coming soon</h2>
 
         <div class="guide-grid" style="margin-top: 1.75rem;">
-          <article class="guide-card">
-            <div>
-              <span class="status-chip">Coming soon</span>
-              <h3 style="margin-top: 1rem; font-size: 1.45rem;">The After-the-Fight Repair Protocol</h3>
-              <p style="margin: 0.55rem 0 0; color: var(--text-muted-dark);">
-                The After-the-Fight Repair Protocol, planned for late January.
-              </p>
-            </div>
-            <a class="ghost-cta" style="align-self: flex-start;" href="#guides-waitlist" data-waitlist-target="The After-the-Fight Repair Protocol (planned for late January)">
-              <span>Join the waiting list</span>
-              <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
-            </a>
-          </article>
-
           <article class="guide-card">
             <div>
               <span class="status-chip">Coming soon</span>
@@ -126,7 +111,7 @@ ${head}
                 The Desire Discrepancy Truce System, planned for early 2027.
               </p>
             </div>
-            <a class="ghost-cta" style="align-self: flex-start;" href="#guides-waitlist" data-waitlist-target="The Desire Discrepancy Truce System (planned for early 2027)">
+            <a class="ghost-cta" style="align-self: flex-start;" href="/waiting-list/">
               <span>Join the waiting list</span>
               <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
             </a>
@@ -134,26 +119,9 @@ ${head}
         </div>
       </div>
     </section>
-
-    <section id="guides-waitlist" class="section" style="padding-top: 0;">
-      <div class="container" style="max-width: 820px;">
-        <div class="waitlist-panel">
-          <span class="eyebrow-pill">Waiting list</span>
-          <h2 style="margin-top: 1rem; font-size: clamp(1.6rem, 3vw, 2.2rem);">Be the first to hear when upcoming guides open.</h2>
-          <p class="waitlist-panel__label" data-waitlist-label>Join the waiting list for The After-the-Fight Repair Protocol or The Desire Discrepancy Truce System.</p>
-          ${renderBeehiivForm({
-            formKey: 'guidesWaitlist',
-            formsConfig: forms,
-            buttonLabel: 'Join the waiting list',
-            placeholder: 'Your email address',
-            variant: 'dark',
-          })}
-        </div>
-      </div>
-    </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
@@ -220,32 +188,19 @@ export function renderGuideDetailPage(data: SiteDataBundle, guide: GuideItem): s
   });
 
   const actionBlock =
-    guide.status === 'on-sale'
+    guide.status === 'on-sale' && guide.priceAmount === 0
       ? `
       <div style="margin-top: 1.75rem;">
-        <a class="pill-cta" href="${guide.checkoutLink || '/free-guide/'}" ${guide.checkoutLink.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-          <span>${guide.priceAmount === 0 ? 'Get the free guide' : `Buy now — ${guide.priceDisplay}`}</span>
+        <a class="pill-cta" href="/free-guide/">
+          <span>Get the free guide</span>
           <span class="pill-cta__circle">${arrowUpRightSvg}</span>
         </a>
         ${guide.draft ? '<p style="margin-top:0.65rem; font-size:0.8rem; color:var(--yellow);">Draft demo item — excluded from production build.</p>' : ''}
       </div>`
-      : guide.status === 'waiting-list'
-        ? `
+      : `
       <div style="margin-top: 1.75rem;">
-        <p style="margin:0 0 0.5rem; font-weight:700; color:var(--yellow);">Join the waiting list (${guide.launchDate})</p>
-        ${renderBeehiivForm({
-          formKey: guide.waitlistFormId || 'repairProtocolWaitlist',
-          formsConfig: forms,
-          buttonLabel: 'Notify me on launch',
-          placeholder: 'Your email address',
-          variant: 'dark',
-          consentText: 'One private email when this edition opens. Adults 18+.',
-        })}
-      </div>`
-        : `
-      <div style="margin-top: 1.75rem;">
-        <a class="pill-cta" href="/newsletter/">
-          <span>Get notified (${guide.launchDate})</span>
+        <a class="pill-cta" href="/waiting-list/">
+          <span>Join the waiting list</span>
           <span class="pill-cta__circle">${arrowUpRightSvg}</span>
         </a>
       </div>`;
@@ -374,7 +329,7 @@ ${head}
     }
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

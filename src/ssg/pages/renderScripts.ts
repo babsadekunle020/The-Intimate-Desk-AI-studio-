@@ -34,7 +34,7 @@ const FEATURED_SCRIPTS = [
 ];
 
 export function renderScriptsIndexPage(data: SiteDataBundle): string {
-  const { site } = data;
+  const { site, forms } = data;
 
   const head = renderHead(site, {
     title: buildSeoTitle('Scripts – Five Saveable Conversation Scripts', site.name),
@@ -112,7 +112,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
@@ -120,7 +120,7 @@ ${head}
 }
 
 export function renderScriptDetailPage(data: SiteDataBundle, script: ScriptSchema): string {
-  const { site, pillars, guides } = data;
+  const { site, forms, pillars, guides } = data;
   const pillarName = pillars.find((p) => p.slug === script.pillar)?.name || script.pillar;
   const relatedGuide = guides.find((g) => g.slug === script.relatedGuide);
   const pagePath = `/scripts/${script.slug}/`;
@@ -225,7 +225,7 @@ ${head}
     </div>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

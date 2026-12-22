@@ -83,7 +83,7 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
 ];
 
 export function renderLegalPage(data: SiteDataBundle, spec: LegalPageSpec): string {
-  const { site } = data;
+  const { site, forms } = data;
   const pagePath = `/${spec.slug}/`;
 
   const head = renderHead(site, {
@@ -175,7 +175,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
@@ -183,7 +183,7 @@ ${head}
 }
 
 export function render404Page(data: SiteDataBundle): string {
-  const { site } = data;
+  const { site, forms } = data;
   const head = renderHead(site, {
     title: `Page not found – ${site.name}`,
     description: 'The page you requested could not be found.',
@@ -222,7 +222,7 @@ ${head}
     </div>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

@@ -89,10 +89,10 @@ ${head}
           ${renderBeehiivForm({
             formKey: freeGuide.formId,
             formsConfig: forms,
+            apiForm: 'guide',
             buttonLabel: 'Send me the guide',
             placeholder: 'Your email address',
             variant: 'dark',
-            consentText: 'Free. Private. For adults 18+. Unsubscribe in one click.',
           })}
 
           <a class="partner-share-link" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
@@ -104,7 +104,64 @@ ${head}
     </div>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>`;
+}
+
+export function renderGuideDownloadPage(data: SiteDataBundle): string {
+  const { site, forms } = data;
+  const pagePath = '/guide/';
+  const head = renderHead(site, {
+    title: `Your guide – ${site.name}`,
+    description: 'Download The Desire Discrepancy Guide from The Intimate Desk.',
+    path: pagePath,
+    ogImagePath: '/og/home.svg',
+    noindex: true,
+  });
+
+  return `<!doctype html>
+<html lang="en-GB">
+${head}
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  ${renderHeader(site, '/free-guide/')}
+
+  <main id="main-content" class="section" style="padding-top: clamp(3rem, 7vw, 5.5rem); min-height: 76vh;">
+    <div class="container">
+      <div class="featured-guide-box">
+        <div class="book-stage" aria-hidden="true">
+          <div class="book-3d">
+            <div class="book-3d__brand">The Intimate Desk &middot; Free Edition</div>
+            <div class="book-3d__title">The Desire Discrepancy Guide</div>
+            <div class="book-3d__foot">Free &middot; Instant PDF &middot; 12 pages</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow-pill">Free Guide &middot; PDF</span>
+          <h1 class="inner-hero__title" style="margin-top: 1rem;">Your guide</h1>
+          <p class="inner-hero__lead" style="margin-top: 0.75rem;">Start on page 2, Say this tonight</p>
+
+          <div style="margin-top: 2rem;">
+            <a class="pill-cta" href="/files/TID_Free_Guide_A_Desire_Discrepancy_Guide.pdf" download="TID_Free_Guide_A_Desire_Discrepancy_Guide.pdf">
+              <span>Download the guide</span>
+              <span class="pill-cta__circle">${arrowUpRightSvg}</span>
+            </a>
+          </div>
+
+          <div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.85rem 1.5rem; font-size: 0.94rem;">
+            <a href="/newsletter/" style="color: var(--text-muted-dark); text-decoration: underline; text-underline-offset: 3px;">Join The Desk Brief</a>
+            <a href="/waiting-list/" style="color: var(--text-muted-dark); text-decoration: underline; text-underline-offset: 3px;">Join the Truce System waiting list</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
@@ -112,12 +169,10 @@ ${head}
 }
 
 export function renderFreeGuideThankYouPage(data: SiteDataBundle): string {
-  const { site, guides } = data;
-  const nextOffer = guides.find((g) => g.slug === 'after-the-fight-repair-protocol');
-  const shareUrl = buildCanonicalUrl(site.domain, '/free-guide/');
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-    `Thought this calm guide might be useful for us to read together: The Desire Discrepancy Guide — ${shareUrl}`
-  )}`;
+  const { site, forms } = data;
+  const whatsappText =
+    'I found a calm, practical guide on talking about different levels of desire without blame. Thought it might help us: https://theintimatedesk.com/free-guide/';
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
   const head = renderHead(site, {
     title: `Your free guide is on its way – ${site.name}`,
     description: 'Delivery confirmation and next reading steps from The Intimate Desk.',
@@ -141,46 +196,33 @@ ${head}
         <span>Thank you</span>
       </nav>
       <span class="eyebrow-pill" style="margin-top: 1rem;">Delivered</span>
-      <h1 class="inner-hero__title">Check your inbox in the next two minutes.</h1>
-      <p class="inner-hero__lead">
-        Your copy of The Desire Discrepancy Guide is on its way. If you prefer not to wait, use the direct download button below.
-      </p>
+      <h1 class="inner-hero__title">Check your inbox. If it is in Promotions or Spam, drag it to your main inbox.</h1>
 
       <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
-        <a class="pill-cta" href="/guides/desire-discrepancy-conversation-checklist/">
-          <span>Download guide [Placeholder PDF]</span>
+        <a class="pill-cta" href="/guide/">
+          <span>Download the guide now</span>
           <span class="pill-cta__circle">${arrowUpRightSvg}</span>
         </a>
-        <a class="ghost-cta" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
-          <span>Send to your partner via WhatsApp</span>
+        <a
+          class="ghost-cta"
+          href="${whatsappUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-share-guide
+          data-share-text="${whatsappText.replace(/"/g, '&quot;')}"
+        >
+          <span>Share this guide</span>
           <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
         </a>
       </div>
 
       <p style="margin-top: 1.5rem; color: var(--text-muted-dark); font-size: 0.96rem;">
-        You will also receive <em>The Desk Brief</em> every Sunday—one idea, one script and one sourced myth correction.
+        You will also receive <a href="/newsletter/" style="color: var(--yellow); text-decoration: underline; text-underline-offset: 3px;">The Desk Brief</a> every Sunday—one idea, one script and one sourced myth correction.
       </p>
-
-      ${
-        nextOffer
-          ? `
-      <aside class="guide-card" style="margin-top: 3rem;">
-        <div>
-          <span class="status-chip">${nextOffer.status === 'waiting-list' ? `Waiting list · ${nextOffer.launchDate}` : nextOffer.launchDate}</span>
-          <h2 style="margin-top: 0.9rem; font-size: 1.55rem;">Optional next step: ${nextOffer.title}</h2>
-          <p style="margin: 0.6rem 0 0; color: var(--text-muted-dark);">${nextOffer.subtitle}</p>
-        </div>
-        <a class="ghost-cta" style="align-self: flex-start;" href="/guides/${nextOffer.slug}/">
-          <span>Preview ${nextOffer.priceDisplay} guide</span>
-          <span class="ghost-cta__circle">${arrowUpRightSvg}</span>
-        </a>
-      </aside>`
-          : ''
-      }
     </div>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

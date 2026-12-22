@@ -24,6 +24,7 @@ export function renderSitemapXml(data: SiteDataBundle, paths: string[]): string 
       !p.startsWith('/practitioners') &&
       p !== '/404.html' &&
       p !== '/free-guide/thank-you/' &&
+      p !== '/guide/' &&
       p !== '/journal/page/1/'
   );
 

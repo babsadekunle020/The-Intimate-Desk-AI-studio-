@@ -302,27 +302,22 @@ function initMagneticButtons(): void {
   });
 }
 
-function populateUtms(form: HTMLFormElement): void {
-  const params = new URLSearchParams(window.location.search);
-  ['utm_source', 'utm_medium', 'utm_campaign'].forEach((key) => {
-    const input = form.querySelector<HTMLInputElement>(`input[data-utm="${key}"]`);
-    if (input && params.get(key)) {
-      input.value = params.get(key) || '';
-    }
-  });
-}
-
 function initForms(): void {
   const forms = document.querySelectorAll<HTMLFormElement>('[data-tid-form]');
-  forms.forEach((form) => {
-    populateUtms(form);
+  const ERROR_MESSAGE = 'Something went wrong. Please try again, or email hello@theintimatedesk.com.';
 
+  forms.forEach((form) => {
     const consentCheckbox = form.querySelector<HTMLInputElement>('[data-consent-checkbox]');
     const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const emailInput = form.querySelector<HTMLInputElement>('input[type="email"]');
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+    const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
+
+    let isSubmitting = false;
 
     const syncSubmitState = () => {
-      if (submitBtn && consentCheckbox) {
-        submitBtn.disabled = !consentCheckbox.checked;
+      if (submitBtn) {
+        submitBtn.disabled = isSubmitting || Boolean(consentCheckbox && !consentCheckbox.checked);
       }
     };
 
@@ -333,26 +328,24 @@ function initForms(): void {
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
 
-      const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
-      const emailInput = form.querySelector<HTMLInputElement>('input[type="email"]');
-      const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+      const website = honeypot ? honeypot.value : '';
+      const consent = Boolean(consentCheckbox?.checked);
+      const email = emailInput?.value.trim() || '';
+      const apiForm = form.dataset.apiForm || 'guide';
+      const redirectUrl = form.dataset.redirectUrl || '/';
 
-      if (honeypot && honeypot.value.trim() !== '') {
-        return;
-      }
-
-      if (consentCheckbox && !consentCheckbox.checked) {
+      if (!consent && website.trim() === '') {
         if (statusEl) {
           statusEl.dataset.state = 'error';
           statusEl.textContent = 'Please tick the consent box before submitting.';
         }
-        consentCheckbox.focus();
+        consentCheckbox?.focus();
         return;
       }
 
-      const email = emailInput?.value.trim() || '';
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (website.trim() === '' && (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))) {
         if (statusEl) {
           statusEl.dataset.state = 'error';
           statusEl.textContent = 'Please enter a valid email address.';
@@ -361,83 +354,50 @@ function initForms(): void {
         return;
       }
 
-      const mode = form.dataset.formMode || 'link';
-      const source =
-        form.querySelector<HTMLInputElement>('input[name="source"]')?.value || '';
-      const gap =
-        form.querySelector<HTMLInputElement>('input[name="gap_number"]')?.value || '';
+      isSubmitting = true;
+      syncSubmitState();
+      if (statusEl) {
+        statusEl.dataset.state = '';
+        statusEl.textContent = 'Sending...';
+      }
 
-      if (mode === 'native') {
-        const endpoint = form.dataset.nativeEndpoint || '/api/subscribe';
-        if (statusEl) {
-          statusEl.dataset.state = '';
-          statusEl.textContent = 'Submitting...';
-        }
+      try {
+        const response = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            form: apiForm,
+            email,
+            consent,
+            website,
+          }),
+        });
+
+        let data: { ok?: boolean; message?: string } | null = null;
         try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email,
-              formId: form.dataset.formId,
-              source,
-              gap,
-              consent: true,
-            }),
-          });
-          if (!response.ok) throw new Error('Subscribe endpoint returned non-200');
-          if (statusEl) {
-            statusEl.dataset.state = 'success';
-            statusEl.textContent = 'Subscribed. Check your inbox in two minutes.';
-          }
-          form.reset();
-          syncSubmitState();
+          data = await response.json();
         } catch {
+          data = null;
+        }
+
+        if (!response.ok || !data?.ok) {
           if (statusEl) {
             statusEl.dataset.state = 'error';
-            statusEl.textContent =
-              'Could not reach the placeholder subscribe endpoint yet. Configure your live endpoint in /config/forms.json.';
+            statusEl.textContent = ERROR_MESSAGE;
           }
+          isSubmitting = false;
+          syncSubmitState();
+          return;
         }
-        return;
-      }
 
-      const subscribeUrl = form.dataset.subscribeUrl || '/free-guide/thank-you/';
-      const target = new URL(subscribeUrl, window.location.origin);
-      target.searchParams.set('email', email);
-      target.searchParams.set('source', source);
-      if (gap) target.searchParams.set('gap', gap);
-
-      if (statusEl) {
-        statusEl.dataset.state = 'success';
-        statusEl.textContent = `Ready to deliver to ${email}. Connect live Beehiiv URL in /config/forms.json (${form.dataset.formId}).`;
-      }
-    });
-  });
-}
-
-function initWaitlistTargets(): void {
-  const buttons = document.querySelectorAll<HTMLAnchorElement>('[data-waitlist-target]');
-  if (!buttons.length) return;
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      const targetEl = document.getElementById('guides-waitlist');
-      if (!targetEl) return;
-      e.preventDefault();
-      const labelText = btn.dataset.waitlistTarget || '';
-      const labelEl = targetEl.querySelector<HTMLElement>('[data-waitlist-label]');
-      const interestInput = targetEl.querySelector<HTMLInputElement>('[data-waitlist-interest]');
-      if (labelEl && labelText) {
-        labelEl.textContent = `Joining the waiting list for: ${labelText}`;
-      }
-      if (interestInput && labelText) {
-        interestInput.value = labelText;
-      }
-      targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-      const emailInput = targetEl.querySelector<HTMLInputElement>('input[type="email"]');
-      if (emailInput) {
-        setTimeout(() => emailInput.focus({ preventScroll: true }), 420);
+        window.location.assign(redirectUrl);
+      } catch {
+        if (statusEl) {
+          statusEl.dataset.state = 'error';
+          statusEl.textContent = ERROR_MESSAGE;
+        }
+        isSubmitting = false;
+        syncSubmitState();
       }
     });
   });
@@ -479,6 +439,24 @@ function initCopyButtons(): void {
   });
 }
 
+function initShareButtons(): void {
+  document.querySelectorAll<HTMLAnchorElement>('[data-share-guide]').forEach((el) => {
+    el.addEventListener('click', async (event) => {
+      const text = el.dataset.shareText || '';
+      if (!text || typeof navigator.share !== 'function') {
+        return; // Falls back natively to the URL-encoded https://wa.me/ href
+      }
+      event.preventDefault();
+      try {
+        await navigator.share({ text });
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        window.location.assign(el.href);
+      }
+    });
+  });
+}
+
 function initHostImageFallback(): void {
   document.querySelectorAll<HTMLImageElement>('[data-host-wrap] img.hero__portrait').forEach((img) => {
     const markMissing = () => {
@@ -500,7 +478,7 @@ initCursorGlow();
 initScrollReveals();
 initMagneticButtons();
 initForms();
-initWaitlistTargets();
 initJournalFilter();
 initCopyButtons();
+initShareButtons();
 initHostImageFallback();

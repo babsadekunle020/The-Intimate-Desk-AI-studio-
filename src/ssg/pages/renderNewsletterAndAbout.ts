@@ -60,6 +60,7 @@ ${head}
             ${renderBeehiivForm({
               formKey: 'deskBriefNewsletter',
               formsConfig: forms,
+              apiForm: 'newsletter',
               buttonLabel: 'Subscribe',
               placeholder: 'Your email address',
               variant: 'light',
@@ -70,7 +71,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
@@ -164,7 +165,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, data.forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

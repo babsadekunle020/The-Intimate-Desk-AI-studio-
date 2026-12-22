@@ -4,13 +4,14 @@ import { loadSiteData } from './contentLoader';
 import { writeOgImages, type OgCardSpec } from './ogGenerator';
 import { renderHomeHtml } from './renderHome';
 import { renderFeeds } from './routeHelpers';
-import { renderFreeGuidePage, renderFreeGuideThankYouPage } from './pages/renderFreeGuide';
+import { renderFreeGuidePage, renderFreeGuideThankYouPage, renderGuideDownloadPage } from './pages/renderFreeGuide';
 import { renderGuideDetailPage, renderGuidesIndexPage } from './pages/renderGuides';
 import { JOURNAL_PAGE_SIZE, renderArticleDetailPage, renderJournalIndexPage } from './pages/renderJournal';
 import { LEGAL_PAGES, render404Page, renderLegalPage } from './pages/renderLegalAnd404';
 import { renderAboutPage, renderNewsletterPage } from './pages/renderNewsletterAndAbout';
 import { renderScriptDetailPage, renderScriptsIndexPage } from './pages/renderScripts';
 import { renderTopicPillarPage, renderTopicsIndexPage } from './pages/renderTopics';
+import { renderNewsletterThanksPage, renderWaitlistThanksPage } from './pages/renderThanks';
 import { renderWaitingListPage } from './pages/renderWaitingList';
 
 export interface BuiltStaticSite {
@@ -57,6 +58,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
     });
   });
   pages.set('/free-guide/thank-you/', renderFreeGuideThankYouPage(data));
+  pages.set('/guide/', renderGuideDownloadPage(data));
 
   // 3. Guides Index & Detail Pages (draft items excluded when isProdBuild === true)
   pages.set('/guides/', renderGuidesIndexPage(data));
@@ -106,10 +108,12 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
     });
   });
 
-  // 7. Newsletter, About & Waiting List
+  // 7. Newsletter, About, Waiting List & Confirmation Pages
   pages.set('/newsletter/', renderNewsletterPage(data));
+  pages.set('/newsletter-thanks/', renderNewsletterThanksPage(data));
   pages.set('/about/', renderAboutPage(data));
   pages.set('/waiting-list/', renderWaitingListPage(data));
+  pages.set('/waitlist-thanks/', renderWaitlistThanksPage(data));
 
   // 8. Legal Pages
   LEGAL_PAGES.forEach((spec) => {

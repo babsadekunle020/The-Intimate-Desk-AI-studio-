@@ -47,16 +47,18 @@ ${head}
           <a href="/">Home</a><span aria-hidden="true">/</span><span>Waiting list</span>
         </nav>
         <span class="eyebrow-pill" style="margin-top: 1rem;">Early Access</span>
-        <h1 class="inner-hero__title">Join the waiting list.</h1>
+        <h1 class="inner-hero__title">The Desire Discrepancy Truce System</h1>
         <p class="inner-hero__lead">
-          We will send one calm email when new guides and topic editions open. While you wait, you can read <em>The Desire Discrepancy Guide</em> for free.
+          Leave your email and we will send one message when <em>The Desire Discrepancy Truce System</em> opens. While you wait, you can read <em>The Desire Discrepancy Guide</em> for free.
         </p>
 
         <div class="waitlist-panel">
-          <p class="waitlist-panel__label" data-waitlist-label>Notify me when new editions launch.</p>
+          <p class="waitlist-panel__label">Notify me when The Desire Discrepancy Truce System opens.</p>
           ${renderBeehiivForm({
-            formKey: 'topicsWaitlist',
+            formKey: 'truceSystemWaitlist',
             formsConfig: forms,
+            apiForm: 'waitlist',
+            redirectUrl: '/waitlist-thanks/',
             buttonLabel: 'Join the waiting list',
             placeholder: 'Your email address',
             variant: 'dark',
@@ -73,7 +75,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

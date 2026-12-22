@@ -1,7 +1,8 @@
-import type { SiteConfig } from '../contentLoader';
+import type { FormsConfig, SiteConfig } from '../contentLoader';
+import { renderBeehiivForm } from './forms';
 import { renderBrandLogo } from './icons';
 
-export function renderFooter(site: SiteConfig): string {
+export function renderFooter(site: SiteConfig, forms?: FormsConfig): string {
   const columnsHtml = (site.footerSitemap || [])
     .map(
       (col) => `
@@ -14,6 +15,22 @@ export function renderFooter(site: SiteConfig): string {
     )
     .join('');
 
+  const footerNewsletterHtml = forms
+    ? `
+        <div style="margin-top: 1.5rem; max-width: 440px;">
+          <p style="margin: 0 0 0.5rem; font-weight: 700; font-size: 0.9rem; color: var(--white);">The Desk Brief</p>
+          ${renderBeehiivForm({
+            formKey: 'deskBriefNewsletter',
+            formsConfig: forms,
+            apiForm: 'newsletter',
+            buttonLabel: 'Subscribe',
+            placeholder: 'Your email address',
+            variant: 'dark',
+            idSuffix: 'footer',
+          })}
+        </div>`
+    : '';
+
   return `
   <footer class="site-footer">
     <div class="container">
@@ -25,7 +42,8 @@ export function renderFooter(site: SiteConfig): string {
           <p style="margin: 1rem 0 0; max-width: 38ch; color: var(--text-muted-dark); font-size: 0.94rem;">
             ${site.tagline} Educational guides, conversation scripts, and practical exercises for adults.
           </p>
-          <p style="margin: 0.85rem 0 0; font-size: 0.85rem; color: var(--text-subtle-dark);">
+          ${footerNewsletterHtml}
+          <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-subtle-dark);">
             Editorial &amp; reader support:
             <a href="/contact/" style="color: var(--text-on-dark); text-decoration: underline; text-underline-offset: 3px;">Contact the Desk</a>
           </p>

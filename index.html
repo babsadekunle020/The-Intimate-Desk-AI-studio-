@@ -142,7 +142,7 @@
             <img
               class="hero__portrait"
               src="/assets/host-mobile.webp"
-              alt="Editorial host for The Intimate Desk"
+              alt="Illustrated AI host wearing a dark blazer over a black knit top"
               width="1280"
               height="1512"
               decoding="async"
@@ -223,6 +223,11 @@
       </div>
     </section>
 
+    <div class="hero-caption">
+      <div class="container">
+        <p class="hero-caption__text">Our host is an illustrated AI character, not a real person.</p>
+      </div>
+    </div>
 
     <!-- Mobile / Tablet horizontal scroll glass cards below hero fold -->
     <section class="mobile-cards-band" aria-label="Editorial commitments">
@@ -401,13 +406,10 @@
   <form
     class="tid-form"
     method="post"
-    action="https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=desire-checklist"
+    action="/api/subscribe"
     data-tid-form
-    data-form-mode="link"
-    data-form-id="form_free_guide_desire_checklist_placeholder"
-    data-subscribe-url="https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=desire-checklist"
-    data-thank-you-url="/free-guide/thank-you/"
-    data-native-endpoint="/api/subscribe"
+    data-api-form="guide"
+    data-redirect-url="/free-guide/thank-you/"
     novalidate
   >
     <div class="tid-form__row">
@@ -432,28 +434,19 @@
 
     <div class="tid-honeypot" aria-hidden="true">
       <label for="hp-freeGuideChecklist">Leave blank</label>
-      <input id="hp-freeGuideChecklist" type="text" name="website" tabindex="-1" autocomplete="off" />
+      <input id="hp-freeGuideChecklist" type="text" name="website" tabindex="-1" autocomplete="off" value="" />
     </div>
-
-    <input type="hidden" name="form_id" value="form_free_guide_desire_checklist_placeholder" />
-    <input type="hidden" name="source" value="homepage-featured-free-guide" />
-    <input type="hidden" name="gap_number" value="11" />
-    <input type="hidden" name="beehiiv_tag" value="lead-free-guide-gap-11" />
-    <input type="hidden" name="interest" value="" data-waitlist-interest />
-    <input type="hidden" name="utm_source" value="" data-utm="utm_source" />
-    <input type="hidden" name="utm_medium" value="" data-utm="utm_medium" />
-    <input type="hidden" name="utm_campaign" value="" data-utm="utm_campaign" />
 
     <label class="tid-consent-check" for="consent-freeGuideChecklist">
       <input
         id="consent-freeGuideChecklist"
         type="checkbox"
         name="consent"
-        value="yes"
+        value="true"
         required
         data-consent-checkbox
       />
-      <span>I am 18 or over. Send me the guide and a short series of follow-up emails. I can unsubscribe at any time. <a href="/privacy/">Privacy Policy</a></span>
+      <span>I am 18 or over. Send me the guide and The Desk Brief, a free weekly email. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a></span>
     </label>
     <p class="tid-form__status" role="status" aria-live="polite" data-form-status></p>
   </form>
@@ -479,13 +472,10 @@
   <form
     class="tid-form"
     method="post"
-    action="https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=desk-brief"
+    action="/api/subscribe"
     data-tid-form
-    data-form-mode="link"
-    data-form-id="form_desk_brief_newsletter_placeholder"
-    data-subscribe-url="https://theintimatedesk.beehiiv.com/subscribe?utm_source=tid&utm_campaign=desk-brief"
-    data-thank-you-url="/free-guide/thank-you/"
-    data-native-endpoint="/api/subscribe"
+    data-api-form="newsletter"
+    data-redirect-url="/newsletter-thanks/"
     novalidate
   >
     <div class="tid-form__row">
@@ -510,28 +500,19 @@
 
     <div class="tid-honeypot" aria-hidden="true">
       <label for="hp-deskBriefNewsletter">Leave blank</label>
-      <input id="hp-deskBriefNewsletter" type="text" name="website" tabindex="-1" autocomplete="off" />
+      <input id="hp-deskBriefNewsletter" type="text" name="website" tabindex="-1" autocomplete="off" value="" />
     </div>
-
-    <input type="hidden" name="form_id" value="form_desk_brief_newsletter_placeholder" />
-    <input type="hidden" name="source" value="homepage-desk-brief-band" />
-    <input type="hidden" name="gap_number" value="0" />
-    <input type="hidden" name="beehiiv_tag" value="newsletter-desk-brief" />
-    <input type="hidden" name="interest" value="" data-waitlist-interest />
-    <input type="hidden" name="utm_source" value="" data-utm="utm_source" />
-    <input type="hidden" name="utm_medium" value="" data-utm="utm_medium" />
-    <input type="hidden" name="utm_campaign" value="" data-utm="utm_campaign" />
 
     <label class="tid-consent-check tid-consent-check--dark" for="consent-deskBriefNewsletter">
       <input
         id="consent-deskBriefNewsletter"
         type="checkbox"
         name="consent"
-        value="yes"
+        value="true"
         required
         data-consent-checkbox
       />
-      <span>I am 18 or over. Send me the guide and a short series of follow-up emails. I can unsubscribe at any time. <a href="/privacy/">Privacy Policy</a></span>
+      <span>I am 18 or over. Send me The Desk Brief every Sunday. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a></span>
     </label>
     <p class="tid-form__status" role="status" aria-live="polite" data-form-status></p>
   </form>
@@ -562,7 +543,59 @@
           <p style="margin: 1rem 0 0; max-width: 38ch; color: var(--text-muted-dark); font-size: 0.94rem;">
             Intimacy Without Ignorance. Educational guides, conversation scripts, and practical exercises for adults.
           </p>
-          <p style="margin: 0.85rem 0 0; font-size: 0.85rem; color: var(--text-subtle-dark);">
+          
+        <div style="margin-top: 1.5rem; max-width: 440px;">
+          <p style="margin: 0 0 0.5rem; font-weight: 700; font-size: 0.9rem; color: var(--white);">The Desk Brief</p>
+          
+  <form
+    class="tid-form"
+    method="post"
+    action="/api/subscribe"
+    data-tid-form
+    data-api-form="newsletter"
+    data-redirect-url="/newsletter-thanks/"
+    novalidate
+  >
+    <div class="tid-form__row">
+      <label class="sr-only" for="email-deskBriefNewsletter-footer">Email address</label>
+      <input
+        id="email-deskBriefNewsletter-footer"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        class="tid-input"
+        placeholder="Your email address"
+      />
+      <button type="submit" class="pill-cta" disabled data-submit-btn>
+        <span>Subscribe</span>
+        <span class="pill-cta__circle"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      </button>
+    </div>
+
+    <div class="tid-honeypot" aria-hidden="true">
+      <label for="hp-deskBriefNewsletter-footer">Leave blank</label>
+      <input id="hp-deskBriefNewsletter-footer" type="text" name="website" tabindex="-1" autocomplete="off" value="" />
+    </div>
+
+    <label class="tid-consent-check" for="consent-deskBriefNewsletter-footer">
+      <input
+        id="consent-deskBriefNewsletter-footer"
+        type="checkbox"
+        name="consent"
+        value="true"
+        required
+        data-consent-checkbox
+      />
+      <span>I am 18 or over. Send me The Desk Brief every Sunday. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a></span>
+    </label>
+    <p class="tid-form__status" role="status" aria-live="polite" data-form-status></p>
+  </form>
+        </div>
+          <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-subtle-dark);">
             Editorial &amp; reader support:
             <a href="/contact/" style="color: var(--text-on-dark); text-decoration: underline; text-underline-offset: 3px;">Contact the Desk</a>
           </p>

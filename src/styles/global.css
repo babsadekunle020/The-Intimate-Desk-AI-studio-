@@ -1042,6 +1042,27 @@ h1, h2, h3, h4 {
 }
 
 
+.hero-caption {
+  background: #080808;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding-block: 0.7rem;
+}
+
+.hero-caption__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-caption__text {
+    text-align: left;
+  }
+}
+
 /* Mobile Horizontal Scroll Glass Cards Below Fold (< 1024px) */
 .mobile-cards-band {
   background: #080808;

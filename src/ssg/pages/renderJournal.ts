@@ -16,7 +16,7 @@ import {
 export const JOURNAL_PAGE_SIZE = 6;
 
 export function renderJournalIndexPage(data: SiteDataBundle, pageNum = 1): string {
-  const { site, pillars, articles } = data;
+  const { site, forms, pillars, articles } = data;
   const totalPages = Math.max(1, Math.ceil(articles.length / JOURNAL_PAGE_SIZE));
   const safePage = Math.min(Math.max(1, pageNum), totalPages);
   const start = (safePage - 1) * JOURNAL_PAGE_SIZE;
@@ -129,7 +129,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
@@ -331,11 +331,11 @@ ${head}
           <div>
             ${renderBeehiivForm({
               formKey: 'deskBriefNewsletter',
+              apiForm: 'newsletter',
               formsConfig: forms,
               buttonLabel: 'Subscribe',
               placeholder: 'Your email address',
               variant: 'light',
-              consentText: 'For adults 18+. Unsubscribe whenever you wish.',
             })}
           </div>
         </div>
@@ -343,7 +343,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

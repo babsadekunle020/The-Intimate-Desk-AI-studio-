@@ -197,7 +197,7 @@ ${head}
             <img
               class="hero__portrait"
               src="/assets/host-mobile.webp"
-              alt="Editorial host for The Intimate Desk"
+              alt="Illustrated AI host wearing a dark blazer over a black knit top"
               width="1280"
               height="1512"
               decoding="async"
@@ -253,6 +253,11 @@ ${head}
       </div>
     </section>
 
+    <div class="hero-caption">
+      <div class="container">
+        <p class="hero-caption__text">Our host is an illustrated AI character, not a real person.</p>
+      </div>
+    </div>
 
     <!-- Mobile / Tablet horizontal scroll glass cards below hero fold -->
     <section class="mobile-cards-band" aria-label="Editorial commitments">
@@ -323,6 +328,7 @@ ${head}
             ${renderBeehiivForm({
               formKey: 'freeGuideChecklist',
               formsConfig: forms,
+              apiForm: 'guide',
               buttonLabel: 'Send me the guide',
               placeholder: 'Enter your email address',
               variant: 'dark',
@@ -348,6 +354,7 @@ ${head}
             ${renderBeehiivForm({
               formKey: 'deskBriefNewsletter',
               formsConfig: forms,
+              apiForm: 'newsletter',
               buttonLabel: 'Subscribe',
               placeholder: 'Your email address',
               variant: 'light',
@@ -366,7 +373,7 @@ ${head}
     </a>
   </div>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
 
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>

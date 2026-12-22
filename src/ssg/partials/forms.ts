@@ -1,18 +1,53 @@
 import type { FormsConfig } from '../contentLoader';
 import { arrowUpRightSvg } from './icons';
 
+export type SubscribeFormType = 'guide' | 'newsletter' | 'waitlist';
+
+interface FormDefaults {
+  redirectUrl: string;
+  consentHtml: string;
+}
+
+const FORM_DEFAULTS: Record<SubscribeFormType, FormDefaults> = {
+  guide: {
+    redirectUrl: '/free-guide/thank-you/',
+    consentHtml:
+      'I am 18 or over. Send me the guide and The Desk Brief, a free weekly email. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a>',
+  },
+  newsletter: {
+    redirectUrl: '/newsletter-thanks/',
+    consentHtml:
+      'I am 18 or over. Send me The Desk Brief every Sunday. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a>',
+  },
+  waitlist: {
+    redirectUrl: '/waitlist-thanks/',
+    consentHtml:
+      'I am 18 or over. Tell me when The Desire Discrepancy Truce System opens. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a>',
+  },
+};
+
+function inferFormType(formKey: string): SubscribeFormType {
+  if (formKey === 'deskBriefNewsletter') return 'newsletter';
+  if (formKey.toLowerCase().includes('waitlist')) return 'waitlist';
+  return 'guide';
+}
+
 interface RenderFormOptions {
   formKey: string;
   formsConfig: FormsConfig;
   buttonLabel: string;
   placeholder?: string;
   variant?: 'dark' | 'light';
+  apiForm?: SubscribeFormType;
+  redirectUrl?: string;
   consentText?: string;
   idSuffix?: string;
 }
 
 export function renderBeehiivForm(opts: RenderFormOptions): string {
-  const entry = opts.formsConfig.forms[opts.formKey] || opts.formsConfig.forms.guidesWaitlist;
+  const apiForm = opts.apiForm || inferFormType(opts.formKey);
+  const defaults = FORM_DEFAULTS[apiForm];
+  const redirectUrl = opts.redirectUrl || defaults.redirectUrl;
   const isLight = opts.variant === 'light';
   const inputClass = isLight ? 'tid-input tid-input--light' : 'tid-input';
   const buttonClass = isLight ? 'pill-cta pill-cta--dark' : 'pill-cta';
@@ -21,30 +56,14 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
   const inputId = `email-${uid}`;
   const consentId = `consent-${uid}`;
 
-  if (opts.formsConfig.mode === 'embed') {
-    return `
-    <div
-      class="tid-form"
-      data-tid-form-mode="embed"
-      data-beehiiv-embed
-      data-form-id="${entry.formId}"
-      data-embed-url="${opts.formsConfig.embed.embedScriptUrlPlaceholder}"
-    >
-      <p class="tid-form__consent${isLight ? ' tid-form__consent--dark' : ''}">Newsletter embed placeholder (${entry.formId}).</p>
-    </div>`;
-  }
-
   return `
   <form
     class="tid-form"
     method="post"
-    action="${opts.formsConfig.mode === 'native' ? opts.formsConfig.native.endpoint : entry.subscribeUrl}"
+    action="/api/subscribe"
     data-tid-form
-    data-form-mode="${opts.formsConfig.mode}"
-    data-form-id="${entry.formId}"
-    data-subscribe-url="${entry.subscribeUrl}"
-    data-thank-you-url="${opts.formsConfig.link.thankYouPath}"
-    data-native-endpoint="${opts.formsConfig.native.endpoint}"
+    data-api-form="${apiForm}"
+    data-redirect-url="${redirectUrl}"
     novalidate
   >
     <div class="tid-form__row">
@@ -67,28 +86,19 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
 
     <div class="tid-honeypot" aria-hidden="true">
       <label for="hp-${uid}">Leave blank</label>
-      <input id="hp-${uid}" type="text" name="website" tabindex="-1" autocomplete="off" />
+      <input id="hp-${uid}" type="text" name="website" tabindex="-1" autocomplete="off" value="" />
     </div>
-
-    <input type="hidden" name="form_id" value="${entry.formId}" />
-    <input type="hidden" name="source" value="${entry.source}" />
-    <input type="hidden" name="gap_number" value="${entry.gapNumber}" />
-    <input type="hidden" name="beehiiv_tag" value="${entry.beehiivTag}" />
-    <input type="hidden" name="interest" value="" data-waitlist-interest />
-    <input type="hidden" name="utm_source" value="" data-utm="utm_source" />
-    <input type="hidden" name="utm_medium" value="" data-utm="utm_medium" />
-    <input type="hidden" name="utm_campaign" value="" data-utm="utm_campaign" />
 
     <label class="${consentClass}" for="${consentId}">
       <input
         id="${consentId}"
         type="checkbox"
         name="consent"
-        value="yes"
+        value="true"
         required
         data-consent-checkbox
       />
-      <span>I am 18 or over. Send me the guide and a short series of follow-up emails. I can unsubscribe at any time. <a href="/privacy/">Privacy Policy</a></span>
+      <span>${defaults.consentHtml}</span>
     </label>
     <p class="tid-form__status" role="status" aria-live="polite" data-form-status></p>
   </form>`;

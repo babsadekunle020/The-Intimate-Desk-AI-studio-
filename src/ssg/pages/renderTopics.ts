@@ -50,7 +50,7 @@ const TOPIC_CARDS = [
 ];
 
 export function renderTopicsIndexPage(data: SiteDataBundle): string {
-  const { site } = data;
+  const { site, forms } = data;
   const head = renderHead(site, {
     title: buildSeoTitle('Topics', site.name),
     description: buildSeoDescription(
@@ -130,7 +130,7 @@ ${head}
     </section>
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
@@ -138,7 +138,7 @@ ${head}
 }
 
 export function renderTopicPillarPage(data: SiteDataBundle, pillar: Pillar): string {
-  const { site, gaps, guides, articles, scripts } = data;
+  const { site, forms, gaps, guides, articles, scripts } = data;
   const pagePath = `/topics/${pillar.slug}/`;
 
   const pillarGaps = gaps.filter((g) => g.pillar === pillar.number);
@@ -277,7 +277,7 @@ ${head}
     }
   </main>
 
-  ${renderFooter(site)}
+  ${renderFooter(site, forms)}
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
