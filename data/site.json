@@ -17,8 +17,14 @@
     { "label": "Topics", "href": "/topics/" },
     { "label": "Scripts", "href": "/scripts/" },
     { "label": "Newsletter", "href": "/newsletter/" },
-    { "label": "About", "href": "/about/" }
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
   ],
+  "social": {
+    "x": "",
+    "whatsapp": "",
+    "tiktok": ""
+  },
   "primaryCta": {
     "label": "Free guide",
     "href": "/free-guide/"

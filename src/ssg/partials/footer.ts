@@ -1,6 +1,6 @@
 import type { FormsConfig, SiteConfig } from '../contentLoader';
 import { renderBeehiivForm } from './forms';
-import { renderBrandLogo } from './icons';
+import { renderBrandLogo, renderSocialLinks } from './icons';
 
 export function renderFooter(site: SiteConfig, forms?: FormsConfig): string {
   const columnsHtml = (site.footerSitemap || [])
@@ -47,6 +47,7 @@ export function renderFooter(site: SiteConfig, forms?: FormsConfig): string {
             Editorial &amp; reader support:
             <a href="/contact/" style="color: var(--text-on-dark); text-decoration: underline; text-underline-offset: 3px;">Contact the Desk</a>
           </p>
+          ${renderSocialLinks(site.contactEmail, site.social, 'icons')}
         </div>
 
         <nav class="footer-sitemap-grid" aria-label="Footer sitemap">

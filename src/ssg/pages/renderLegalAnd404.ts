@@ -1,7 +1,7 @@
 import type { SiteDataBundle } from '../contentLoader';
 import { renderFooter } from '../partials/footer';
 import { renderHeader } from '../partials/header';
-import { arrowUpRightSvg } from '../partials/icons';
+import { arrowUpRightSvg, renderSocialLinks } from '../partials/icons';
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildSeoDescription, buildSeoTitle, renderHead } from '../seo';
 
 export interface LegalPageSpec {
@@ -168,7 +168,15 @@ ${head}
 
         <p style="margin-top: 2rem; color: var(--text-muted-dark); font-size: 1rem;">
           We reply within two working days. Please do not send medical or health details by email.
-        </p>`
+        </p>
+
+        <div class="social-contact-section">
+          <h2 class="social-contact-section__title">Connect with the Desk</h2>
+          <p class="social-contact-section__lead">
+            Reach out by email or follow our official channels below.
+          </p>
+          ${renderSocialLinks(site.contactEmail, site.social, 'labeled')}
+        </div>`
             : sectionsHtml
         }
       </div>

@@ -39,6 +39,11 @@ export interface SiteConfig {
   hostImageWidth: number;
   hostImageHeight: number;
   nav: Array<{ label: string; href: string }>;
+  social?: {
+    x?: string;
+    whatsapp?: string;
+    tiktok?: string;
+  };
   primaryCta: { label: string; href: string };
   footerLinks: Array<{ label: string; href: string }>;
   footerSitemap: Array<{ title: string; links: Array<{ label: string; href: string }> }>;
