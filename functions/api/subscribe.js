@@ -1,6 +1,5 @@
 const SYSTEME_API_BASE = 'https://api.systeme.io/api';
 const ALLOWED_PRODUCTION_ORIGIN = 'https://theintimatedesk.com';
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const FORM_TAGS = Object.freeze({
   guide: ['guide-desire'],
@@ -56,15 +55,29 @@ function getAllowedOrigin(request) {
   return null;
 }
 
-function isValidEmail(value) {
+function validateEmail(value) {
   if (typeof value !== 'string') {
-    return false;
+    return { valid: false, normalized: '', reason: 'email_not_a_string' };
   }
-  const trimmed = value.trim();
-  if (trimmed.length === 0 || trimmed.length > 254) {
-    return false;
+  const normalized = value.trim().toLowerCase();
+  if (normalized.length === 0) {
+    return { valid: false, normalized, reason: 'email_empty' };
   }
-  return EMAIL_PATTERN.test(trimmed);
+  if (/\s/.test(normalized)) {
+    return { valid: false, normalized, reason: 'email_contains_spaces' };
+  }
+  const parts = normalized.split('@');
+  if (parts.length !== 2) {
+    return { valid: false, normalized, reason: `email_must_contain_one_at_found_${parts.length - 1}` };
+  }
+  const [localPart, domainPart] = parts;
+  if (!localPart) {
+    return { valid: false, normalized, reason: 'email_missing_local_part' };
+  }
+  if (!domainPart || !domainPart.includes('.')) {
+    return { valid: false, normalized, reason: 'email_missing_dot_after_at' };
+  }
+  return { valid: true, normalized, reason: null };
 }
 
 async function safeReadJson(response) {
@@ -238,6 +251,7 @@ export async function onRequest(context) {
   const { request, env } = context;
 
   if (request.method !== 'POST') {
+    console.error('[subscribe] Rejected request: method_not_allowed', { method: request.method });
     return jsonResponse(
       { ok: false, message: 'Method not allowed.' },
       405,
@@ -248,6 +262,9 @@ export async function onRequest(context) {
 
   const allowedOrigin = getAllowedOrigin(request);
   if (!allowedOrigin) {
+    console.error('[subscribe] Rejected request: disallowed_origin', {
+      origin: request.headers.get('Origin') || '(missing)',
+    });
     return jsonResponse(
       { ok: false, message: 'This request origin is not allowed.' },
       403,
@@ -259,6 +276,7 @@ export async function onRequest(context) {
   try {
     payload = await request.json();
   } catch {
+    console.error('[subscribe] Rejected request: invalid_json');
     return jsonResponse(
       { ok: false, message: 'Please submit valid JSON data.' },
       400,
@@ -267,6 +285,7 @@ export async function onRequest(context) {
   }
 
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    console.error('[subscribe] Rejected request: payload_not_object');
     return jsonResponse(
       { ok: false, message: 'Please submit valid JSON data.' },
       400,
@@ -278,10 +297,12 @@ export async function onRequest(context) {
 
   // Honeypot: quietly succeed without contacting systeme.io
   if (website !== undefined && website !== null && String(website).trim() !== '') {
+    console.error('[subscribe] Ignored request: honeypot_triggered');
     return jsonResponse({ ok: true }, 200, allowedOrigin);
   }
 
   if (consent !== true) {
+    console.error('[subscribe] Rejected request: consent_missing_or_false');
     return jsonResponse(
       { ok: false, message: 'Please confirm you are 18 or over and agree to receive emails.' },
       400,
@@ -290,6 +311,7 @@ export async function onRequest(context) {
   }
 
   if (typeof form !== 'string' || !Object.prototype.hasOwnProperty.call(FORM_TAGS, form)) {
+    console.error('[subscribe] Rejected request: invalid_form', { form });
     return jsonResponse(
       { ok: false, message: 'Please select a valid signup form.' },
       400,
@@ -297,7 +319,9 @@ export async function onRequest(context) {
     );
   }
 
-  if (!isValidEmail(email)) {
+  const emailCheck = validateEmail(email);
+  if (!emailCheck.valid) {
+    console.error('[subscribe] Rejected request:', emailCheck.reason, { form });
     return jsonResponse(
       { ok: false, message: 'Please enter a valid email address.' },
       400,
@@ -315,7 +339,7 @@ export async function onRequest(context) {
     );
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedEmail = emailCheck.normalized;
   const tagNames = FORM_TAGS[form];
 
   try {

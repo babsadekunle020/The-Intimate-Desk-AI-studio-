@@ -332,7 +332,7 @@ function initForms(): void {
 
       const website = honeypot ? honeypot.value : '';
       const consent = Boolean(consentCheckbox?.checked);
-      const email = emailInput?.value.trim() || '';
+      const email = (emailInput?.value || '').trim().toLowerCase();
       const apiForm = form.dataset.apiForm || 'guide';
       const redirectUrl = form.dataset.redirectUrl || '/';
 
@@ -345,7 +345,15 @@ function initForms(): void {
         return;
       }
 
-      if (website.trim() === '' && (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))) {
+      const emailParts = email.split('@');
+      const isSimpleEmailValid =
+        email.length > 0 &&
+        !/\s/.test(email) &&
+        emailParts.length === 2 &&
+        emailParts[0].length > 0 &&
+        emailParts[1].includes('.');
+
+      if (website.trim() === '' && !isSimpleEmailValid) {
         if (statusEl) {
           statusEl.dataset.state = 'error';
           statusEl.textContent = 'Please enter a valid email address.';
