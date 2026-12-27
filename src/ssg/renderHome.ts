@@ -445,11 +445,17 @@ ${head}
     <section id="free-guide" class="section reveal" style="padding-top: 0;" aria-labelledby="featured-guide-heading">
       <div class="container">
         <div class="featured-guide-box">
-          <div class="book-stage" aria-hidden="true">
-            <div class="book-3d">
-              <div class="book-3d__brand">The Intimate Desk &middot; Free Edition</div>
-              <div class="book-3d__title">The Desire Discrepancy Guide</div>
-              <div class="book-3d__foot">Free &middot; Instant PDF &middot; 12 pages</div>
+          <div class="book-stage">
+            <div class="book-3d book-3d--cover">
+              <img
+                class="book-3d__cover-img"
+                src="/assets/aistudio/TID_Desire_Discrepancy_Guide_Cover_bb336da8.png"
+                alt="The Desire Discrepancy Guide cover"
+                width="1191"
+                height="1684"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
 

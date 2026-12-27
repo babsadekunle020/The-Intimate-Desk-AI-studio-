@@ -102,11 +102,16 @@ ${head}
   <main id="main-content" class="section" style="padding-top: clamp(3rem, 7vw, 5.5rem);">
     <div class="container">
       <div class="featured-guide-box">
-        <div class="book-stage" aria-hidden="true">
-          <div class="book-3d">
-            <div class="book-3d__brand">${freeGuide.cover.badge}</div>
-            <div class="book-3d__title">${freeGuide.cover.title}</div>
-            <div class="book-3d__foot">${freeGuide.cover.footer}</div>
+        <div class="book-stage">
+          <div class="book-3d book-3d--cover">
+            <img
+              class="book-3d__cover-img"
+              src="/assets/aistudio/TID_Desire_Discrepancy_Guide_Cover_bb336da8.png"
+              alt="The Desire Discrepancy Guide cover"
+              width="1191"
+              height="1684"
+              decoding="async"
+            />
           </div>
         </div>
 
@@ -164,11 +169,16 @@ ${head}
   <main id="main-content" class="section" style="padding-top: clamp(3rem, 7vw, 5.5rem); min-height: 76vh;">
     <div class="container">
       <div class="featured-guide-box">
-        <div class="book-stage" aria-hidden="true">
-          <div class="book-3d">
-            <div class="book-3d__brand">The Intimate Desk &middot; Free Edition</div>
-            <div class="book-3d__title">The Desire Discrepancy Guide</div>
-            <div class="book-3d__foot">Free &middot; Instant PDF &middot; 12 pages</div>
+        <div class="book-stage">
+          <div class="book-3d book-3d--cover">
+            <img
+              class="book-3d__cover-img"
+              src="/assets/aistudio/TID_Desire_Discrepancy_Guide_Cover_bb336da8.png"
+              alt="The Desire Discrepancy Guide cover"
+              width="1191"
+              height="1684"
+              decoding="async"
+            />
           </div>
         </div>
 

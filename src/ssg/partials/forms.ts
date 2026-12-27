@@ -11,13 +11,11 @@ interface FormDefaults {
 const FORM_DEFAULTS: Record<SubscribeFormType, FormDefaults> = {
   guide: {
     redirectUrl: '/free-guide/thank-you/',
-    consentHtml:
-      'I am 18 or over. Send me the guide and The Desk Brief, a free weekly email. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a>',
+    consentHtml: 'I am 18 or over.',
   },
   newsletter: {
     redirectUrl: '/newsletter-thanks/',
-    consentHtml:
-      'I am 18 or over. Send me The Desk Brief every Sunday. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a>',
+    consentHtml: 'I am 18 or over.',
   },
   waitlist: {
     redirectUrl: '/waitlist-thanks/',
