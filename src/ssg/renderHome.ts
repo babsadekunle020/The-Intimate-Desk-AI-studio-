@@ -96,7 +96,7 @@ export function renderHomeHtml(data: HomePageData): string {
     title: pageTitle,
     description: pageDesc,
     path: '/',
-    ogImagePath: '/og/home.svg',
+    ogImagePath: '/og/home.png',
     keywords: [
       'intimacy guides for couples',
       'desire discrepancy',
@@ -166,7 +166,7 @@ export function renderHomeHtml(data: HomePageData): string {
           about: { '@id': `${baseUrl}/#organization` },
           primaryImageOfPage: {
             '@type': 'ImageObject',
-            url: `${baseUrl}/og/home.svg`,
+            url: `${baseUrl}/og/home.png`,
             width: 1200,
             height: 630,
           },

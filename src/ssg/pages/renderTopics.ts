@@ -59,7 +59,7 @@ export function renderTopicsIndexPage(data: SiteDataBundle): string {
     title: buildSeoTitle('Relationship & Intimacy Topics', site.name),
     description: topicsDesc,
     path: '/topics/',
-    ogImagePath: '/og/topics.svg',
+    ogImagePath: '/og/topics.png',
     keywords: [
       'relationship topics',
       'different levels of desire',
@@ -165,7 +165,9 @@ export function renderTopicPillarPage(data: SiteDataBundle, pillar: Pillar): str
 
   const pillarGaps = gaps.filter((g) => g.pillar === pillar.number);
   const pillarGuides = guides.filter((g) => g.pillar === pillar.slug);
-  const pillarArticles = articles.filter((a) => a.pillar === pillar.slug);
+  const pillarArticles = articles.filter(
+    (a) => a.pillar === pillar.slug && !/\[Placeholder/i.test(`${a.title} ${a.bodyMarkdown}`)
+  );
   const pillarScripts = scripts.filter((s) => s.pillar === pillar.slug);
 
   const baseUrl = site.domain.replace(/\/+$/, '');
@@ -176,7 +178,7 @@ export function renderTopicPillarPage(data: SiteDataBundle, pillar: Pillar): str
       `Browse practical guides, scripts, and essays for adults 18+ inside ${pillar.name}.`
     ),
     path: pagePath,
-    ogImagePath: `/og/topic-${pillar.slug}.svg`,
+    ogImagePath: `/og/topic-${pillar.slug}.png`,
     keywords: [pillar.name, 'relationship education', 'adults 18+'],
     jsonLd: {
       '@context': 'https://schema.org',

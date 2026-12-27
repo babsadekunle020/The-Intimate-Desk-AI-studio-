@@ -54,20 +54,20 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
     seoDescription:
       'Read how The Intimate Desk protects reader privacy with minimal email collection, cookieless analytics, zero ad trackers, and one-click unsubscribe.',
     keywords: ['The Intimate Desk privacy policy', 'privacy-first publishing', 'no ad trackers', 'reader privacy'],
-    ogImagePath: '/og/privacy.svg',
+    ogImagePath: '/og/privacy.png',
     eyebrow: 'Privacy-First Publishing',
-    lead: '[Placeholder — replace after legal review] How The Intimate Desk handles minimal email and analytics data.',
+    lead: 'How The Intimate Desk handles minimal email and analytics data. Last updated December 2026.',
     sections: [
       {
-        heading: 'Minimal data collection [Placeholder]',
+        heading: 'Minimal data collection',
         body: 'We collect only the email address you voluntarily submit to receive guides or The Desk Brief newsletter. We do not run third-party advertising trackers or behavioural profiling pixels.',
       },
       {
-        heading: 'Analytics and newsletter delivery [Placeholder]',
-        body: 'Site traffic is measured exclusively via privacy-friendly, cookieless Cloudflare Web Analytics. Email delivery is handled via Beehiiv under your explicit subscription request.',
+        heading: 'Analytics and newsletter delivery',
+        body: 'Site traffic is measured exclusively via privacy-friendly, cookieless Cloudflare Web Analytics. Email delivery is handled via Systeme.io under your explicit subscription request.',
       },
       {
-        heading: 'Your rights [Placeholder]',
+        heading: 'Your rights',
         body: 'You may unsubscribe in one click or request deletion of your email record at any time via the contact address listed on /contact/.',
       },
     ],
@@ -79,17 +79,17 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
     seoDescription:
       'Review the Terms of Use for The Intimate Desk, covering 18+ readership requirements, personal licensing of guides and scripts, and publishing terms.',
     keywords: ['The Intimate Desk terms of use', 'adults 18+ terms', 'digital guide licensing'],
-    ogImagePath: '/og/terms.svg',
+    ogImagePath: '/og/terms.png',
     eyebrow: 'Adults 18+ & Publishing Terms',
-    lead: '[Placeholder — replace after legal review] Terms governing access to The Intimate Desk website and digital editions.',
+    lead: 'Terms governing access to The Intimate Desk website and digital editions. Last updated December 2026.',
     sections: [
       {
-        heading: 'For adults aged 18 and over [Placeholder]',
+        heading: 'For adults aged 18 and over',
         body: 'This website and its digital publications are intended strictly for adults aged 18+ (or the age of majority in your jurisdiction). By using this site, you confirm you meet this requirement.',
       },
       {
-        heading: 'Intellectual property [Placeholder]',
-        body: 'All guides, scripts, workbooks, and editorial articles are licensed for personal, non-commercial use by the purchaser unless an explicit practitioner licence is granted.',
+        heading: 'Intellectual property',
+        body: 'All guides, scripts, workbooks, and editorial articles are licensed for personal, non-commercial use by the reader unless an explicit practitioner licence is granted.',
       },
     ],
   },
@@ -100,12 +100,12 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
     seoDescription:
       'Understand the educational scope of The Intimate Desk. Our guides and scripts are non-explicit, non-medical resources for adults 18+, not therapy.',
     keywords: ['non-medical disclaimer', 'educational intimacy guides', 'editorial scope'],
-    ogImagePath: '/og/disclaimer.svg',
+    ogImagePath: '/og/disclaimer.png',
     eyebrow: 'Editorial Scope',
-    lead: '[Placeholder — replace after legal review] Clear boundaries around what our educational guides cover—and what they do not.',
+    lead: 'Clear boundaries around what our educational guides cover—and what they do not. Last updated December 2026.',
     sections: [
       {
-        heading: 'Not medical, clinical, or therapeutic advice [Placeholder]',
+        heading: 'Not medical, clinical, or therapeutic advice',
         body: 'The Intimate Desk publishes educational frameworks on communication and sexual literacy. Nothing on this website or in our digital editions constitutes medical diagnosis, clinical treatment, or psychotherapy.',
       },
     ],
@@ -117,7 +117,7 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
     seoDescription:
       'Check current availability, discreet billing, and refund policies at The Intimate Desk. All published guides are free today while paid editions prepare for launch.',
     keywords: ['refunds and billing', 'discreet billing', 'The Intimate Desk guides'],
-    ogImagePath: '/og/refunds.svg',
+    ogImagePath: '/og/refunds.png',
     eyebrow: 'Billing & Access',
     lead: 'Our guides are free today. Paid products are not on sale yet. When they launch, this page will explain billing, delivery, and refunds.',
     sections: [
@@ -140,7 +140,7 @@ export const LEGAL_PAGES: LegalPageSpec[] = [
       'guide download help',
       'press contact',
     ],
-    ogImagePath: '/og/contact.svg',
+    ogImagePath: '/og/contact.png',
     eyebrow: 'Reader & Editorial Support',
     lead: 'We reply within two working days. Please do not send medical or health details by email.',
     sections: [],
@@ -359,7 +359,7 @@ export function render404Page(data: SiteDataBundle): string {
     title: `Page not found – ${site.name}`,
     description: 'The page you requested could not be found.',
     path: '/404.html',
-    ogImagePath: '/og/home.svg',
+    ogImagePath: '/og/home.png',
     noindex: true,
   });
 

@@ -369,10 +369,13 @@ function initForms(): void {
         statusEl.textContent = 'Sending...';
       }
 
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 12000);
       try {
         const response = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             form: apiForm,
             email,
@@ -406,6 +409,8 @@ function initForms(): void {
         }
         isSubmitting = false;
         syncSubmitState();
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     });
   });

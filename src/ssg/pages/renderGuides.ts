@@ -20,7 +20,7 @@ export function renderGuidesIndexPage(data: SiteDataBundle): string {
     title: buildSeoTitle('Guides & Editions', site.name),
     description: guidesDesc,
     path: '/guides/',
-    ogImagePath: '/og/guides.svg',
+    ogImagePath: '/og/guides.png',
     keywords: [
       'The Desire Discrepancy Guide',
       'The Desire Discrepancy Truce System',
@@ -183,12 +183,12 @@ export function renderGuideDetailPage(data: SiteDataBundle, guide: GuideItem): s
         name: guide.title,
         description: guide.outcomeHeadline,
         url: canonicalUrl,
-        image: `${baseUrl}/og/guide-${guide.slug}.svg`,
+        image: `${baseUrl}/og/guide-${guide.slug}.png`,
         brand: { '@type': 'Brand', name: site.name },
         offers: {
           '@type': 'Offer',
           price: String(guide.priceAmount),
-          priceCurrency: 'USD',
+          priceCurrency: 'GBP',
           availability: availabilityUrl,
           url: canonicalUrl,
         },
@@ -212,6 +212,7 @@ export function renderGuideDetailPage(data: SiteDataBundle, guide: GuideItem): s
     });
   }
 
+  const isPlaceholderGuide = guide.draft || /\[Placeholder/i.test(JSON.stringify(guide));
   const head = renderHead(site, {
     title: buildSeoTitle(guide.title, site.name),
     description: buildSeoDescription(
@@ -219,9 +220,9 @@ export function renderGuideDetailPage(data: SiteDataBundle, guide: GuideItem): s
       `${guide.pillarName} digital edition with discreet billing and instant PDF delivery for adults 18+.`
     ),
     path: pagePath,
-    ogImagePath: `/og/guide-${guide.slug}.svg`,
+    ogImagePath: `/og/guide-${guide.slug}.png`,
     keywords: [guide.title, guide.pillarName, 'digital intimacy guide', 'couples workbook'],
-    noindex: guide.draft,
+    noindex: isPlaceholderGuide,
     jsonLd,
   });
 

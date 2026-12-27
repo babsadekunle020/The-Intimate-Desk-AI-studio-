@@ -12,7 +12,7 @@ export function renderNewsletterThanksPage(data: SiteDataBundle): string {
     title: `You are subscribed – ${site.name}`,
     description: 'Confirmation that you are subscribed to The Desk Brief.',
     path: pagePath,
-    ogImagePath: '/og/newsletter.svg',
+    ogImagePath: '/og/newsletter.png',
     noindex: true,
   });
 
@@ -64,7 +64,7 @@ export function renderWaitlistThanksPage(data: SiteDataBundle): string {
     title: `You are on the waiting list – ${site.name}`,
     description: 'Confirmation that you are on the waiting list for The Desire Discrepancy Truce System.',
     path: pagePath,
-    ogImagePath: '/og/guides.svg',
+    ogImagePath: '/og/guides.png',
     noindex: true,
   });
 

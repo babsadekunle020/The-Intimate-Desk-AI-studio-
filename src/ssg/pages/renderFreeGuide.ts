@@ -34,7 +34,7 @@ export function renderFreeGuidePage(data: SiteDataBundle, freeGuide: FreeGuideSc
     description: freeGuideDesc,
     path: pagePath,
     canonicalPath: '/free-guide/',
-    ogImagePath: `/og/free-guide-${freeGuide.slug}.svg`,
+    ogImagePath: `/og/free-guide-${freeGuide.slug}.png`,
     keywords: [
       freeGuide.title,
       'free intimacy guide',
@@ -54,7 +54,7 @@ export function renderFreeGuidePage(data: SiteDataBundle, freeGuide: FreeGuideSc
           isPartOf: { '@id': `${baseUrl}/#website` },
           primaryImageOfPage: {
             '@type': 'ImageObject',
-            url: `${baseUrl}/og/free-guide-${freeGuide.slug}.svg`,
+            url: `${baseUrl}/og/free-guide-${freeGuide.slug}.png`,
             width: 1200,
             height: 630,
           },
@@ -155,7 +155,7 @@ export function renderGuideDownloadPage(data: SiteDataBundle): string {
     title: `Your guide – ${site.name}`,
     description: 'Download The Desire Discrepancy Guide from The Intimate Desk.',
     path: pagePath,
-    ogImagePath: '/og/home.svg',
+    ogImagePath: '/og/home.png',
     noindex: true,
   });
 
@@ -219,7 +219,7 @@ export function renderFreeGuideThankYouPage(data: SiteDataBundle): string {
     title: `Your free guide is on its way – ${site.name}`,
     description: 'Delivery confirmation and next reading steps from The Intimate Desk.',
     path: '/free-guide/thank-you/',
-    ogImagePath: '/og/home.svg',
+    ogImagePath: '/og/home.png',
     noindex: true,
   });
 

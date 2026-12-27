@@ -44,7 +44,7 @@ export function renderScriptsIndexPage(data: SiteDataBundle): string {
     title: buildSeoTitle('Five Conversation Scripts', site.name),
     description: scriptsDesc,
     path: '/scripts/',
-    ogImagePath: '/og/scripts.svg',
+    ogImagePath: '/og/scripts.png',
     keywords: [
       'relationship conversation scripts',
       'starting the conversation',
@@ -154,7 +154,7 @@ export function renderScriptDetailPage(data: SiteDataBundle, script: ScriptSchem
       `Copy or save this calm word-for-word conversation script from The Intimate Desk (${pillarName}).`
     ),
     path: pagePath,
-    ogImagePath: `/og/script-${script.slug}.svg`,
+    ogImagePath: `/og/script-${script.slug}.png`,
     ogType: 'article',
     keywords: [script.title, pillarName, 'conversation script', 'couples communication'],
     articleMeta: {
@@ -168,7 +168,7 @@ export function renderScriptDetailPage(data: SiteDataBundle, script: ScriptSchem
           '@type': 'Article',
           headline: script.title,
           description: script.situation,
-          image: `${baseUrl}/og/script-${script.slug}.svg`,
+          image: `${baseUrl}/og/script-${script.slug}.png`,
           inLanguage: 'en-GB',
           articleSection: pillarName,
           mainEntityOfPage: canonicalUrl,

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { loadSiteData } from './src/ssg/contentLoader';
 import { buildAllStaticPages, emitStaticBundleToDist } from './src/ssg/buildSite';
-import { renderOgSvg } from './src/ssg/ogGenerator';
+import { renderOgPngToPath, renderOgSvg } from './src/ssg/ogGenerator';
 import { renderHomeHtml } from './src/ssg/renderHome';
 
 function tidStaticPreRender(isProdBuild: boolean): Plugin {
@@ -53,10 +53,21 @@ function tidStaticPreRender(isProdBuild: boolean): Plugin {
           res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
           return res.end(built.rssXml);
         }
-        if (rawUrl.startsWith('/og/') && rawUrl.endsWith('.svg')) {
+        if (rawUrl.startsWith('/og/') && (rawUrl.endsWith('.png') || rawUrl.endsWith('.svg'))) {
           const file = rawUrl.replace('/og/', '');
           const spec = built.ogSpecs.find((s) => s.filename === file);
-          if (spec) {
+          if (spec && rawUrl.endsWith('.png')) {
+            const diskPath = path.join(rootDir, 'public', 'og', file);
+            if (!fs.existsSync(diskPath)) {
+              fs.mkdirSync(path.dirname(diskPath), { recursive: true });
+              renderOgPngToPath(spec, diskPath);
+            }
+            if (fs.existsSync(diskPath)) {
+              res.setHeader('Content-Type', 'image/png');
+              return res.end(fs.readFileSync(diskPath));
+            }
+          }
+          if (spec && rawUrl.endsWith('.svg')) {
             res.setHeader('Content-Type', 'image/svg+xml');
             return res.end(renderOgSvg(spec));
           }

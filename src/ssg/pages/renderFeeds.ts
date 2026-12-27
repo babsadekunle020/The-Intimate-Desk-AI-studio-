@@ -17,11 +17,27 @@ function getSitemapPriority(routePath: string): { changefreq: string; priority: 
 
 export function renderSitemapXml(data: SiteDataBundle, paths: string[]): string {
   const buildDate = new Date().toISOString().split('T')[0];
+  const placeholderArticlePaths = new Set(
+    data.articles
+      .filter((a) => /\[Placeholder/i.test(`${a.title} ${a.bodyMarkdown}`))
+      .map((a) => `/journal/${a.slug}/`)
+  );
+  const placeholderGuidePaths = new Set(
+    data.guides
+      .filter((g) => g.draft || /\[Placeholder/i.test(JSON.stringify(g)))
+      .map((g) => `/guides/${g.slug}/`)
+  );
+  const hasPublishedArticles = data.articles.some(
+    (a) => !/\[Placeholder/i.test(`${a.title} ${a.bodyMarkdown}`)
+  );
   const filtered = paths.filter(
     (p) =>
       !p.startsWith('/18') &&
       !p.startsWith('/members') &&
       !p.startsWith('/practitioners') &&
+      !placeholderArticlePaths.has(p) &&
+      !placeholderGuidePaths.has(p) &&
+      (hasPublishedArticles || p !== '/journal/') &&
       p !== '/404.html' &&
       p !== '/free-guide/thank-you/' &&
       p !== '/newsletter-thanks/' &&
@@ -68,7 +84,8 @@ Sitemap: ${cleanDomain}/sitemap.xml
 export function renderRssXml(data: SiteDataBundle): string {
   const { site, articles } = data;
   const baseDomain = site.domain.replace(/\/+$/, '');
-  const itemsXml = articles
+  const publishedArticles = articles.filter((a) => !/\[Placeholder/i.test(`${a.title} ${a.bodyMarkdown}`));
+  const itemsXml = publishedArticles
     .map((a) => {
       const link = buildCanonicalUrl(site.domain, `/journal/${a.slug}/`);
       return `    <item>

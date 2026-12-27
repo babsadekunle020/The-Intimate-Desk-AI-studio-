@@ -17,7 +17,7 @@ export function renderWaitingListPage(data: SiteDataBundle): string {
     title: buildSeoTitle('Join the Waiting List', site.name),
     description: waitlistDesc,
     path: pagePath,
-    ogImagePath: '/og/waiting-list.svg',
+    ogImagePath: '/og/waiting-list.png',
     keywords: [
       'The Desire Discrepancy Truce System',
       'waiting list',

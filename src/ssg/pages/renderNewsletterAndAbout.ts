@@ -23,7 +23,7 @@ export function renderNewsletterPage(data: SiteDataBundle): string {
     title: buildSeoTitle('The Desk Brief Newsletter', site.name),
     description: newsletterDesc,
     path: pagePath,
-    ogImagePath: '/og/newsletter.svg',
+    ogImagePath: '/og/newsletter.png',
     keywords: ['The Desk Brief', 'intimacy newsletter', 'Sunday relationship scripts', 'couples email newsletter'],
     jsonLd: {
       '@context': 'https://schema.org',
@@ -110,7 +110,7 @@ export function renderAboutPage(data: SiteDataBundle): string {
     title: buildSeoTitle('About The Intimate Desk – Independent Publisher', site.name),
     description: aboutDesc,
     path: pagePath,
-    ogImagePath: '/og/about.svg',
+    ogImagePath: '/og/about.png',
     keywords: ['About The Intimate Desk', 'independent publisher', 'intimacy education', 'editorial standards'],
     jsonLd: {
       '@context': 'https://schema.org',

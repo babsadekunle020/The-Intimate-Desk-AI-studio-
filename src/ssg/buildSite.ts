@@ -26,19 +26,19 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   const data = loadSiteData(rootDir, isProdBuild);
   const pages = new Map<string, string>();
   const ogSpecs: OgCardSpec[] = [
-    { filename: 'home.svg', eyebrow: 'The Intimate Desk', title: 'Intimacy without ignorance.' },
-    { filename: 'guides.svg', eyebrow: 'Guides & Editions', title: 'Calm, structured guides for adults.' },
-    { filename: 'topics.svg', eyebrow: 'Five Workflows', title: 'Five workflows. Thirty practical topics.' },
-    { filename: 'journal.svg', eyebrow: 'The Journal', title: 'Evidence-led notes from the Desk.' },
-    { filename: 'scripts.svg', eyebrow: 'Script Library', title: 'Word-for-word scripts for hard talks.' },
-    { filename: 'newsletter.svg', eyebrow: 'The Desk Brief', title: 'One idea, one script and one sourced myth correction every Sunday.' },
-    { filename: 'about.svg', eyebrow: 'About The Desk', title: 'We teach understanding, not shame.' },
-    { filename: 'contact.svg', eyebrow: 'Contact The Desk', title: 'Editorial & reader support.' },
-    { filename: 'waiting-list.svg', eyebrow: 'Early Access', title: 'The Desire Discrepancy Truce System.' },
-    { filename: 'privacy.svg', eyebrow: 'Privacy-First', title: 'Privacy Policy.' },
-    { filename: 'terms.svg', eyebrow: 'Adults 18+', title: 'Terms of Use.' },
-    { filename: 'disclaimer.svg', eyebrow: 'Editorial Scope', title: 'Educational & Non-Medical Disclaimer.' },
-    { filename: 'refunds.svg', eyebrow: 'Billing & Access', title: 'Refunds & Billing.' },
+    { filename: 'home.png', eyebrow: 'The Intimate Desk', title: 'Intimacy without ignorance.' },
+    { filename: 'guides.png', eyebrow: 'Guides & Editions', title: 'Calm, structured guides for adults.' },
+    { filename: 'topics.png', eyebrow: 'Five Workflows', title: 'Five workflows. Thirty practical topics.' },
+    { filename: 'journal.png', eyebrow: 'The Journal', title: 'Evidence-led notes from the Desk.' },
+    { filename: 'scripts.png', eyebrow: 'Script Library', title: 'Word-for-word scripts for hard talks.' },
+    { filename: 'newsletter.png', eyebrow: 'The Desk Brief', title: 'One idea, one script and one sourced myth correction every Sunday.' },
+    { filename: 'about.png', eyebrow: 'About The Desk', title: 'We teach understanding, not shame.' },
+    { filename: 'contact.png', eyebrow: 'Contact The Desk', title: 'Editorial & reader support.' },
+    { filename: 'waiting-list.png', eyebrow: 'Early Access', title: 'The Desire Discrepancy Truce System.' },
+    { filename: 'privacy.png', eyebrow: 'Privacy-First', title: 'Privacy Policy.' },
+    { filename: 'terms.png', eyebrow: 'Adults 18+', title: 'Terms of Use.' },
+    { filename: 'disclaimer.png', eyebrow: 'Editorial Scope', title: 'Educational & Non-Medical Disclaimer.' },
+    { filename: 'refunds.png', eyebrow: 'Billing & Access', title: 'Refunds & Billing.' },
   ];
 
   // 1. Home
@@ -49,7 +49,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   if (flagshipFree) {
     pages.set('/free-guide/', renderFreeGuidePage(data, flagshipFree, '/free-guide/'));
     ogSpecs.push({
-      filename: `free-guide-${flagshipFree.slug}.svg`,
+      filename: `free-guide-${flagshipFree.slug}.png`,
       eyebrow: 'Free Guide',
       title: flagshipFree.title,
     });
@@ -58,7 +58,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
     const fgPath = `/free-guide/${fg.slug}/`;
     pages.set(fgPath, renderFreeGuidePage(data, fg, fgPath));
     ogSpecs.push({
-      filename: `free-guide-${fg.slug}.svg`,
+      filename: `free-guide-${fg.slug}.png`,
       eyebrow: 'Free Guide',
       title: fg.title,
     });
@@ -71,7 +71,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   data.guides.forEach((guide) => {
     pages.set(`/guides/${guide.slug}/`, renderGuideDetailPage(data, guide));
     ogSpecs.push({
-      filename: `guide-${guide.slug}.svg`,
+      filename: `guide-${guide.slug}.png`,
       eyebrow: `${guide.priceDisplay} · ${guide.pillarName}`,
       title: guide.title,
     });
@@ -82,7 +82,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   data.pillars.forEach((pillar) => {
     pages.set(`/topics/${pillar.slug}/`, renderTopicPillarPage(data, pillar));
     ogSpecs.push({
-      filename: `topic-${pillar.slug}.svg`,
+      filename: `topic-${pillar.slug}.png`,
       eyebrow: `Workflow 0${pillar.number}`,
       title: pillar.name,
     });
@@ -97,7 +97,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   data.articles.forEach((article) => {
     pages.set(`/journal/${article.slug}/`, renderArticleDetailPage(data, article));
     ogSpecs.push({
-      filename: `journal-${article.slug}.svg`,
+      filename: `journal-${article.slug}.png`,
       eyebrow: article.pillarName,
       title: article.title,
     });
@@ -108,7 +108,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   data.scripts.forEach((script) => {
     pages.set(`/scripts/${script.slug}/`, renderScriptDetailPage(data, script));
     ogSpecs.push({
-      filename: `script-${script.slug}.svg`,
+      filename: `script-${script.slug}.png`,
       eyebrow: `Script · Gap ${String(script.gapNumber).padStart(2, '0')}`,
       title: script.title,
     });

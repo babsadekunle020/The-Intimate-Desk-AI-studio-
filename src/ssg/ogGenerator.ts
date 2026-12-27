@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -63,10 +64,103 @@ export function renderOgSvg(spec: OgCardSpec): string {
 </svg>`;
 }
 
+let hasImageMagickCache: boolean | null = null;
+
+function hasImageMagick(): boolean {
+  if (hasImageMagickCache !== null) return hasImageMagickCache;
+  try {
+    execFileSync('convert', ['-version'], { stdio: 'ignore' });
+    hasImageMagickCache = true;
+  } catch {
+    hasImageMagickCache = false;
+  }
+  return hasImageMagickCache;
+}
+
+export function renderOgPngToPath(spec: OgCardSpec, outFile: string): boolean {
+  if (!hasImageMagick()) return false;
+
+  const cleanTitle = spec.title.replace(/\[Placeholder\]\s*/gi, '').trim();
+  const lines = wrapLines(cleanTitle, 26, 3);
+  const eyebrowText = spec.eyebrow.toUpperCase();
+  const eyebrowWidth = Math.max(180, Math.min(560, Math.round(eyebrowText.length * 10.6 + 52)));
+  const titleFontSize = lines.length >= 3 ? 52 : 58;
+  const lineStep = lines.length >= 3 ? 68 : 76;
+  const startY = lines.length === 1 ? 268 : lines.length === 2 ? 236 : 218;
+
+  const args: string[] = [
+    '-size', '1200x630',
+    'xc:#080808',
+    '(',
+    '-size', '900x900',
+    'radial-gradient:rgba(255,229,0,0.28)-rgba(8,8,8,0)',
+    ')',
+    '-gravity', 'NorthEast',
+    '-geometry', '+0-180',
+    '-compose', 'screen',
+    '-composite',
+    '-compose', 'over',
+    '-gravity', 'NorthWest',
+    // Outer subtle border card
+    '-fill', 'none',
+    '-stroke', 'rgba(255,255,255,0.16)',
+    '-strokewidth', '2',
+    '-draw', 'roundrectangle 36,36 1164,594 32,32',
+    // Eyebrow pill
+    '-fill', 'rgba(255,255,255,0.06)',
+    '-stroke', 'rgba(255,255,255,0.22)',
+    '-strokewidth', '1.5',
+    '-draw', `roundrectangle 84,82 ${84 + eyebrowWidth},124 21,21`,
+    // Eyebrow text (top-left anchored under NorthWest gravity)
+    '-font', 'DejaVu-Sans-Bold',
+    '-pointsize', '15',
+    '-fill', '#FFE500',
+    '-stroke', 'none',
+    '-annotate', '+110+95', eyebrowText,
+    // Subtle accent rule above title
+    '-fill', '#FFE500',
+    '-draw', 'rectangle 84,176 164,180',
+  ];
+
+  // Title lines
+  args.push('-font', 'DejaVu-Sans-Bold', '-pointsize', String(titleFontSize), '-fill', '#FFFFFF');
+  lines.forEach((line, idx) => {
+    args.push('-annotate', `+84+${startY + idx * lineStep}`, line);
+  });
+
+  // Bottom footer divider & brand tagline
+  args.push(
+    '-fill', 'none',
+    '-stroke', '#2B2B2B',
+    '-strokewidth', '2',
+    '-draw', 'line 84,492 1116,492',
+    '-stroke', 'none',
+    '-font', 'DejaVu-Sans',
+    '-pointsize', '21',
+    '-fill', 'rgba(247,245,240,0.78)',
+    '-annotate', '+84+522', 'The Intimate Desk  ·  Intimacy Without Ignorance  ·  18+',
+    `PNG32:${outFile}`
+  );
+
+  execFileSync('convert', args, { stdio: 'ignore' });
+  return true;
+}
+
 export function writeOgImages(outDir: string, specs: OgCardSpec[]): void {
   const ogDir = path.join(outDir, 'og');
   fs.mkdirSync(ogDir, { recursive: true });
   specs.forEach((spec) => {
-    fs.writeFileSync(path.join(ogDir, spec.filename), renderOgSvg(spec), 'utf8');
+    const outPath = path.join(ogDir, spec.filename);
+    if (spec.filename.endsWith('.png')) {
+      const rendered = renderOgPngToPath(spec, outPath);
+      if (!rendered && !fs.existsSync(outPath)) {
+        const publicFallback = path.join(process.cwd(), 'public', 'og', spec.filename);
+        if (fs.existsSync(publicFallback)) {
+          fs.copyFileSync(publicFallback, outPath);
+        }
+      }
+    } else {
+      fs.writeFileSync(outPath, renderOgSvg(spec), 'utf8');
+    }
   });
 }

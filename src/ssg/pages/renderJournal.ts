@@ -17,10 +17,11 @@ export const JOURNAL_PAGE_SIZE = 6;
 
 export function renderJournalIndexPage(data: SiteDataBundle, pageNum = 1): string {
   const { site, forms, pillars, articles } = data;
-  const totalPages = Math.max(1, Math.ceil(articles.length / JOURNAL_PAGE_SIZE));
+  const publishedArticles = articles.filter((a) => !/\[Placeholder/i.test(`${a.title} ${a.bodyMarkdown}`));
+  const totalPages = Math.max(1, Math.ceil(publishedArticles.length / JOURNAL_PAGE_SIZE));
   const safePage = Math.min(Math.max(1, pageNum), totalPages);
   const start = (safePage - 1) * JOURNAL_PAGE_SIZE;
-  const pageArticles = articles.slice(start, start + JOURNAL_PAGE_SIZE);
+  const pageArticles = publishedArticles.slice(start, start + JOURNAL_PAGE_SIZE);
   const pagePath = safePage === 1 ? '/journal/' : `/journal/page/${safePage}/`;
 
   const baseUrl = site.domain.replace(/\/+$/, '');
@@ -35,8 +36,8 @@ export function renderJournalIndexPage(data: SiteDataBundle, pageNum = 1): strin
     description: journalDesc,
     path: pagePath,
     canonicalPath: safePage === 1 ? '/journal/' : pagePath,
-    noindex: safePage === 1 && pagePath !== '/journal/' ? true : false,
-    ogImagePath: '/og/journal.svg',
+    noindex: publishedArticles.length === 0 || (safePage === 1 && pagePath !== '/journal/'),
+    ogImagePath: '/og/journal.png',
     keywords: ['intimacy articles', 'desire mismatch essays', 'conflict repair for couples'],
     jsonLd: {
       '@context': 'https://schema.org',
@@ -65,9 +66,11 @@ export function renderJournalIndexPage(data: SiteDataBundle, pageNum = 1): strin
     ),
   ].join('');
 
-  const cardsHtml = pageArticles
-    .map(
-      (article) => `
+  const cardsHtml =
+    pageArticles.length > 0
+      ? pageArticles
+          .map(
+            (article) => `
       <article class="article-card" data-article-pillar="${article.pillar}">
         <div>
           <div class="article-card__meta">
@@ -85,8 +88,16 @@ export function renderJournalIndexPage(data: SiteDataBundle, pageNum = 1): strin
           <span class="topic-tile__arrow">${arrowUpRightSvg}</span>
         </a>
       </article>`
-    )
-    .join('');
+          )
+          .join('')
+      : `<div class="guide-card" style="grid-column: 1 / -1;">
+        <h2 style="font-size: 1.45rem;">First essays arriving soon.</h2>
+        <p style="margin: 0.5rem 0 0; color: var(--text-muted-dark); max-width: 56ch;">In the meantime, download our free practical guide or join The Desk Brief for Sunday scripts.</p>
+        <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
+          <a class="pill-cta pill-cta--compact" href="/free-guide/"><span>Get the free guide</span><span class="pill-cta__circle">${arrowUpRightSvg}</span></a>
+          <a class="ghost-cta" href="/newsletter/"><span>Join The Desk Brief</span><span class="ghost-cta__circle">${arrowUpRightSvg}</span></a>
+        </div>
+      </div>`;
 
   const prevLink =
     safePage > 1
@@ -163,7 +174,7 @@ export function renderArticleDetailPage(data: SiteDataBundle, article: ArticleIt
     '@type': 'Article',
     headline: article.title,
     description: article.description,
-    image: `${baseUrl}/og/journal-${article.slug}.svg`,
+    image: `${baseUrl}/og/journal-${article.slug}.png`,
     inLanguage: 'en-GB',
     datePublished: article.publishedDate,
     dateModified: article.updatedDate || article.publishedDate,
@@ -192,6 +203,7 @@ export function renderArticleDetailPage(data: SiteDataBundle, article: ArticleIt
   articleLd.articleSection = article.pillarName;
   articleLd.author = { '@type': 'Organization', name: site.name };
 
+  const isPlaceholderArticle = /\[Placeholder/i.test(`${article.title} ${article.bodyMarkdown}`);
   const head = renderHead(site, {
     title: buildSeoTitle(cleanArticleTitle, site.name),
     description: buildSeoDescription(
@@ -199,8 +211,9 @@ export function renderArticleDetailPage(data: SiteDataBundle, article: ArticleIt
       `Read calmly in ${article.readingTime} inside ${article.pillarName} at The Intimate Desk.`
     ),
     path: pagePath,
-    ogImagePath: `/og/journal-${article.slug}.svg`,
+    ogImagePath: `/og/journal-${article.slug}.png`,
     ogType: 'article',
+    noindex: isPlaceholderArticle,
     keywords: [article.pillarName, cleanArticleTitle, 'adults 18+ intimacy education'],
     articleMeta: {
       publishedTime: article.publishedDate,
@@ -285,7 +298,7 @@ ${head}
             <span aria-hidden="true">&middot;</span>
             <span>Updated ${article.updatedDate || article.publishedDate}</span>
             <span aria-hidden="true">&middot;</span>
-            <span>${article.reviewerName ? `Reviewed by ${article.reviewerName}${article.reviewerCredentials ? `, ${article.reviewerCredentials}` : ''}` : 'Reviewer to be added [Placeholder]'}</span>
+            <span>${article.reviewerName ? `Reviewed by ${article.reviewerName}${article.reviewerCredentials ? `, ${article.reviewerCredentials}` : ''}` : 'Review pending'}</span>
           </div>
         </header>
 

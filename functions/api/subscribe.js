@@ -1,5 +1,7 @@
 const SYSTEME_API_BASE = 'https://api.systeme.io/api';
 const ALLOWED_PRODUCTION_ORIGIN = 'https://theintimatedesk.com';
+const MAX_BODY_BYTES = 4096;
+const UPSTREAM_TIMEOUT_MS = 8000;
 
 const FORM_TAGS = Object.freeze({
   guide: ['guide-desire'],
@@ -88,8 +90,49 @@ async function safeReadJson(response) {
   }
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = UPSTREAM_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function verifyTurnstileIfConfigured(token, request, env) {
+  const secret = env?.TURNSTILE_SECRET_KEY;
+  if (!secret || typeof secret !== 'string' || secret.trim() === '') {
+    return { ok: true };
+  }
+  if (typeof token !== 'string' || token.trim() === '') {
+    return { ok: false, reason: 'turnstile_token_missing' };
+  }
+  const formBody = new URLSearchParams({
+    secret: secret.trim(),
+    response: token.trim(),
+  });
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) {
+    formBody.set('remoteip', ip);
+  }
+  const res = await fetchWithTimeout('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: formBody.toString(),
+  });
+  const data = await safeReadJson(res);
+  if (!res.ok || !data?.success) {
+    return { ok: false, reason: 'turnstile_verification_failed' };
+  }
+  return { ok: true };
+}
+
 async function systemeFetch(path, apiKey, options = {}) {
-  return fetch(`${SYSTEME_API_BASE}${path}`, {
+  return fetchWithTimeout(`${SYSTEME_API_BASE}${path}`, {
     ...options,
     headers: {
       'X-API-Key': apiKey,
@@ -118,8 +161,7 @@ async function findContactByEmail(email, apiKey) {
     });
 
     if (!res.ok) {
-      const errBody = await res.text().catch(() => '');
-      console.error('[subscribe] Failed to search contacts:', res.status, errBody);
+      console.error('[subscribe] Failed to search contacts:', { status: res.status });
       return null;
     }
 
@@ -167,8 +209,7 @@ async function createOrFindContact(email, apiKey) {
     }
   }
 
-  const errBody = await createRes.text().catch(() => '');
-  console.error('[subscribe] Failed to create or find contact:', createRes.status, errBody);
+  console.error('[subscribe] Failed to create or find contact:', { status: createRes.status });
   return null;
 }
 
@@ -190,8 +231,7 @@ async function findTagIdByName(tagName, apiKey) {
     });
 
     if (!res.ok) {
-      const errBody = await res.text().catch(() => '');
-      console.error(`[subscribe] Failed to fetch tag "${tagName}":`, res.status, errBody);
+      console.error('[subscribe] Failed to fetch tag:', { tagName, status: res.status });
       return null;
     }
 
@@ -239,11 +279,11 @@ async function addTagToContact(contactId, tagId, tagName, apiKey) {
     return true;
   }
 
-  console.error(
-    `[subscribe] Failed to assign tag "${tagName}" (${tagId}) to contact ${contactId}:`,
-    res.status,
-    errBody
-  );
+  console.error('[subscribe] Failed to assign tag:', {
+    tagName,
+    tagId,
+    status: res.status,
+  });
   return false;
 }
 
@@ -272,9 +312,43 @@ export async function onRequest(context) {
     );
   }
 
+  const contentLengthHeader = request.headers.get('Content-Length');
+  if (contentLengthHeader) {
+    const contentLength = Number(contentLengthHeader);
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+      console.error('[subscribe] Rejected request: payload_too_large', { bytes: contentLength });
+      return jsonResponse(
+        { ok: false, message: 'Request payload is too large.' },
+        413,
+        allowedOrigin
+      );
+    }
+  }
+
+  let rawBody;
+  try {
+    rawBody = await request.text();
+  } catch {
+    console.error('[subscribe] Rejected request: unreadable_body');
+    return jsonResponse(
+      { ok: false, message: 'Please submit valid JSON data.' },
+      400,
+      allowedOrigin
+    );
+  }
+
+  if (rawBody.length > MAX_BODY_BYTES) {
+    console.error('[subscribe] Rejected request: payload_too_large', { bytes: rawBody.length });
+    return jsonResponse(
+      { ok: false, message: 'Request payload is too large.' },
+      413,
+      allowedOrigin
+    );
+  }
+
   let payload;
   try {
-    payload = await request.json();
+    payload = JSON.parse(rawBody);
   } catch {
     console.error('[subscribe] Rejected request: invalid_json');
     return jsonResponse(
@@ -293,12 +367,31 @@ export async function onRequest(context) {
     );
   }
 
-  const { email, form, consent, website } = payload;
+  const { email, form, consent, website, turnstileToken } = payload;
 
   // Honeypot: quietly succeed without contacting systeme.io
   if (website !== undefined && website !== null && String(website).trim() !== '') {
     console.error('[subscribe] Ignored request: honeypot_triggered');
     return jsonResponse({ ok: true }, 200, allowedOrigin);
+  }
+
+  try {
+    const turnstileCheck = await verifyTurnstileIfConfigured(turnstileToken, request, env);
+    if (!turnstileCheck.ok) {
+      console.error('[subscribe] Rejected request:', turnstileCheck.reason);
+      return jsonResponse(
+        { ok: false, message: 'Verification failed. Please refresh and try again.' },
+        403,
+        allowedOrigin
+      );
+    }
+  } catch {
+    console.error('[subscribe] Rejected request: turnstile_network_error');
+    return jsonResponse(
+      { ok: false, message: 'Verification is temporarily unavailable. Please try again shortly.' },
+      502,
+      allowedOrigin
+    );
   }
 
   if (consent !== true) {
