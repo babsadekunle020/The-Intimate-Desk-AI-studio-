@@ -659,7 +659,7 @@ ${head}
   <main id="main-content" class="market-guide-shell market-guide-shell--us">
     <div class="container" style="max-width: 820px;">
       <div class="market-guide-box market-guide-box--us">
-        <span class="market-eyebrow market-eyebrow--us-dark">Free Guide &middot; Opening soon</span>
+        <span class="market-eyebrow market-eyebrow--us-dark">Free Guide &middot; TID US</span>
         <h1 class="market-guide-title market-guide-title--us">5 talks to have before &lsquo;I do.&rsquo;</h1>
         <p class="market-guide-lead">A free guide to sex, money, family, roles and conflict.</p>
 
@@ -679,18 +679,15 @@ ${head}
           </li>
         </ul>
 
-        <div class="market-opening-note">Opening soon</div>
-
         ${renderBeehiivForm({
           formKey: 'usFreeGuide',
           formsConfig: forms,
           apiForm: 'guide',
           market: 'us',
           redirectUrl: '/us/free-guide/thank-you/',
-          buttonLabel: 'Opening soon',
+          buttonLabel: 'Get the free guide',
           placeholder: 'Your email address',
           variant: 'dark',
-          disabled: true,
           consentText:
             'I am 18 or over. Your email is stored for TID US. Unsubscribe any time. <a href="/privacy/">Privacy Policy</a>',
         })}
@@ -729,7 +726,9 @@ ${head}
     <div class="container market-thanks__inner">
       <span class="market-eyebrow market-eyebrow--us-dark">TID US</span>
       <h1 class="market-hero__title market-hero__title--us">Your guide is ready.</h1>
-      <p class="market-hero__sub market-hero__sub--us">Choose one 20-minute slot this week to start the conversation.</p>
+      <p class="market-hero__sub market-hero__sub--us">
+        Thanks for signing up. Check your inbox (and spam or promotions folder) for your free guide access from TID US. Choose one 20-minute slot this week to start the conversation.
+      </p>
       <div class="market-thanks__actions">
         <a class="market-text-link market-text-link--us" href="/us/">Back to TID US</a>
       </div>

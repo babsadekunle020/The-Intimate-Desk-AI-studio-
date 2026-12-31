@@ -179,7 +179,7 @@ async function findContactByEmail(email, apiKey) {
 
     if (!res.ok) {
       console.error('[subscribe] Failed to search contacts:', { status: res.status });
-      return null;
+      return { contact: null, upstreamStatus: res.status };
     }
 
     const data = await safeReadJson(res);
@@ -189,7 +189,7 @@ async function findContactByEmail(email, apiKey) {
       (item) => typeof item?.email === 'string' && item.email.trim().toLowerCase() === targetEmail
     );
     if (match?.id !== undefined && match?.id !== null) {
-      return match;
+      return { contact: match, upstreamStatus: null };
     }
 
     if (!data?.hasMore || items.length === 0) {
@@ -203,7 +203,7 @@ async function findContactByEmail(email, apiKey) {
     startingAfter = lastItem.id;
   }
 
-  return null;
+  return { contact: null, upstreamStatus: null };
 }
 
 async function createOrFindContact(email, apiKey) {
@@ -215,19 +215,22 @@ async function createOrFindContact(email, apiKey) {
   if (createRes.ok) {
     const created = await safeReadJson(createRes);
     if (created?.id !== undefined && created?.id !== null) {
-      return created;
+      return { contact: created, upstreamStatus: null };
     }
   }
 
   if (createRes.status === 422 || createRes.status === 409) {
-    const existing = await findContactByEmail(email, apiKey);
-    if (existing?.id !== undefined && existing?.id !== null) {
-      return existing;
+    const lookup = await findContactByEmail(email, apiKey);
+    if (lookup.contact?.id !== undefined && lookup.contact?.id !== null) {
+      return { contact: lookup.contact, upstreamStatus: null };
+    }
+    if (lookup.upstreamStatus !== null) {
+      return { contact: null, upstreamStatus: lookup.upstreamStatus };
     }
   }
 
   console.error('[subscribe] Failed to create or find contact:', { status: createRes.status });
-  return null;
+  return { contact: null, upstreamStatus: createRes.status };
 }
 
 async function searchTagsPages(tagName, apiKey, useQueryFilter) {
@@ -253,7 +256,7 @@ async function searchTagsPages(tagName, apiKey, useQueryFilter) {
         useQueryFilter,
         status: res.status,
       });
-      return { tagId: null, requestFailed: true };
+      return { tagId: null, requestFailed: true, upstreamStatus: res.status };
     }
 
     const data = await safeReadJson(res);
@@ -268,7 +271,7 @@ async function searchTagsPages(tagName, apiKey, useQueryFilter) {
 
     const tagId = insensitive?.id ?? insensitive?.tagId;
     if (tagId !== undefined && tagId !== null) {
-      return { tagId: Number(tagId), requestFailed: false };
+      return { tagId: Number(tagId), requestFailed: false, upstreamStatus: null };
     }
 
     if (!data?.hasMore || items.length === 0) {
@@ -283,23 +286,30 @@ async function searchTagsPages(tagName, apiKey, useQueryFilter) {
     startingAfter = lastId;
   }
 
-  return { tagId: null, requestFailed: false };
+  return { tagId: null, requestFailed: false, upstreamStatus: null };
 }
 
 async function findTagIdByName(tagName, apiKey, market) {
   const filtered = await searchTagsPages(tagName, apiKey, true);
   if (filtered.tagId !== null && !Number.isNaN(filtered.tagId)) {
-    return filtered.tagId;
+    return { tagId: filtered.tagId, requestFailed: false, upstreamStatus: null };
+  }
+  if (filtered.upstreamStatus === 401 || filtered.upstreamStatus === 403) {
+    return { tagId: null, requestFailed: true, upstreamStatus: filtered.upstreamStatus };
   }
 
   // Fallback without ?query= in case Systeme.io filters spaces/hyphens strictly on tag names
   const unfiltered = await searchTagsPages(tagName, apiKey, false);
   if (unfiltered.tagId !== null && !Number.isNaN(unfiltered.tagId)) {
-    return unfiltered.tagId;
+    return { tagId: unfiltered.tagId, requestFailed: false, upstreamStatus: null };
+  }
+
+  if (unfiltered.requestFailed) {
+    return { tagId: null, requestFailed: true, upstreamStatus: unfiltered.upstreamStatus };
   }
 
   console.error('[subscribe] Tag not found in systeme.io:', { market, tagName });
-  return null;
+  return { tagId: null, requestFailed: false, upstreamStatus: null };
 }
 
 async function addTagToContact(contactId, tagId, tagName, apiKey) {
@@ -450,28 +460,24 @@ export async function onRequest(context) {
     );
   }
 
-  // Omitted market defaults strictly to "africa" to protect existing forms and cached clients.
-  // Any unknown market value is rejected with 400 so it never silently routes to the wrong account.
-  let market = 'africa';
-  if (rawMarket !== undefined && rawMarket !== null && rawMarket !== '') {
-    if (typeof rawMarket !== 'string') {
-      console.error('[subscribe] Rejected request: invalid_market_type');
-      return jsonResponse(
-        { ok: false, message: 'Please select a valid region.' },
-        400,
-        allowedOrigin
-      );
-    }
-    const normalizedMarket = rawMarket.trim().toLowerCase();
-    if (!Object.prototype.hasOwnProperty.call(MARKET_CONFIG, normalizedMarket)) {
-      console.error('[subscribe] Rejected request: invalid_market', { market: normalizedMarket });
-      return jsonResponse(
-        { ok: false, message: 'Please select a valid region.' },
-        400,
-        allowedOrigin
-      );
-    }
-    market = normalizedMarket;
+  // Require an explicit market ("africa" or "us") on every request.
+  // Never default or fall back between market accounts or API keys.
+  if (typeof rawMarket !== 'string' || rawMarket.trim() === '') {
+    console.error('[subscribe] Rejected request: market_missing');
+    return jsonResponse(
+      { ok: false, message: 'A valid region (africa or us) is required.' },
+      400,
+      allowedOrigin
+    );
+  }
+  const market = rawMarket.trim().toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(MARKET_CONFIG, market)) {
+    console.error('[subscribe] Rejected request: invalid_market', { market });
+    return jsonResponse(
+      { ok: false, message: 'A valid region (africa or us) is required.' },
+      400,
+      allowedOrigin
+    );
   }
 
   const emailCheck = validateEmail(email);
@@ -502,20 +508,58 @@ export async function onRequest(context) {
   const tagNames = marketConfig.formTags[form];
 
   try {
-    const contact = await createOrFindContact(normalizedEmail, apiKey);
+    const { contact, upstreamStatus: contactStatus } = await createOrFindContact(
+      normalizedEmail,
+      apiKey
+    );
     if (!contact) {
+      const authRejected = contactStatus === 401 || contactStatus === 403;
+      if (authRejected) {
+        console.error('[subscribe] Upstream rejected API key for market:', {
+          market,
+          envVar: marketConfig.apiKeyEnvName,
+          status: contactStatus,
+        });
+      }
       return jsonResponse(
-        { ok: false, message: 'We could not save your email right now. Please try again shortly.' },
+        {
+          ok: false,
+          message: authRejected
+            ? 'Subscriptions for this region are currently unavailable. Please try again later.'
+            : 'We could not save your email right now. Please try again shortly.',
+        },
         502,
         allowedOrigin
       );
     }
 
     for (const tagName of tagNames) {
-      const tagId = await findTagIdByName(tagName, apiKey, market);
-      if (tagId === null || Number.isNaN(tagId)) {
+      const tagResult = await findTagIdByName(tagName, apiKey, market);
+      const authRejected = tagResult.upstreamStatus === 401 || tagResult.upstreamStatus === 403;
+      if (authRejected) {
+        console.error('[subscribe] Upstream rejected API key during tag lookup:', {
+          market,
+          envVar: marketConfig.apiKeyEnvName,
+          status: tagResult.upstreamStatus,
+        });
+        return jsonResponse(
+          {
+            ok: false,
+            message: 'Subscriptions for this region are currently unavailable. Please try again later.',
+          },
+          502,
+          allowedOrigin
+        );
+      }
+
+      if (tagResult.tagId === null || Number.isNaN(tagResult.tagId)) {
         if (marketConfig.failOnMissingTag) {
-          console.error('[subscribe] Required tag missing for market:', { market, tagName });
+          console.error('[subscribe] Required tag missing or lookup failed for market:', {
+            market,
+            tagName,
+            requestFailed: tagResult.requestFailed,
+            status: tagResult.upstreamStatus,
+          });
           return jsonResponse(
             {
               ok: false,
@@ -528,7 +572,7 @@ export async function onRequest(context) {
         continue;
       }
 
-      const assigned = await addTagToContact(contact.id, tagId, tagName, apiKey);
+      const assigned = await addTagToContact(contact.id, tagResult.tagId, tagName, apiKey);
       if (!assigned) {
         return jsonResponse(
           {

@@ -339,8 +339,18 @@ function initForms(): void {
       const consent = Boolean(consentCheckbox?.checked);
       const email = (emailInput?.value || '').trim().toLowerCase();
       const apiForm = form.dataset.apiForm || 'guide';
-      const market = (form.dataset.market || 'africa').trim().toLowerCase();
-      const redirectUrl = form.dataset.redirectUrl || '/';
+      const market = (form.dataset.market || '').trim().toLowerCase();
+      const rawRedirectUrl = (form.dataset.redirectUrl || '/').trim();
+      const redirectUrl =
+        rawRedirectUrl.startsWith('/') && !rawRedirectUrl.startsWith('//') ? rawRedirectUrl : '/';
+
+      if (market !== 'africa' && market !== 'us') {
+        if (statusEl) {
+          statusEl.dataset.state = 'error';
+          statusEl.textContent = ERROR_MESSAGE;
+        }
+        return;
+      }
 
       if (!consent && website.trim() === '') {
         if (statusEl) {
@@ -399,9 +409,15 @@ function initForms(): void {
         }
 
         if (!response.ok || !data?.ok) {
+          const safeMessage =
+            typeof data?.message === 'string' &&
+            data.message.trim().length > 0 &&
+            data.message.trim().length <= 200
+              ? data.message.trim()
+              : ERROR_MESSAGE;
           if (statusEl) {
             statusEl.dataset.state = 'error';
-            statusEl.textContent = ERROR_MESSAGE;
+            statusEl.textContent = safeMessage;
           }
           isSubmitting = false;
           syncSubmitState();
