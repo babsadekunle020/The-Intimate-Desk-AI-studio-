@@ -166,7 +166,7 @@ ${head}
   <div class="film-grain" aria-hidden="true"></div>
   ${renderHeader(site, '/free-guide/')}
 
-  <main id="main-content" class="section" style="padding-top: clamp(3rem, 7vw, 5.5rem); min-height: 76vh;">
+  <main id="main-content" class="section" style="padding-top: calc(clamp(6rem, 11vw, 7.5rem) + env(safe-area-inset-top)); min-height: 76vh;">
     <div class="container">
       <div class="featured-guide-box">
         <div class="book-stage">

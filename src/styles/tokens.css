@@ -5,46 +5,46 @@
 
 :root {
   /* Core Palette */
-  --black: #080808;
-  --ink: #121212;
-  --charcoal: #292929;
+  --black: #000000;
+  --ink: #0a0a0a;
+  --charcoal: #1a1a1a;
   --yellow: #FFE500;
-  --yellow-glow: #FFF27A;
-  --gold: #F2B705;
-  --amber: #C98A00;
-  --ivory: #F5F1E8;
+  --yellow-glow: #FFE500;
+  --gold: #FFE500;
+  --amber: #FFE500;
+  --ivory: #0a0a0a;
   --white: #FFFFFF;
 
   /* Semantic Surfaces */
-  --surface-dark: var(--black);
-  --surface-elevated: #141414;
-  --surface-card-dark: #111111;
-  --surface-ivory: var(--ivory);
-  --surface-ivory-soft: #ECE6D9;
+  --surface-dark: #000000;
+  --surface-elevated: #111111;
+  --surface-card-dark: #0a0a0a;
+  --surface-ivory: #0a0a0a;
+  --surface-ivory-soft: #111111;
 
   /* Frosted Glass */
-  --glass-bg: rgba(18, 18, 18, 0.56);
-  --glass-bg-hover: rgba(24, 24, 24, 0.72);
-  --glass-nav-bg: rgba(14, 14, 14, 0.78);
+  --glass-bg: rgba(10, 10, 10, 0.88);
+  --glass-bg-hover: rgba(17, 17, 17, 0.94);
+  --glass-nav-bg: rgba(8, 8, 8, 0.94);
   --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-border-highlight: rgba(255, 242, 122, 0.28);
+  --glass-border-highlight: rgba(255, 229, 0, 0.42);
   --glass-blur: 18px;
 
   /* Text Hierarchy */
-  --text-on-dark: #F7F5F0;
-  --text-muted-dark: rgba(247, 245, 240, 0.72);
-  --text-subtle-dark: rgba(247, 245, 240, 0.52);
+  --text-on-dark: #F5F5F5;
+  --text-muted-dark: #C2C2C2;
+  --text-subtle-dark: #9E9E9E;
 
-  --text-on-ivory: #121212;
-  --text-muted-ivory: #45423B;
-  --text-subtle-ivory: #6A655B;
+  --text-on-ivory: #F5F5F5;
+  --text-muted-ivory: #C2C2C2;
+  --text-subtle-ivory: #9E9E9E;
 
-  --text-on-yellow: #080808;
+  --text-on-yellow: #000000;
 
   /* Hairlines & Dividers */
-  --border-dark: rgba(255, 255, 255, 0.11);
-  --border-dark-strong: rgba(255, 255, 255, 0.2);
-  --border-ivory: rgba(18, 18, 18, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-dark-strong: rgba(255, 255, 255, 0.24);
+  --border-ivory: rgba(255, 255, 255, 0.14);
 
   /* Typography */
   --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
