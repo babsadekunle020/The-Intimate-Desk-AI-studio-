@@ -13,6 +13,14 @@ import { renderScriptDetailPage, renderScriptsIndexPage } from './pages/renderSc
 import { renderTopicPillarPage, renderTopicsIndexPage } from './pages/renderTopics';
 import { renderNewsletterThanksPage, renderWaitlistThanksPage } from './pages/renderThanks';
 import { renderWaitingListPage } from './pages/renderWaitingList';
+import {
+  renderAfricaFreeGuidePage,
+  renderAfricaHomePage,
+  renderAfricaThankYouPage,
+  renderUsFreeGuidePage,
+  renderUsHomePage,
+  renderUsThankYouPage,
+} from './pages/renderMarkets';
 
 export interface BuiltStaticSite {
   pages: Map<string, string>;
@@ -39,6 +47,10 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
     { filename: 'terms.png', eyebrow: 'Adults 18+', title: 'Terms of Use.' },
     { filename: 'disclaimer.png', eyebrow: 'Editorial Scope', title: 'Educational & Non-Medical Disclaimer.' },
     { filename: 'refunds.png', eyebrow: 'Billing & Access', title: 'Refunds & Billing.' },
+    { filename: 'africa.png', eyebrow: 'TID Africa', title: 'When you want different amounts of closeness.' },
+    { filename: 'africa-free-guide.png', eyebrow: 'TID Africa · Free Guide', title: 'Want different things? Start talking without blame.' },
+    { filename: 'us.png', eyebrow: 'TID US', title: 'Marry with nothing unsaid.' },
+    { filename: 'us-free-guide.png', eyebrow: 'TID US · Free Guide', title: "5 talks to have before 'I do.'" },
   ];
 
   // 1. Home
@@ -125,6 +137,14 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   LEGAL_PAGES.forEach((spec) => {
     pages.set(`/${spec.slug}/`, renderLegalPage(data, spec));
   });
+
+  // 8b. Market Pages (/africa/ & /us/)
+  pages.set('/africa/', renderAfricaHomePage(data));
+  pages.set('/africa/free-guide/', renderAfricaFreeGuidePage(data));
+  pages.set('/africa/free-guide/thank-you/', renderAfricaThankYouPage(data));
+  pages.set('/us/', renderUsHomePage(data));
+  pages.set('/us/free-guide/', renderUsFreeGuidePage(data));
+  pages.set('/us/free-guide/thank-you/', renderUsThankYouPage(data));
 
   // 9. 404
   pages.set('/404.html', render404Page(data));

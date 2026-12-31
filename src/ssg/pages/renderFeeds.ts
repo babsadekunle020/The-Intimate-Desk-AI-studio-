@@ -40,6 +40,8 @@ export function renderSitemapXml(data: SiteDataBundle, paths: string[]): string 
       (hasPublishedArticles || p !== '/journal/') &&
       p !== '/404.html' &&
       p !== '/free-guide/thank-you/' &&
+      p !== '/africa/free-guide/thank-you/' &&
+      p !== '/us/free-guide/thank-you/' &&
       p !== '/newsletter-thanks/' &&
       p !== '/waitlist-thanks/' &&
       p !== '/guide/' &&

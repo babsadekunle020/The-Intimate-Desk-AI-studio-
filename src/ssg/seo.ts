@@ -20,6 +20,8 @@ export interface SeoMetaOptions {
   ogImagePath: string;
   ogType?: 'website' | 'article';
   keywords?: string[];
+  replaceDefaultKeywords?: boolean;
+  ogLocale?: string;
   articleMeta?: ArticleMetaSpec;
   noindex?: boolean;
   preloadImage?: string;
@@ -116,7 +118,9 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
   const safeDescription = escapeAttr(
     seo.noindex ? cleanSeoText(seo.description) : buildSeoDescription(seo.description)
   );
-  const keywordsList = Array.from(new Set([...(seo.keywords || []), ...DEFAULT_KEYWORDS]));
+  const keywordsList = seo.replaceDefaultKeywords
+    ? Array.from(new Set(seo.keywords || []))
+    : Array.from(new Set([...(seo.keywords || []), ...DEFAULT_KEYWORDS]));
   const safeKeywords = escapeAttr(keywordsList.join(', '));
 
   const robotsContent = seo.noindex
@@ -182,7 +186,7 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
   <link rel="alternate" type="application/rss+xml" title="${escapeAttr(site.name)} Journal RSS Feed" href="${baseDomain}/rss.xml" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="${baseDomain}/sitemap.xml" />
 
-  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale" content="${escapeAttr(seo.ogLocale || 'en_GB')}" />
   <meta property="og:type" content="${seo.ogType || 'website'}" />
   <meta property="og:site_name" content="${escapeAttr(site.name)}" />
   <meta property="og:title" content="${safeTitle}" />

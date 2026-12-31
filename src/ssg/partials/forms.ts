@@ -44,6 +44,7 @@ interface RenderFormOptions {
   redirectUrl?: string;
   consentText?: string;
   idSuffix?: string;
+  disabled?: boolean;
 }
 
 export function renderBeehiivForm(opts: RenderFormOptions): string {
@@ -51,6 +52,8 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
   const market: SubscribeMarket = opts.market || 'africa';
   const defaults = FORM_DEFAULTS[apiForm];
   const redirectUrl = opts.redirectUrl || defaults.redirectUrl;
+  const consentHtml = opts.consentText || defaults.consentHtml;
+  const isDisabled = Boolean(opts.disabled);
   const isLight = opts.variant === 'light';
   const inputClass = isLight ? 'tid-input tid-input--light' : 'tid-input';
   const buttonClass = isLight ? 'pill-cta pill-cta--dark' : 'pill-cta';
@@ -61,13 +64,13 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
 
   return `
   <form
-    class="tid-form"
+    class="tid-form${isDisabled ? ' is-disabled' : ''}"
     method="post"
     action="/api/subscribe"
     data-tid-form
     data-api-form="${apiForm}"
     data-market="${market}"
-    data-redirect-url="${redirectUrl}"
+    data-redirect-url="${redirectUrl}"${isDisabled ? '\n    data-form-disabled="true"' : ''}
     novalidate
   >
     <div class="tid-form__row">
@@ -80,7 +83,7 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
         autocomplete="email"
         inputmode="email"
         class="${inputClass}"
-        placeholder="${opts.placeholder || 'Your email address'}"
+        placeholder="${opts.placeholder || 'Your email address'}"${isDisabled ? '\n        disabled' : ''}
       />
       <button type="submit" class="${buttonClass}" disabled data-submit-btn>
         <span>${opts.buttonLabel}</span>
@@ -100,9 +103,9 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
         name="consent"
         value="true"
         required
-        data-consent-checkbox
+        data-consent-checkbox${isDisabled ? '\n        disabled' : ''}
       />
-      <span>${defaults.consentHtml}</span>
+      <span>${consentHtml}</span>
     </label>
     <p class="tid-form__status" role="status" aria-live="polite" data-form-status></p>
   </form>`;

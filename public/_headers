@@ -47,6 +47,12 @@
 /free-guide/thank-you/*
   X-Robots-Tag: noindex, nofollow
 
+/africa/free-guide/thank-you/*
+  X-Robots-Tag: noindex, nofollow
+
+/us/free-guide/thank-you/*
+  X-Robots-Tag: noindex, nofollow
+
 /newsletter-thanks/*
   X-Robots-Tag: noindex, nofollow
 

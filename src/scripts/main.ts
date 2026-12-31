@@ -307,6 +307,11 @@ function initForms(): void {
   const ERROR_MESSAGE = 'Something went wrong. Please try again, or email hello@theintimatedesk.com.';
 
   forms.forEach((form) => {
+    if (form.dataset.formDisabled === 'true') {
+      form.addEventListener('submit', (event) => event.preventDefault());
+      return;
+    }
+
     const consentCheckbox = form.querySelector<HTMLInputElement>('[data-consent-checkbox]');
     const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
     const emailInput = form.querySelector<HTMLInputElement>('input[type="email"]');
