@@ -177,7 +177,7 @@ export function renderHead(site: SiteConfig, seo: SeoMetaOptions): string {
   <meta name="author" content="${escapeAttr(site.name)}" />
   <meta name="publisher" content="${escapeAttr(site.name)}" />
   <meta name="robots" content="${robotsContent}" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="canonical" href="${canonicalUrl}" />

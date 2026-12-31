@@ -49,12 +49,12 @@ export function renderOgSvg(spec: OgCardSpec): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <radialGradient id="glow" cx="82%" cy="28%" r="58%">
-      <stop offset="0%" stop-color="#FFE500" stop-opacity="0.34"/>
-      <stop offset="48%" stop-color="#F2B705" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFE500" stop-opacity="0.3"/>
+      <stop offset="48%" stop-color="#FFE500" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="#080808"/>
+  <rect width="1200" height="630" fill="#000000"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
   <rect x="36" y="36" width="1128" height="558" rx="32" fill="none" stroke="rgba(255,255,255,0.14)"/>
   <rect x="84" y="88" width="290" height="36" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
@@ -90,10 +90,10 @@ export function renderOgPngToPath(spec: OgCardSpec, outFile: string): boolean {
 
   const args: string[] = [
     '-size', '1200x630',
-    'xc:#080808',
+    'xc:#000000',
     '(',
     '-size', '900x900',
-    'radial-gradient:rgba(255,229,0,0.28)-rgba(8,8,8,0)',
+    'radial-gradient:rgba(255,229,0,0.28)-rgba(0,0,0,0)',
     ')',
     '-gravity', 'NorthEast',
     '-geometry', '+0-180',

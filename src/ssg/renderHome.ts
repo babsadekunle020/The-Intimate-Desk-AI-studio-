@@ -207,35 +207,35 @@ ${head}
         <svg class="desk-loader__lamp" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
           <defs>
             <linearGradient id="dl-brass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#E7C97B" />
-              <stop offset="50%" stop-color="#B08938" />
-              <stop offset="100%" stop-color="#6B4F1B" />
+              <stop offset="0%" stop-color="#FFE500" />
+              <stop offset="55%" stop-color="#FFE500" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#1a1a1a" />
             </linearGradient>
             <linearGradient id="dl-shade" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2D2620" />
-              <stop offset="65%" stop-color="#191410" />
-              <stop offset="100%" stop-color="#0E0B08" />
+              <stop offset="0%" stop-color="#1a1a1a" />
+              <stop offset="65%" stop-color="#0d0d0d" />
+              <stop offset="100%" stop-color="#000000" />
             </linearGradient>
             <radialGradient id="dl-bulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFF4C2" />
-              <stop offset="45%" stop-color="#FFD46B" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#E6A12E" stop-opacity="0" />
+              <stop offset="0%" stop-color="#FFE500" />
+              <stop offset="50%" stop-color="#FFE500" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#FFE500" stop-opacity="0" />
             </radialGradient>
           </defs>
           <!-- Soft base shadow -->
-          <ellipse cx="38" cy="158" rx="30" ry="7" fill="rgba(0,0,0,0.68)" />
+          <ellipse cx="38" cy="158" rx="30" ry="7" fill="rgba(0,0,0,0.8)" />
           <!-- Weighted round base -->
           <ellipse cx="36" cy="154" rx="22" ry="6" fill="url(#dl-brass)" />
-          <ellipse cx="36" cy="151" rx="20" ry="5" fill="#231B14" />
-          <!-- Articulated brass stem -->
+          <ellipse cx="36" cy="151" rx="20" ry="5" fill="#111111" />
+          <!-- Articulated yellow-accent stem -->
           <path d="M36 151 L24 94 L62 48" stroke="url(#dl-brass)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
           <circle cx="24" cy="94" r="4.5" fill="url(#dl-brass)" />
           <circle cx="62" cy="48" r="4" fill="url(#dl-brass)" />
           <!-- Angled lamp shade -->
-          <path d="M50 42 Q76 34 98 54 L66 76 Q51 58 50 42 Z" fill="url(#dl-shade)" stroke="rgba(231,201,123,0.38)" stroke-width="1" />
-          <!-- Inner warm glowing bulb -->
+          <path d="M50 42 Q76 34 98 54 L66 76 Q51 58 50 42 Z" fill="url(#dl-shade)" stroke="rgba(255,229,0,0.5)" stroke-width="1" />
+          <!-- Inner glowing yellow bulb -->
           <ellipse cx="80" cy="64" rx="18" ry="8" transform="rotate(-33 80 64)" fill="url(#dl-bulb)" />
-          <path d="M67 74 L97 54" stroke="#F6DE99" stroke-width="1.2" opacity="0.72" />
+          <path d="M67 74 L97 54" stroke="#FFE500" stroke-width="1.2" opacity="0.85" />
         </svg>
 
         <!-- Open Diary (Centre) with self-turning page -->
@@ -244,93 +244,93 @@ ${head}
           <svg class="desk-loader__book" viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
               <linearGradient id="dl-page-left" x1="130" y1="64" x2="20" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#D2C0A2" />
-                <stop offset="16%" stop-color="#EFE4CF" />
-                <stop offset="86%" stop-color="#F7EFE0" />
-                <stop offset="100%" stop-color="#E6D8BF" />
+                <stop offset="0%" stop-color="#0a0a0a" />
+                <stop offset="16%" stop-color="#141414" />
+                <stop offset="86%" stop-color="#1a1a1a" />
+                <stop offset="100%" stop-color="#111111" />
               </linearGradient>
               <linearGradient id="dl-page-right" x1="130" y1="64" x2="240" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#C8B495" />
-                <stop offset="18%" stop-color="#ECDFC8" />
-                <stop offset="86%" stop-color="#F4EBDA" />
-                <stop offset="100%" stop-color="#E2D2B6" />
+                <stop offset="0%" stop-color="#0a0a0a" />
+                <stop offset="18%" stop-color="#141414" />
+                <stop offset="86%" stop-color="#1a1a1a" />
+                <stop offset="100%" stop-color="#111111" />
               </linearGradient>
               <linearGradient id="dl-cover" x1="0" y1="18" x2="260" y2="118" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#281D14" />
-                <stop offset="50%" stop-color="#140D09" />
-                <stop offset="100%" stop-color="#20160F" />
+                <stop offset="0%" stop-color="#111111" />
+                <stop offset="50%" stop-color="#000000" />
+                <stop offset="100%" stop-color="#0d0d0d" />
               </linearGradient>
               <linearGradient id="dl-spine" x1="121" y1="0" x2="139" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="rgba(26,18,12,0)" />
-                <stop offset="50%" stop-color="rgba(26,18,12,0.38)" />
-                <stop offset="100%" stop-color="rgba(26,18,12,0)" />
+                <stop offset="0%" stop-color="rgba(0,0,0,0)" />
+                <stop offset="50%" stop-color="rgba(0,0,0,0.65)" />
+                <stop offset="100%" stop-color="rgba(0,0,0,0)" />
               </linearGradient>
             </defs>
-            <!-- Leather hardcover base -->
-            <path d="M12 31 L124 23 Q130 22.5 136 23 L248 31 L254 104 Q190 99 130 107 Q70 99 6 104 Z" fill="url(#dl-cover)" />
+            <!-- Matte black hardcover base -->
+            <path d="M12 31 L124 23 Q130 22.5 136 23 L248 31 L254 104 Q190 99 130 107 Q70 99 6 104 Z" fill="url(#dl-cover)" stroke="rgba(255,229,0,0.32)" stroke-width="0.9" />
             <!-- Left open page -->
-            <path d="M20 29 Q72 20 129 29 L129 100 Q72 91 15 99 Z" fill="url(#dl-page-left)" />
+            <path d="M20 29 Q72 20 129 29 L129 100 Q72 91 15 99 Z" fill="url(#dl-page-left)" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
             <!-- Right open page -->
-            <path d="M240 29 Q188 20 131 29 L131 100 Q188 91 245 99 Z" fill="url(#dl-page-right)" />
+            <path d="M240 29 Q188 20 131 29 L131 100 Q188 91 245 99 Z" fill="url(#dl-page-right)" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
             <!-- Spine gutter -->
             <rect x="121" y="25" width="18" height="76" fill="url(#dl-spine)" />
-            <line x1="130" y1="29" x2="130" y2="100" stroke="rgba(42,30,19,0.35)" stroke-width="1" />
+            <line x1="130" y1="29" x2="130" y2="100" stroke="rgba(255,229,0,0.4)" stroke-width="1" />
             <!-- Title written clearly on left page -->
-            <text x="74" y="54" text-anchor="middle" fill="#2A1C10" font-family="Georgia, serif" font-style="italic" font-size="13.5" font-weight="600" letter-spacing="0.2">The Intimate</text>
-            <text x="74" y="71" text-anchor="middle" fill="#24170D" font-family="Georgia, serif" font-style="italic" font-size="15.5" font-weight="700" letter-spacing="0.3">Desk</text>
-            <line x1="46" y1="79" x2="102" y2="79" stroke="#B88B2E" stroke-width="1.2" stroke-linecap="round" opacity="0.82" />
+            <text x="74" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.2">The Intimate</text>
+            <text x="74" y="71" text-anchor="middle" fill="#FFE500" font-family="Manrope, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="0.3">Desk</text>
+            <line x1="46" y1="79" x2="102" y2="79" stroke="#FFE500" stroke-width="1.4" stroke-linecap="round" opacity="0.9" />
             <!-- Delicate ruled lines on right page -->
-            <g stroke="rgba(78,56,36,0.3)" stroke-width="1.1" stroke-linecap="round">
+            <g stroke="rgba(255,255,255,0.22)" stroke-width="1.1" stroke-linecap="round">
               <path d="M144 43 Q184 37 226 43" />
               <path d="M144 54 Q185 48 228 54" />
               <path d="M144 65 Q185 59 229 65" />
               <path d="M144 76 Q186 70 230 76" />
               <path d="M144 87 Q176 82 204 85" />
             </g>
-            <!-- Silk bookmark ribbon -->
-            <path d="M130 29 L133.5 114 L129.5 110.5 L125.5 114 Z" fill="#C9A227" opacity="0.9" />
+            <!-- Pure yellow bookmark ribbon -->
+            <path d="M130 29 L133.5 114 L129.5 110.5 L125.5 114 Z" fill="#FFE500" opacity="0.95" />
           </svg>
 
           <!-- Self-turning page in lamp light -->
           <div class="desk-loader__turning-page"></div>
         </div>
 
-        <!-- Two Warm Mugs Side by Side (Right) with Soft Steam -->
+        <!-- Two Matte Black Mugs Side by Side (Right) with Soft Steam -->
         <div class="desk-loader__mugs">
           <svg class="desk-loader__steam desk-loader__steam--1" viewBox="0 0 28 56" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path d="M14 52 C8 42, 20 34, 13 24 C7 14, 17 8, 12 2" stroke="rgba(255,244,218,0.45)" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M14 52 C8 42, 20 34, 13 24 C7 14, 17 8, 12 2" stroke="rgba(255,229,0,0.45)" stroke-width="2.2" stroke-linecap="round" />
           </svg>
           <svg class="desk-loader__steam desk-loader__steam--2" viewBox="0 0 28 56" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path d="M14 52 C19 41, 8 33, 15 22 C20 14, 10 8, 15 2" stroke="rgba(255,244,218,0.38)" stroke-width="2" stroke-linecap="round" />
+            <path d="M14 52 C19 41, 8 33, 15 22 C20 14, 10 8, 15 2" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-linecap="round" />
           </svg>
           <svg class="desk-loader__mugs-svg" viewBox="0 0 118 80" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
               <linearGradient id="dl-mug-a" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#8B6F52" />
-                <stop offset="35%" stop-color="#5C4430" />
-                <stop offset="100%" stop-color="#271B13" />
+                <stop offset="0%" stop-color="#242424" />
+                <stop offset="40%" stop-color="#141414" />
+                <stop offset="100%" stop-color="#050505" />
               </linearGradient>
               <linearGradient id="dl-mug-b" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#6F5948" />
-                <stop offset="38%" stop-color="#3E3128" />
-                <stop offset="100%" stop-color="#1B1410" />
+                <stop offset="0%" stop-color="#1f1f1f" />
+                <stop offset="42%" stop-color="#111111" />
+                <stop offset="100%" stop-color="#040404" />
               </linearGradient>
             </defs>
             <!-- Soft contact shadows -->
-            <ellipse cx="36" cy="68" rx="22" ry="6" fill="rgba(0,0,0,0.68)" />
-            <ellipse cx="82" cy="69" rx="22" ry="6" fill="rgba(0,0,0,0.68)" />
+            <ellipse cx="36" cy="68" rx="22" ry="6" fill="rgba(0,0,0,0.82)" />
+            <ellipse cx="82" cy="69" rx="22" ry="6" fill="rgba(0,0,0,0.82)" />
             <!-- Left mug handle -->
-            <path d="M19 36 C7 36, 7 57, 19 57" stroke="#5D4633" stroke-width="4.5" stroke-linecap="round" fill="none" />
+            <path d="M19 36 C7 36, 7 57, 19 57" stroke="#242424" stroke-width="4.5" stroke-linecap="round" fill="none" />
             <!-- Left mug body -->
-            <rect x="17" y="29" width="38" height="39" rx="5" fill="url(#dl-mug-a)" />
-            <ellipse cx="36" cy="29" rx="19" ry="5" fill="#E8D6BC" opacity="0.92" />
-            <ellipse cx="36" cy="30" rx="15.5" ry="3.6" fill="#2A170D" />
+            <rect x="17" y="29" width="38" height="39" rx="5" fill="url(#dl-mug-a)" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" />
+            <ellipse cx="36" cy="29" rx="19" ry="5" fill="#1a1a1a" stroke="rgba(255,229,0,0.55)" stroke-width="1" />
+            <ellipse cx="36" cy="30" rx="15.5" ry="3.6" fill="#000000" />
             <!-- Right mug handle -->
-            <path d="M100 38 C112 38, 112 58, 100 58" stroke="#362A22" stroke-width="4.5" stroke-linecap="round" fill="none" />
+            <path d="M100 38 C112 38, 112 58, 100 58" stroke="#1f1f1f" stroke-width="4.5" stroke-linecap="round" fill="none" />
             <!-- Right mug body -->
-            <rect x="63" y="31" width="38" height="38" rx="5" fill="url(#dl-mug-b)" />
-            <ellipse cx="82" cy="31" rx="19" ry="5" fill="#CBB8A0" opacity="0.88" />
-            <ellipse cx="82" cy="32" rx="15.5" ry="3.5" fill="#24130A" />
+            <rect x="63" y="31" width="38" height="38" rx="5" fill="url(#dl-mug-b)" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" />
+            <ellipse cx="82" cy="31" rx="19" ry="5" fill="#141414" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" />
+            <ellipse cx="82" cy="32" rx="15.5" ry="3.5" fill="#000000" />
           </svg>
         </div>
       </div>

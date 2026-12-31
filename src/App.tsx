@@ -4,7 +4,7 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white flex items-center justify-center px-6 py-16">
+    <main className="min-h-screen bg-black text-white flex items-center justify-center px-6 py-16">
       <div className="max-w-xl text-center">
         <p className="text-xs uppercase tracking-[0.18em] text-[#FFE500] mb-4">
           The Intimate Desk &middot; Intimacy Without Ignorance
