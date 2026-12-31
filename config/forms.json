@@ -1,5 +1,5 @@
 {
-  "_comment": "Active signup delivery runs through /api/subscribe backed by systeme.io (SYSTEME_API_KEY).",
+  "_comment": "Active signup delivery runs through /api/subscribe backed by systeme.io: market 'africa' uses SYSTEME_API_KEY (main account), market 'us' uses SYSTEME_API_KEY_US (TID US sub-account).",
   "mode": "native",
   "allowedModes": ["native", "embed", "link"],
   "native": {

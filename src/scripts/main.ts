@@ -334,6 +334,7 @@ function initForms(): void {
       const consent = Boolean(consentCheckbox?.checked);
       const email = (emailInput?.value || '').trim().toLowerCase();
       const apiForm = form.dataset.apiForm || 'guide';
+      const market = (form.dataset.market || 'africa').trim().toLowerCase();
       const redirectUrl = form.dataset.redirectUrl || '/';
 
       if (!consent && website.trim() === '') {
@@ -378,6 +379,7 @@ function initForms(): void {
           signal: controller.signal,
           body: JSON.stringify({
             form: apiForm,
+            market,
             email,
             consent,
             website,

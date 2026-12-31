@@ -3,11 +3,28 @@ const ALLOWED_PRODUCTION_ORIGIN = 'https://theintimatedesk.com';
 const MAX_BODY_BYTES = 4096;
 const UPSTREAM_TIMEOUT_MS = 8000;
 
-const FORM_TAGS = Object.freeze({
-  guide: ['guide-desire'],
-  newsletter: [],
-  waitlist: [],
+const MARKET_CONFIG = Object.freeze({
+  africa: Object.freeze({
+    apiKeyEnvName: 'SYSTEME_API_KEY',
+    failOnMissingTag: false,
+    formTags: Object.freeze({
+      guide: Object.freeze(['guide-desire']),
+      newsletter: Object.freeze([]),
+      waitlist: Object.freeze([]),
+    }),
+  }),
+  us: Object.freeze({
+    apiKeyEnvName: 'SYSTEME_API_KEY_US',
+    failOnMissingTag: true,
+    formTags: Object.freeze({
+      guide: Object.freeze(['US - BEFORE I DO GUIDE']),
+      newsletter: Object.freeze([]),
+      waitlist: Object.freeze([]),
+    }),
+  }),
 });
+
+const VALID_FORMS = Object.freeze(['guide', 'newsletter', 'waitlist']);
 
 function jsonResponse(body, status, allowedOrigin, extraHeaders = {}) {
   const headers = {
@@ -213,15 +230,15 @@ async function createOrFindContact(email, apiKey) {
   return null;
 }
 
-async function findTagIdByName(tagName, apiKey) {
+async function searchTagsPages(tagName, apiKey, useQueryFilter) {
   const targetLower = tagName.toLowerCase();
   let startingAfter = null;
 
   for (let page = 0; page < 10; page += 1) {
-    const params = new URLSearchParams({
-      query: tagName,
-      limit: '100',
-    });
+    const params = new URLSearchParams({ limit: '100' });
+    if (useQueryFilter) {
+      params.set('query', tagName);
+    }
     if (startingAfter !== null) {
       params.set('startingAfter', String(startingAfter));
     }
@@ -231,21 +248,27 @@ async function findTagIdByName(tagName, apiKey) {
     });
 
     if (!res.ok) {
-      console.error('[subscribe] Failed to fetch tag:', { tagName, status: res.status });
-      return null;
+      console.error('[subscribe] Failed to fetch tag:', {
+        tagName,
+        useQueryFilter,
+        status: res.status,
+      });
+      return { tagId: null, requestFailed: true };
     }
 
     const data = await safeReadJson(res);
     const items = Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : [];
 
     const exact = items.find((item) => item?.name === tagName);
-    const insensitive = exact || items.find(
-      (item) => typeof item?.name === 'string' && item.name.trim().toLowerCase() === targetLower
-    );
+    const insensitive =
+      exact ||
+      items.find(
+        (item) => typeof item?.name === 'string' && item.name.trim().toLowerCase() === targetLower
+      );
 
     const tagId = insensitive?.id ?? insensitive?.tagId;
     if (tagId !== undefined && tagId !== null) {
-      return Number(tagId);
+      return { tagId: Number(tagId), requestFailed: false };
     }
 
     if (!data?.hasMore || items.length === 0) {
@@ -260,7 +283,22 @@ async function findTagIdByName(tagName, apiKey) {
     startingAfter = lastId;
   }
 
-  console.error(`[subscribe] Tag not found in systeme.io: "${tagName}"`);
+  return { tagId: null, requestFailed: false };
+}
+
+async function findTagIdByName(tagName, apiKey, market) {
+  const filtered = await searchTagsPages(tagName, apiKey, true);
+  if (filtered.tagId !== null && !Number.isNaN(filtered.tagId)) {
+    return filtered.tagId;
+  }
+
+  // Fallback without ?query= in case Systeme.io filters spaces/hyphens strictly on tag names
+  const unfiltered = await searchTagsPages(tagName, apiKey, false);
+  if (unfiltered.tagId !== null && !Number.isNaN(unfiltered.tagId)) {
+    return unfiltered.tagId;
+  }
+
+  console.error('[subscribe] Tag not found in systeme.io:', { market, tagName });
   return null;
 }
 
@@ -367,7 +405,7 @@ export async function onRequest(context) {
     );
   }
 
-  const { email, form, consent, website, turnstileToken } = payload;
+  const { email, form, market: rawMarket, consent, website, turnstileToken } = payload;
 
   // Honeypot: quietly succeed without contacting systeme.io
   if (website !== undefined && website !== null && String(website).trim() !== '') {
@@ -403,7 +441,7 @@ export async function onRequest(context) {
     );
   }
 
-  if (typeof form !== 'string' || !Object.prototype.hasOwnProperty.call(FORM_TAGS, form)) {
+  if (typeof form !== 'string' || !VALID_FORMS.includes(form)) {
     console.error('[subscribe] Rejected request: invalid_form', { form });
     return jsonResponse(
       { ok: false, message: 'Please select a valid signup form.' },
@@ -412,9 +450,33 @@ export async function onRequest(context) {
     );
   }
 
+  // Omitted market defaults strictly to "africa" to protect existing forms and cached clients.
+  // Any unknown market value is rejected with 400 so it never silently routes to the wrong account.
+  let market = 'africa';
+  if (rawMarket !== undefined && rawMarket !== null && rawMarket !== '') {
+    if (typeof rawMarket !== 'string') {
+      console.error('[subscribe] Rejected request: invalid_market_type');
+      return jsonResponse(
+        { ok: false, message: 'Please select a valid region.' },
+        400,
+        allowedOrigin
+      );
+    }
+    const normalizedMarket = rawMarket.trim().toLowerCase();
+    if (!Object.prototype.hasOwnProperty.call(MARKET_CONFIG, normalizedMarket)) {
+      console.error('[subscribe] Rejected request: invalid_market', { market: normalizedMarket });
+      return jsonResponse(
+        { ok: false, message: 'Please select a valid region.' },
+        400,
+        allowedOrigin
+      );
+    }
+    market = normalizedMarket;
+  }
+
   const emailCheck = validateEmail(email);
   if (!emailCheck.valid) {
-    console.error('[subscribe] Rejected request:', emailCheck.reason, { form });
+    console.error('[subscribe] Rejected request:', emailCheck.reason, { form, market });
     return jsonResponse(
       { ok: false, message: 'Please enter a valid email address.' },
       400,
@@ -422,9 +484,13 @@ export async function onRequest(context) {
     );
   }
 
-  const apiKey = env?.SYSTEME_API_KEY;
-  if (!apiKey || typeof apiKey !== 'string') {
-    console.error('[subscribe] Missing SYSTEME_API_KEY environment variable.');
+  const marketConfig = MARKET_CONFIG[market];
+  const apiKey = env?.[marketConfig.apiKeyEnvName];
+  if (!apiKey || typeof apiKey !== 'string' || apiKey.trim() === '') {
+    console.error('[subscribe] Missing API key environment variable:', {
+      market,
+      envVar: marketConfig.apiKeyEnvName,
+    });
     return jsonResponse(
       { ok: false, message: 'Subscriptions are temporarily unavailable. Please try again shortly.' },
       500,
@@ -433,7 +499,7 @@ export async function onRequest(context) {
   }
 
   const normalizedEmail = emailCheck.normalized;
-  const tagNames = FORM_TAGS[form];
+  const tagNames = marketConfig.formTags[form];
 
   try {
     const contact = await createOrFindContact(normalizedEmail, apiKey);
@@ -446,8 +512,19 @@ export async function onRequest(context) {
     }
 
     for (const tagName of tagNames) {
-      const tagId = await findTagIdByName(tagName, apiKey);
+      const tagId = await findTagIdByName(tagName, apiKey, market);
       if (tagId === null || Number.isNaN(tagId)) {
+        if (marketConfig.failOnMissingTag) {
+          console.error('[subscribe] Required tag missing for market:', { market, tagName });
+          return jsonResponse(
+            {
+              ok: false,
+              message: 'We could not finish your signup right now. Please try again later or contact support.',
+            },
+            502,
+            allowedOrigin
+          );
+        }
         continue;
       }
 

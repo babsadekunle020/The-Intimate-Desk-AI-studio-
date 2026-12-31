@@ -2,6 +2,7 @@ import type { FormsConfig } from '../contentLoader';
 import { arrowUpRightSvg } from './icons';
 
 export type SubscribeFormType = 'guide' | 'newsletter' | 'waitlist';
+export type SubscribeMarket = 'africa' | 'us';
 
 interface FormDefaults {
   redirectUrl: string;
@@ -39,6 +40,7 @@ interface RenderFormOptions {
   placeholder?: string;
   variant?: 'dark' | 'light';
   apiForm?: SubscribeFormType;
+  market?: SubscribeMarket;
   redirectUrl?: string;
   consentText?: string;
   idSuffix?: string;
@@ -46,6 +48,7 @@ interface RenderFormOptions {
 
 export function renderBeehiivForm(opts: RenderFormOptions): string {
   const apiForm = opts.apiForm || inferFormType(opts.formKey);
+  const market: SubscribeMarket = opts.market || 'africa';
   const defaults = FORM_DEFAULTS[apiForm];
   const redirectUrl = opts.redirectUrl || defaults.redirectUrl;
   const isLight = opts.variant === 'light';
@@ -63,6 +66,7 @@ export function renderBeehiivForm(opts: RenderFormOptions): string {
     action="/api/subscribe"
     data-tid-form
     data-api-form="${apiForm}"
+    data-market="${market}"
     data-redirect-url="${redirectUrl}"
     novalidate
   >
