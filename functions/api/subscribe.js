@@ -6,7 +6,7 @@ const UPSTREAM_TIMEOUT_MS = 8000;
 const MARKET_CONFIG = Object.freeze({
   africa: Object.freeze({
     apiKeyEnvName: 'SYSTEME_API_KEY',
-    failOnMissingTag: false,
+    failOnMissingTag: true,
     formTags: Object.freeze({
       guide: Object.freeze(['guide-desire']),
       newsletter: Object.freeze([]),
@@ -82,19 +82,33 @@ function validateEmail(value) {
   if (normalized.length === 0) {
     return { valid: false, normalized, reason: 'email_empty' };
   }
-  if (/\s/.test(normalized)) {
-    return { valid: false, normalized, reason: 'email_contains_spaces' };
+  if (normalized.length > 254) {
+    return { valid: false, normalized, reason: 'email_too_long' };
+  }
+  if (/[\s\x00-\x1f\x7f]/.test(normalized)) {
+    return { valid: false, normalized, reason: 'email_contains_invalid_chars' };
   }
   const parts = normalized.split('@');
   if (parts.length !== 2) {
     return { valid: false, normalized, reason: `email_must_contain_one_at_found_${parts.length - 1}` };
   }
   const [localPart, domainPart] = parts;
-  if (!localPart) {
-    return { valid: false, normalized, reason: 'email_missing_local_part' };
+  if (!localPart || localPart.length > 64) {
+    return { valid: false, normalized, reason: 'email_invalid_local_part' };
   }
-  if (!domainPart || !domainPart.includes('.')) {
-    return { valid: false, normalized, reason: 'email_missing_dot_after_at' };
+  if (localPart.startsWith('.') || localPart.endsWith('.') || localPart.includes('..')) {
+    return { valid: false, normalized, reason: 'email_invalid_local_dots' };
+  }
+  if (!domainPart || !domainPart.includes('.') || domainPart.startsWith('.') || domainPart.endsWith('.') || domainPart.includes('..')) {
+    return { valid: false, normalized, reason: 'email_invalid_domain' };
+  }
+  const domainLabels = domainPart.split('.');
+  const tld = domainLabels[domainLabels.length - 1];
+  const labelsValid = domainLabels.every(
+    (label) => label.length > 0 && label.length <= 63 && !label.startsWith('-') && !label.endsWith('-')
+  );
+  if (!labelsValid || !/^[a-z]{2,}$/.test(tld)) {
+    return { valid: false, normalized, reason: 'email_invalid_domain' };
   }
   return { valid: true, normalized, reason: null };
 }
@@ -452,7 +466,7 @@ export async function onRequest(context) {
   }
 
   if (typeof form !== 'string' || !VALID_FORMS.includes(form)) {
-    console.error('[subscribe] Rejected request: invalid_form', { form });
+    console.error('[subscribe] Rejected request: invalid_form');
     return jsonResponse(
       { ok: false, message: 'Please select a valid signup form.' },
       400,
@@ -460,24 +474,30 @@ export async function onRequest(context) {
     );
   }
 
-  // Require an explicit market ("africa" or "us") on every request.
-  // Never default or fall back between market accounts or API keys.
-  if (typeof rawMarket !== 'string' || rawMarket.trim() === '') {
-    console.error('[subscribe] Rejected request: market_missing');
-    return jsonResponse(
-      { ok: false, message: 'A valid region (africa or us) is required.' },
-      400,
-      allowedOrigin
-    );
-  }
-  const market = rawMarket.trim().toLowerCase();
-  if (!Object.prototype.hasOwnProperty.call(MARKET_CONFIG, market)) {
-    console.error('[subscribe] Rejected request: invalid_market', { market });
-    return jsonResponse(
-      { ok: false, message: 'A valid region (africa or us) is required.' },
-      400,
-      allowedOrigin
-    );
+  // Treat an omitted/empty market as "africa" so legacy forms keep working.
+  // Reject any non-string or unknown market value with 400 and never fall back between keys.
+  let market = 'africa';
+  if (rawMarket !== undefined && rawMarket !== null) {
+    if (typeof rawMarket !== 'string') {
+      console.error('[subscribe] Rejected request: invalid_market_type');
+      return jsonResponse(
+        { ok: false, message: 'Please select a valid region (africa or us).' },
+        400,
+        allowedOrigin
+      );
+    }
+    const normalizedMarket = rawMarket.trim().toLowerCase();
+    if (normalizedMarket !== '') {
+      if (!Object.prototype.hasOwnProperty.call(MARKET_CONFIG, normalizedMarket)) {
+        console.error('[subscribe] Rejected request: invalid_market');
+        return jsonResponse(
+          { ok: false, message: 'Please select a valid region (africa or us).' },
+          400,
+          allowedOrigin
+        );
+      }
+      market = normalizedMarket;
+    }
   }
 
   const emailCheck = validateEmail(email);
@@ -587,7 +607,7 @@ export async function onRequest(context) {
 
     return jsonResponse({ ok: true }, 200, allowedOrigin);
   } catch (error) {
-    console.error('[subscribe] Unexpected error:', error);
+    console.error('[subscribe] Unexpected error:', { name: error?.name || 'Error' });
     return jsonResponse(
       { ok: false, message: 'Something went wrong on our side. Please try again shortly.' },
       500,

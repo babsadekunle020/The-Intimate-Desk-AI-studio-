@@ -45,6 +45,7 @@ export function renderSitemapXml(data: SiteDataBundle, paths: string[]): string 
       p !== '/newsletter-thanks/' &&
       p !== '/waitlist-thanks/' &&
       p !== '/guide/' &&
+      p !== '/us/guide/' &&
       p !== '/journal/page/1/'
   );
 

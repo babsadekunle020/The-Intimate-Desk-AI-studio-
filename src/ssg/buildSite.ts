@@ -18,6 +18,7 @@ import {
   renderAfricaHomePage,
   renderAfricaThankYouPage,
   renderUsFreeGuidePage,
+  renderUsGuideDownloadPage,
   renderUsHomePage,
   renderUsThankYouPage,
 } from './pages/renderMarkets';
@@ -145,6 +146,7 @@ export function buildAllStaticPages(rootDir: string, isProdBuild: boolean): Buil
   pages.set('/us/', renderUsHomePage(data));
   pages.set('/us/free-guide/', renderUsFreeGuidePage(data));
   pages.set('/us/free-guide/thank-you/', renderUsThankYouPage(data));
+  pages.set('/us/guide/', renderUsGuideDownloadPage(data));
 
   // 9. 404
   pages.set('/404.html', render404Page(data));

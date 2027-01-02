@@ -339,7 +339,8 @@ function initForms(): void {
       const consent = Boolean(consentCheckbox?.checked);
       const email = (emailInput?.value || '').trim().toLowerCase();
       const apiForm = form.dataset.apiForm || 'guide';
-      const market = (form.dataset.market || '').trim().toLowerCase();
+      const rawMarket = (form.dataset.market || '').trim().toLowerCase();
+      const market = rawMarket === '' ? 'africa' : rawMarket;
       const rawRedirectUrl = (form.dataset.redirectUrl || '/').trim();
       const redirectUrl =
         rawRedirectUrl.startsWith('/') && !rawRedirectUrl.startsWith('//') ? rawRedirectUrl : '/';

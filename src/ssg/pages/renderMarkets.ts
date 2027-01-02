@@ -730,7 +730,60 @@ ${head}
         Thanks for signing up. Check your inbox (and spam or promotions folder) for your free guide access from TID US. Choose one 20-minute slot this week to start the conversation.
       </p>
       <div class="market-thanks__actions">
+        <a class="market-btn market-btn--us-yellow" href="/us/guide/">
+          <span>Download 5 Talks Before I Do</span>
+          <span class="market-btn__circle" aria-hidden="true">${arrowUpRightSvg}</span>
+        </a>
         <a class="market-text-link market-text-link--us" href="/us/">Back to TID US</a>
+      </div>
+    </div>
+  </main>
+
+  ${renderMarketFooter('us', '/us/', '/us/free-guide/')}
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>`;
+}
+
+export function renderUsGuideDownloadPage(data: SiteDataBundle): string {
+  const { site } = data;
+  const pagePath = '/us/guide/';
+  const head = renderHead(site, {
+    title: '5 Talks Before I Do – TID US',
+    description: 'Download 5 Talks Before I Do from TID US.',
+    path: pagePath,
+    ogImagePath: '/og/us.png',
+    ogLocale: 'en_US',
+    replaceDefaultKeywords: true,
+    keywords: ['TID US', 'The Intimate Desk', '5 talks before I do'],
+    noindex: true,
+  });
+
+  return `<!doctype html>
+<html lang="en-US">
+${head}
+<body class="market-page market-us">
+  ${renderMarketHeader(site.name, 'TID US', '/us/', '/us/free-guide/', pagePath, 'us')}
+
+  <main id="main-content" class="market-guide-shell market-guide-shell--us">
+    <div class="container" style="max-width: 760px;">
+      <div class="market-guide-box market-guide-box--us">
+        <span class="market-eyebrow market-eyebrow--us-dark">Free Guide &middot; PDF</span>
+        <h1 class="market-guide-title market-guide-title--us">5 Talks Before &lsquo;I Do&rsquo;</h1>
+        <p class="market-guide-lead">Answer apart. Compare together. Agree one next step.</p>
+
+        <div class="market-thanks__actions" style="justify-content: flex-start; margin-top: 2rem;">
+          <a
+            class="market-btn market-btn--us-yellow"
+            href="/files/5-Talks-Before-I-Do.pdf"
+            download="5-Talks-Before-I-Do.pdf"
+          >
+            <span>Download 5 Talks Before I Do</span>
+            <span class="market-btn__circle" aria-hidden="true">${arrowUpRightSvg}</span>
+          </a>
+          <a class="market-text-link market-text-link--us" href="/us/">Back to TID US</a>
+        </div>
       </div>
     </div>
   </main>
